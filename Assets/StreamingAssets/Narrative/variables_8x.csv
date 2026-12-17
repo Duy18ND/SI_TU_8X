@@ -1,0 +1,66 @@
+﻿var_id,kind,type,default,min,max,save,note_vi
+money,stat,int,450000,0,,1,"Ví, đồng. Kẹp ở 0"
+hunger,stat,int,60,0,100,1,"Cái Bụng, cao là no"
+spirit,stat,int,70,0,100,1,Tinh Thần
+honesty,stat,int,0,0,3,1,Ẩn. Chỉ tăng ở cuộc gọi
+noodle_count,counter,int,0,0,,1,Số gói mì đã ăn
+debt_cotu_meals,counter,int,0,0,3,1,Số bữa đang nợ Cô Tư
+debt_cotu_amount,counter,int,0,0,,1,"Tổng tiền nợ Cô Tư (3k mỗi bữa ghi nợ, 5k mỗi ngày xé lịch thiếu tiền)"
+rel_baba,relation,int,0,-1,6,1,Bà Ba
+rel_basau,relation,int,0,-1,,1,Bà Sáu
+rel_403,relation,int,0,0,2,1,Cặp phòng 403
+rel_ti,relation,int,0,-7,5,1,Tí
+good_relations,derived,int,0,0,3,0,"Tính bằng sự kiện CALC_GOOD_RELATIONS, không lưu"
+clean_count,counter,int,0,0,8,1,Số món đã dọn ở phòng 404
+roach_tries,counter,int,0,0,3,1,Số lần bắt gián
+day,time,int,1,1,7,1,Thứ Hai = 1 … Chủ nhật = 7
+clock,time,int,930,0,1439,1,Phút từ nửa đêm. 15:30 = 930
+got_lost_nhon,flag,bool,0,,,1,Hỏi Bà Ba mà không mua
+heard_tien404,flag,bool,0,,,1,"Bà Ba kể ""Tiến 404"""
+got_baba_tip,flag,bool,0,,,1,Mua trà + hướng dương
+watched_drama,flag,bool,0,,,1,"Hóng ""Hải! Quay xe!"""
+took_flyer_room,flag,bool,0,,,1,Xé tờ rơi phòng 300k
+took_flyer_lo99,flag,bool,0,,,1,"Nhặt tờ ""Lò Thầy Chín đậu 99%"""
+seen_vnet_booth,flag,bool,0,,,1,Bấm E ở bốt V-NÉT Hồi 1
+reached_xomtro,flag,bool,0,,,1,Tới cổng xóm trọ
+late_after_17h,flag,bool,0,,,1,Tới xóm trọ sau 17:00
+took_deposit_trap,flag,bool,0,,,1,Đặt 50k giữ chỗ 405
+insp_window,flag,bool,0,,,1,Soi từng lỗi
+insp_painting,flag,bool,0,,,1,Soi từng lỗi
+insp_meter,flag,bool,0,,,1,Soi từng lỗi
+insp_fan,flag,bool,0,,,1,Soi từng lỗi
+insp_roof,flag,bool,0,,,1,Soi từng lỗi
+insp_done,flag,bool,0,,,1,Soi từng lỗi phòng 405
+used_baba_tip,flag,bool,0,,,1,Dùng mẹo tiền điện
+rented_404,flag,bool,0,,,1,Thuê xong phòng 404
+read_breaker_note,flag,bool,0,,,1,Đọc kỹ giấy nhắc cầu dao
+found_math_test,flag,bool,0,,,1,Nhặt bài 3 điểm
+read_letter,flag,bool,0,,,1,Đã đọc lá thư (giữ hay vứt)
+kept_letter,flag,bool,0,,,1,Giữ lá thư
+got_hot_water,flag,bool,0,,,1,Lấy nước sôi ở phích
+found_mom_money,flag,bool,0,,,1,Mở lọ muối vừng
+bought_outline,flag,bool,0,,,1,Nộp 50k đề cương
+woke_ti,flag,bool,0,,,1,Đánh thức Tí
+knows_father_loan,flag,bool,0,,,1,Tí nói bố vay tiền (luôn bật ở ghế băng)
+ti_dream_revealed,flag,bool,0,,,1,Tí kể giấc mơ sửa đài
+promised_cover_ti,flag,bool,0,,,1,Hứa giữ bí mật
+ti_will_call,flag,bool,0,,,1,Tí đồng ý tự gọi
+seen_ti_bike,flag,bool,0,,,1,Thấy xe đạp Tí ở tiệm
+paid_ti_tea,flag,bool,0,,,1,Trả hộ 12 cốc trà
+baba_tea_thu,flag,bool,0,,,1,Đã uống trà Bà Ba Thứ Năm / Chủ nhật
+baba_tea_sun,flag,bool,0,,,1,Đã uống trà Bà Ba Thứ Năm / Chủ nhật
+pawn_fan,flag,bool,0,,,1,Bật khi đang cắm ở Chú Tám
+pawn_watch,flag,bool,0,,,1,Bật khi đang cắm ở Chú Tám
+pawn_cmt,flag,bool,0,,,1,Bật khi đang cắm ở Chú Tám
+breaker_tripped,flag,bool,0,,,1,Nhảy cầu dao
+breaker_caught,flag,bool,0,,,1,Bị Bà Sáu bắt
+tuan_secret_revealed,flag,bool,0,,,1,Tuấn kể thi lại
+cotu_shouted,flag,bool,0,,,1,Bị gọi tên giữa ngõ
+baba_loan,flag,bool,0,,,1,Bà Ba cho mượn thẻ
+has_phone_card,flag,bool,0,,,1,Có thẻ A-Lô
+called_lie_bo,flag,bool,0,,,1,Nhịp 3 chọn sĩ diện
+father_85_revealed,flag,bool,0,,,1,Bố kể chuyện năm 85
+ending_1,flag,bool,0,,,1,Đã vào kết
+ending_2,flag,bool,0,,,1,Đã vào kết
+ending_3,flag,bool,0,,,1,Đã vào kết
+ending_4,flag,bool,0,,,1,Đã vào kết

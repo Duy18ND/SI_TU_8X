@@ -1,0 +1,58 @@
+# .claudeignore — Tiết kiệm token cho Unity 3D & Web projects
+
+# Unity generated / cache folders (hàng trăm MB - không bao giờ để AI quét)
+Library/
+Temp/
+Obj/
+Build/
+Builds/
+Logs/
+UserSettings/
+MemoryCaptures/
+Recordings/
+*.csproj
+*.sln
+*.unityproj
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+
+# Binary 3D / Audio / Video / Image assets (tốn token vô ích nếu AI đọc nhầm)
+*.fbx
+*.glb
+*.gltf
+*.obj
+*.blend
+*.blend1
+*.unitypackage
+*.wav
+*.mp3
+*.ogg
+*.mp4
+*.mov
+*.psd
+*.tga
+*.exr
+*.hdr
+
+# Web / Node / Java build artifacts (tái sử dụng cho dự án Web)
+node_modules/
+dist/
+build/
+.next/
+.nuxt/
+coverage/
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+target/
+
+# IDE & OS clutter
+.vs/
+.idea/
+.DS_Store
+Thumbs.db
