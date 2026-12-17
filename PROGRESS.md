@@ -1,24 +1,25 @@
 # PROGRESS — Sĩ Tử 8x: America Đình (hè 2004) (MODE: UNITY)
-Updated: 2026-12-17 | Branch/Commit: main (452bb4a M1 + M2 core T08–T11 verified, uncommitted)
-Phase: M0 DONE · M1 DONE · **M2 core DONE (4/7: `T08`–`T11`)** → Next: **`T12`–`T14`** (Dialogue uGUI, `objectives_8x.csv`, QuestLog + Notebook `Tab`)
+Updated: 2026-12-17 | Branch/Commit: main (74cee1b M2 core + T12 Dialogue uGUI verified, uncommitted)
+Phase: M0 DONE · M1 DONE · **M2 IN PROGRESS (5/7: `T08`–`T12` Xong)** → Next: **`T13` (`objectives_8x.csv`) & `T14` (`QuestLog` + Sổ Tay `Tab` + HUD 1–2 dòng)** to finish M2!
 
 ## Last Completed
-- Local commit `452bb4a` (M1).
-- **M2 narrative core** — `Assets/Scripts/Narrative/` (own asmdef `SiTu8X.Narrative`, pure C#, no engine refs):
-  - `T08` `CsvReader.cs` (RFC 4180: multiline cells, `""`, BOM, CR/LF/CRLF) + `NarrativeDatabase.cs` (dialogues, variables, items, speakers, quests). 436 rows load, 0 errors.
-  - `T09` `GameState.cs` (ints clamped min..max, flags, items, album, notebook, quest/objective status, `time+=` with hunger −1/10 min, spirit −1/20 min). `UI/NarrativeDebugPanel.cs` = F1 panel (DebugCanvas order 99, dev builds only) in `Ngo199.unity`.
-  - `T10` `ConditionEvaluator.cs` (§6, `&&` over `||`, no parentheses, HH:MM) + `EffectExecutor.cs` (§7) + `NarrativeValidator.cs` (§11). Real data: 0 errors, 1 warning (`BABA_FIRST` all-conditional, which the schema allows).
-  - `T11` `DialogueRunner.cs` (§3.3: LINE/THOUGHT/CARD/CHOICE/JUMP, else_id, `CG:`, cross-scene next, default on timeout, queued events) + built-in events `NIGHT`, `NEW_DAY`, `CALC_GOOD_RELATIONS`.
-  - M1 HUD now reads the same `GameState` (`GameHudState` adapter); `GameStateHost` owns Database/State/Runner.
-- Verified: **68/68 EditMode tests pass** (`Assets/Tests/EditMode/`), incl. D01_BABA on all 3 choices; Play Mode 0 errors; F1 panel screenshot matches state.
+- Local commit `74cee1b` (M2 narrative core `T08`–`T11` + 68 EditMode tests).
+- **`T12` Verified & Closed (Dialogue uGUI — `UNITY_UI_DESIGN.md` §5.2):**
+  - `Assets/UI/PaperGrid2004.png`: tileable 2004 checkered notebook paper sprite (`#F4EBD9` + subtle blue ô ly grid).
+  - `Assets/Scripts/UI/DialogueChoiceItemView.cs`: paper choice strip `[1]`–`[4]` with 90ms unscaled `-6px` hover slide & `Stamp_Red` left accent bar.
+  - `Assets/Scripts/UI/DialogueUIController.cs`: single controller for `DialogueCanvas` (Sorting Order 30) supporting `LINE`, `THOUGHT`, `CARD`, `CHOICE` (mouse + `1–4` hotkeys, `E`/`Space`/Click advance, GC-free `maxVisibleCharacters` typewriter, locks player movement/raycaster/crosshair while keeping HUD bars/clock/money visible).
+  - `Assets/Scripts/Interaction/DialogueSceneInteractable.cs`: wired `NPC_BaBa_TraDa` in `Assets/Scenes/Ngo199.unity` (`D01_BABA` when `!flag:heard_tien404`, fallback `D01_BABA_IDLE`); added `EventSystem` (`InputSystemUIInputModule`).
+  - Verified Play Mode on `D01_BABA`: `consoleErrors=0`, `consoleWarnings=0`; Game View screenshots verified `LINE`, `CHOICE`, `THOUGHT`, and live HUD updates (`450.000₫→448.000₫`, `15:30→15:45`, `Bụng 60→59`).
+  - Updated `TASKS_v0.1.xlsx` (`T12` → `Xong`).
 
 ## Next Task (Start Here)
-- Optional local commit of M2 core, then `T12`: `DialogueCanvas` (order 30) per `UNITY_UI_DESIGN.md` §5.2 — paper box for LINE, THOUGHT strip, CARD overlay, CHOICE strips with `1–4`; driven by `GameStateHost.Runner` events; lock player movement/raycaster while a scene runs; wire Bà Ba `[E]` to `D01_BABA`.
-- Then `T13` `objectives_8x.csv`, `T14` QuestLog + Notebook.
+- Optional local commit of `T12`, then finish **M2 (`T13`–`T14`)**:
+  - `T13`: Author `Assets/StreamingAssets/Narrative/objectives_8x.csv` for all `v0.1` quests from `QUEST_DESIGN.md` + `NARRATIVE_DATA_SCHEMA.md` §4.2.
+  - `T14`: Build `QuestLog` (auto-opens child quests via `parent_id`, tracks irreversible `OBJ_*` completion, updates HUD 1–2 line objective strip) + `NotebookCanvas` (Sorting Order 50, `Tab` key, 2-page 2004 checkered notebook: `VIỆC CẦN LÀM` + `VÍ & BALO`).
 
 ## Key Active Files
-- `Assets/Scripts/Narrative/*.cs`, `Assets/Scripts/Core/GameStateHost.cs`, `Assets/Scripts/Core/GameHudState.cs`, `Assets/Scripts/UI/NarrativeDebugPanel.cs`, `Assets/Tests/EditMode/*.cs`, `Assets/Scenes/Ngo199.unity`, `NARRATIVE_DATA_SCHEMA.md`, `UNITY_UI_DESIGN.md`
+- `Assets/Scripts/UI/DialogueUIController.cs`, `Assets/Scripts/UI/DialogueChoiceItemView.cs`, `Assets/Scripts/Interaction/DialogueSceneInteractable.cs`, `Assets/UI/PaperGrid2004.png`, `Assets/Scenes/Ngo199.unity`, `QUEST_DESIGN.md`, `UNITY_UI_DESIGN.md`, `TASKS_v0.1.xlsx`
 
 ## Blockers / Notes
-- Unity Editor unfocused sometimes skips importing new files: if a new script isn't compiled, focus the Editor window or reimport the file.
-- Events not yet handled by game code: `END_DEMO_OR_CONTINUE`, `CAL_SHORTFALL`, `EVT_COTU_SHOUT`, minigames, clock show/hide, call timer, `END_SCREEN` (forwarded via `DialogueRunner.OnNarrativeEvent`).
+- `T12` changes not committed yet (offer local commit before `T13`–`T14`, never push automatically).
+- `M2` core cross-review note: `CsvReader`, `GameState`, `ConditionEvaluator`, `EffectExecutor`, `DialogueRunner` are clean & well-guarded (`68/68` EditMode tests pass).

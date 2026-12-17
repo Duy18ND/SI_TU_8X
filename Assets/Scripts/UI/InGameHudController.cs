@@ -184,6 +184,18 @@ namespace SiTu8X.UI
             _hasLastSnapshot = true;
         }
 
+        public void SetCrosshairVisible(bool visible)
+        {
+            if (crosshairRect != null)
+            {
+                crosshairRect.gameObject.SetActive(visible);
+            }
+            if (!visible && promptRoot != null)
+            {
+                promptRoot.SetActive(false);
+            }
+        }
+
         private void HandleTargetChanged(IInteractable target)
         {
             bool hasTarget = target != null;
