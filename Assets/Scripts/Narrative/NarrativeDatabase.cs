@@ -17,6 +17,7 @@ namespace SiTu8X.Narrative
         public const string SpeakersFile = "speakers_8x.csv";
         public const string QuestsFile = "quests_8x.csv";
         public const string ObjectivesFile = "objectives_8x.csv";
+        public const string TriggersFile = "triggers_8x.csv";
 
         private readonly List<DialogueLine> _lines = new List<DialogueLine>();
         private readonly Dictionary<string, DialogueLine> _linesById = new Dictionary<string, DialogueLine>(StringComparer.Ordinal);
@@ -31,12 +32,15 @@ namespace SiTu8X.Narrative
         private readonly Dictionary<string, ObjectiveDef> _objectives = new Dictionary<string, ObjectiveDef>(StringComparer.Ordinal);
         private readonly List<ObjectiveDef> _objectiveList = new List<ObjectiveDef>();
         private readonly Dictionary<string, List<ObjectiveDef>> _objectivesByQuest = new Dictionary<string, List<ObjectiveDef>>(StringComparer.Ordinal);
+        private readonly List<TriggerDef> _triggerList = new List<TriggerDef>();
+        private readonly Dictionary<string, List<TriggerDef>> _triggersById = new Dictionary<string, List<TriggerDef>>(StringComparer.Ordinal);
         private readonly List<string> _loadErrors = new List<string>();
 
         public IReadOnlyList<DialogueLine> Lines => _lines;
         public IReadOnlyList<VariableDef> Variables => _variableList;
         public IReadOnlyList<QuestDef> Quests => _questList;
         public IReadOnlyList<ObjectiveDef> Objectives => _objectiveList;
+        public IReadOnlyList<TriggerDef> Triggers => _triggerList;
         public IReadOnlyList<string> LoadErrors => _loadErrors;
         public IEnumerable<string> SceneIds => _sceneFirstLine.Keys;
 
@@ -57,7 +61,8 @@ namespace SiTu8X.Narrative
                 ReadOptional(directory, ItemsFile),
                 ReadOptional(directory, SpeakersFile),
                 ReadOptional(directory, QuestsFile),
-                ReadOptional(directory, ObjectivesFile));
+                ReadOptional(directory, ObjectivesFile),
+                ReadOptional(directory, TriggersFile));
         }
 
         public static NarrativeDatabase LoadFromTexts(
@@ -66,7 +71,8 @@ namespace SiTu8X.Narrative
             string itemsCsv = null,
             string speakersCsv = null,
             string questsCsv = null,
-            string objectivesCsv = null)
+            string objectivesCsv = null,
+            string triggersCsv = null)
         {
             var db = new NarrativeDatabase();
             db.LoadVariables(CsvTable.Parse(VariablesFile, variablesCsv));
@@ -74,6 +80,7 @@ namespace SiTu8X.Narrative
             if (!string.IsNullOrEmpty(speakersCsv)) db.LoadSpeakers(CsvTable.Parse(SpeakersFile, speakersCsv));
             if (!string.IsNullOrEmpty(questsCsv)) db.LoadQuests(CsvTable.Parse(QuestsFile, questsCsv));
             if (!string.IsNullOrEmpty(objectivesCsv)) db.LoadObjectives(CsvTable.Parse(ObjectivesFile, objectivesCsv));
+            if (!string.IsNullOrEmpty(triggersCsv)) db.LoadTriggers(CsvTable.Parse(TriggersFile, triggersCsv));
             db.LoadDialogues(CsvTable.Parse(DialoguesFile, dialoguesCsv));
             return db;
         }
@@ -110,6 +117,7 @@ namespace SiTu8X.Narrative
         public bool HasItemTable => _items.Count > 0;
         public bool HasQuestTable => _quests.Count > 0;
         public bool HasObjectiveTable => _objectives.Count > 0;
+        public bool HasTriggerTable => _triggerList.Count > 0;
         public bool HasSpeakerTable => _speakers.Count > 0;
         public bool HasSpeaker(string id) => _speakers.ContainsKey(id);
         public bool HasObjective(string id) => id != null && _objectives.ContainsKey(id);
@@ -119,6 +127,13 @@ namespace SiTu8X.Narrative
             return questId != null && _objectivesByQuest.TryGetValue(questId, out List<ObjectiveDef> list)
                 ? list
                 : (IReadOnlyList<ObjectiveDef>)Array.Empty<ObjectiveDef>();
+        }
+
+        public IReadOnlyList<TriggerDef> GetTriggers(string triggerId)
+        {
+            return triggerId != null && _triggersById.TryGetValue(triggerId, out List<TriggerDef> list)
+                ? list
+                : (IReadOnlyList<TriggerDef>)Array.Empty<TriggerDef>();
         }
 
         /// <summary>Display name of a speaker; empty means "no name plate" (thoughts, cards).</summary>
@@ -257,6 +272,62 @@ namespace SiTu8X.Narrative
             foreach (List<ObjectiveDef> list in _objectivesByQuest.Values)
             {
                 list.Sort((a, b) => a.Order.CompareTo(b.Order));
+            }
+        }
+
+        private void LoadTriggers(CsvTable table)
+        {
+            for (int r = 0; r < table.RowCount; r++)
+            {
+                string id = table.Get(r, "trigger_id");
+                if (id.Length == 0) continue;
+
+                string inputStr = table.Get(r, "input");
+                if (!TryParseTriggerInput(inputStr, out TriggerInput input))
+                {
+                    _loadErrors.Add($"{TriggersFile}: row {r + 2} trigger '{id}' has unknown input '{inputStr}'.");
+                    continue;
+                }
+
+                var def = new TriggerDef
+                {
+                    RowIndex = _triggerList.Count,
+                    TriggerId = id,
+                    LocationId = table.Get(r, "location_id"),
+                    Input = input,
+                    Condition = table.Get(r, "condition"),
+                    SceneId = table.Get(r, "scene_id"),
+                    Priority = ParseInt(table.Get(r, "priority"), 0),
+                    Once = table.Get(r, "once") == "1"
+                };
+
+                _triggerList.Add(def);
+                if (!_triggersById.TryGetValue(id, out List<TriggerDef> list))
+                {
+                    list = new List<TriggerDef>();
+                    _triggersById[id] = list;
+                }
+                list.Add(def);
+            }
+
+            foreach (List<TriggerDef> list in _triggersById.Values)
+            {
+                list.Sort((a, b) =>
+                {
+                    int cmp = b.Priority.CompareTo(a.Priority);
+                    return cmp != 0 ? cmp : a.RowIndex.CompareTo(b.RowIndex);
+                });
+            }
+        }
+
+        private static bool TryParseTriggerInput(string text, out TriggerInput input)
+        {
+            switch (text.ToUpperInvariant())
+            {
+                case "E": input = TriggerInput.InteractE; return true;
+                case "F": input = TriggerInput.InspectF; return true;
+                case "ENTER": input = TriggerInput.EnterZone; return true;
+                default: input = TriggerInput.InteractE; return false;
             }
         }
 

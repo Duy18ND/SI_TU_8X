@@ -22,6 +22,26 @@ namespace SiTu8X.Narrative
         Done
     }
 
+    public enum TriggerInput
+    {
+        InteractE,
+        InspectF,
+        EnterZone
+    }
+
+    /// <summary>One row of triggers_8x.csv (NARRATIVE_DATA_SCHEMA.md §9.3).</summary>
+    public sealed class TriggerDef
+    {
+        public int RowIndex;
+        public string TriggerId;
+        public string LocationId;
+        public TriggerInput Input;
+        public string Condition;
+        public string SceneId;
+        public int Priority;
+        public bool Once;
+    }
+
     /// <summary>One row of dialogues_8x.csv (NARRATIVE_DATA_SCHEMA.md §3.1).</summary>
     public sealed class DialogueLine
     {

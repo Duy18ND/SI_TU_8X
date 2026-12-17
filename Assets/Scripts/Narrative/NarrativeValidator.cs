@@ -155,6 +155,32 @@ namespace SiTu8X.Narrative
                 CheckReferences(db, refs, $"objectives_8x.csv/{obj.Id}", report);
             }
 
+            // Validate triggers_8x.csv (§9.3)
+            foreach (TriggerDef trg in db.Triggers)
+            {
+                string where = $"triggers_8x.csv/{trg.TriggerId}->{trg.SceneId}";
+                if (string.IsNullOrEmpty(trg.SceneId) || !db.HasScene(trg.SceneId))
+                {
+                    report.Errors.Add($"{where}: unknown scene_id '{trg.SceneId}'.");
+                }
+
+                if (!string.IsNullOrEmpty(trg.LocationId) && !KnownLocations.Contains(trg.LocationId))
+                {
+                    report.Warnings.Add($"{where}: unknown location_id '{trg.LocationId}'.");
+                }
+
+                refs.Clear();
+                try
+                {
+                    ConditionEvaluator.Compile(trg.Condition).CollectReferences(refs);
+                }
+                catch (NarrativeDataException ex)
+                {
+                    report.Errors.Add($"{where}: condition error: {ex.Message}");
+                }
+                CheckReferences(db, refs, where, report);
+            }
+
             return report;
         }
 

@@ -39,6 +39,7 @@ namespace SiTu8X.UI
 
         [Header("CARD (Fullscreen Transition Card)")]
         [SerializeField] private GameObject cardPanelRoot;
+        [SerializeField] private Image cardBackgroundImage;
         [SerializeField] private TMP_Text cardBodyText;
 
         [Header("CHOICE (1–4 Vertical Paper Strips)")]
@@ -284,7 +285,7 @@ namespace SiTu8X.UI
                     ShowThoughtPanel(resolvedText);
                     break;
                 case LineType.Card:
-                    ShowCardPanel(resolvedText);
+                    ShowCardPanel(line, resolvedText);
                     break;
             }
 
@@ -364,9 +365,16 @@ namespace SiTu8X.UI
             StartTypewriter(thoughtBodyText, text);
         }
 
-        private void ShowCardPanel(string text)
+        private void ShowCardPanel(DialogueLine line, string text)
         {
             if (cardPanelRoot != null) cardPanelRoot.SetActive(true);
+            if (cardBackgroundImage != null)
+            {
+                bool isOpening = line != null && line.SceneId == GameStateHost.OpeningSceneId;
+                cardBackgroundImage.color = isOpening
+                    ? new Color32(0x0E, 0x0C, 0x0A, 0x8C) // 55% over opening storyboard (UNITY_UI_DESIGN §5.3)
+                    : new Color32(0x0E, 0x0C, 0x0A, 0xF0);
+            }
             StartTypewriter(cardBodyText, text);
         }
 

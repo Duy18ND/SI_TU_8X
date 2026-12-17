@@ -1,0 +1,44 @@
+trigger_id,location_id,input,condition,scene_id,priority,once
+TRG_BABA,LOC_NGO199,E,day>=4,D_BABA,30,0
+TRG_BABA,LOC_NGO199,E,!flag:heard_tien404,D01_BABA,20,0
+TRG_BABA,LOC_NGO199,E,true,D01_BABA_IDLE,10,0
+TRG_POLE,LOC_NGO199,F,!flag:took_flyer_room,D01_FLYER,20,0
+TRG_POLE,LOC_NGO199,E,!flag:took_flyer_room,D01_FLYER,10,0
+TRG_POLE_LO99,LOC_NGO199,F,!flag:took_flyer_lo99,D01_FLYER_LO99,20,1
+TRG_POLE_LO99,LOC_NGO199,E,!flag:took_flyer_lo99,D01_FLYER_LO99,10,1
+TRG_COTU,LOC_NGO199,E,true,D_COTU,10,0
+TRG_DRAMA,LOC_NGO199,E,day==1 && !flag:watched_drama,D01_DRAMA,10,1
+TRG_BOOTH,LOC_NGO199,E,day==7 && flag:has_phone_card,D04_CALL,20,1
+TRG_BOOTH,LOC_NGO199,E,day==1 && !flag:seen_vnet_booth,D01_VNET,10,1
+TRG_CHUTAM,LOC_NGO199,E,day>=4,D_CHUTAM,20,0
+TRG_CHUTAM,LOC_NGO199,E,day==1,D01_CHUTAM_CLOSED,10,0
+TRG_GATE,LOC_XOMTRO,ENTER,!flag:reached_xomtro,D01_REACH,20,0
+TRG_GATE,LOC_XOMTRO,E,!flag:reached_xomtro,D01_REACH,10,0
+TRG_405_WINDOW,LOC_XOMTRO,F,flag:reached_xomtro && !flag:insp_window,D02_INSPECT_WINDOW,20,1
+TRG_405_WINDOW,LOC_XOMTRO,E,flag:reached_xomtro && !flag:insp_window,D02_INSPECT_WINDOW,10,1
+TRG_405_PAINTING,LOC_XOMTRO,F,flag:reached_xomtro && !flag:insp_painting,D02_INSPECT_PAINTING,20,1
+TRG_405_PAINTING,LOC_XOMTRO,E,flag:reached_xomtro && !flag:insp_painting,D02_INSPECT_PAINTING,10,1
+TRG_405_METER,LOC_XOMTRO,F,flag:reached_xomtro && !flag:insp_meter,D02_INSPECT_METER,20,1
+TRG_405_METER,LOC_XOMTRO,E,flag:reached_xomtro && !flag:insp_meter,D02_INSPECT_METER,10,1
+TRG_405_FAN,LOC_XOMTRO,F,flag:reached_xomtro && !flag:insp_fan,D02_INSPECT_FAN,20,1
+TRG_405_FAN,LOC_XOMTRO,E,flag:reached_xomtro && !flag:insp_fan,D02_INSPECT_FAN,10,1
+TRG_405_ROOF,LOC_XOMTRO,F,flag:reached_xomtro && !flag:insp_roof,D02_INSPECT_ROOF,20,1
+TRG_405_ROOF,LOC_XOMTRO,E,flag:reached_xomtro && !flag:insp_roof,D02_INSPECT_ROOF,10,1
+TRG_404_NOODLE,LOC_XOMTRO,E,flag:rented_404,D02_CLEAN_NOODLE,10,1
+TRG_404_SOCKS,LOC_XOMTRO,E,flag:rented_404,D02_CLEAN_SOCKS,10,1
+TRG_404_OUTLINE,LOC_XOMTRO,E,flag:rented_404,D02_CLEAN_OUTLINE,10,1
+TRG_404_WEB,LOC_XOMTRO,E,flag:rented_404,D02_CLEAN_WEB,10,1
+TRG_404_BOTTLE,LOC_XOMTRO,E,flag:rented_404,D02_CLEAN_BOTTLE,10,1
+TRG_404_CANDY,LOC_XOMTRO,E,flag:rented_404,D02_CLEAN_CANDY,10,1
+TRG_404_BOWL,LOC_XOMTRO,E,flag:rented_404,D02_CLEAN_BOWL,10,1
+TRG_404_ROACH,LOC_XOMTRO,E,flag:rented_404 && roach_tries<3,D02_CLEAN_ROACH,10,0
+TRG_404_RELIC_NOTE,LOC_XOMTRO,E,flag:rented_404,D02_RELIC_NOTE,10,1
+TRG_404_RELIC_TEST,LOC_XOMTRO,E,flag:rented_404,D02_RELIC_TEST,10,1
+TRG_404_RELIC_LETTER,LOC_XOMTRO,E,flag:rented_404 && !flag:read_letter,D02_RELIC_LETTER,10,1
+TRG_404_USE_MONEY,LOC_XOMTRO,E,flag:rented_404,D02_USE_MONEY,10,1
+TRG_404_USE_FAN,LOC_XOMTRO,E,flag:rented_404 && !item:item_fan,D02_USE_FAN,10,1
+TRG_404_USE_STOVE,LOC_XOMTRO,E,flag:rented_404 && !item:item_coil_stove,D02_USE_STOVE,10,1
+TRG_NIGHT_THERMOS,LOC_XOMTRO,E,quest:done:Q02_C_CLEAN_404 && !flag:got_hot_water,D02_NIGHT_THERMOS,10,1
+TRG_NIGHT_NOODLE,LOC_XOMTRO,E,quest:done:Q02_C_CLEAN_404 && flag:got_hot_water && noodle_count==0,D02_NIGHT_NOODLE,10,1
+TRG_NIGHT_JAR,LOC_XOMTRO,E,quest:done:Q02_C_CLEAN_404 && !flag:found_mom_money,D02_NIGHT_JAR,10,1
+TRG_NIGHT_BED,LOC_XOMTRO,E,quest:done:Q02_C_CLEAN_404 && noodle_count>=1 && flag:found_mom_money && !quest:done:Q02_D_FIRST_NIGHT,D02_NIGHT_BED,10,0

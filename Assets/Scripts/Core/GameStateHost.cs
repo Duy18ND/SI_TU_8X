@@ -6,18 +6,20 @@ namespace SiTu8X.Core
 {
     /// <summary>
     /// Scene host for the narrative core: loads CSV tables from StreamingAssets, owns the single
-    /// GameState, QuestLog, DialogueRunner, and HUD adapter. Runs before other gameplay scripts.
+    /// GameState, QuestLog, TriggerTable, DialogueRunner, NarrativeEventRouter, and HUD adapter.
     /// </summary>
     [DefaultExecutionOrder(-100)]
     public sealed class GameStateHost : MonoBehaviour
     {
+        public const string OpeningSceneId = "D00_OPENING";
+
         [Header("Data")]
         [SerializeField] private string narrativeFolder = "Narrative";
         [SerializeField] private bool validateOnLoad = true;
 
-        [Header("Bootstrap")]
-        [Tooltip("Starts Act 1 (Q01_MAIN_FIND_ROOM + opening backpack items) immediately when entering Ngo199 directly.")]
-        [SerializeField] private bool startAct1OnAwake = true;
+        [Header("Startup Flow")]
+        [Tooltip("Plays D00_OPENING (7 greybox frames) on scene start. Uncheck to spawn straight into Act 1.")]
+        [SerializeField] private bool playOpeningOnStart = true;
 
         [Header("HUD")]
         [SerializeField] private int deadlineMinutes = 1020; // 17:00
@@ -26,6 +28,7 @@ namespace SiTu8X.Core
         private NarrativeDatabase _database;
         private GameState _state;
         private QuestLog _questLog;
+        private TriggerTable _triggers;
         private DialogueRunner _runner;
         private NarrativeEventRouter _eventRouter;
         private GameHudState _hudState;
@@ -33,6 +36,7 @@ namespace SiTu8X.Core
         public NarrativeDatabase Database { get { EnsureInitialized(); return _database; } }
         public GameState State { get { EnsureInitialized(); return _state; } }
         public QuestLog QuestLog { get { EnsureInitialized(); return _questLog; } }
+        public TriggerTable Triggers { get { EnsureInitialized(); return _triggers; } }
         public DialogueRunner Runner { get { EnsureInitialized(); return _runner; } }
         public GameHudState HudState { get { EnsureInitialized(); return _hudState; } }
 
@@ -41,11 +45,60 @@ namespace SiTu8X.Core
             EnsureInitialized();
         }
 
+        private void Start()
+        {
+            if (playOpeningOnStart && _database.HasScene(OpeningSceneId))
+            {
+                _runner.StartScene(OpeningSceneId);
+            }
+            else
+            {
+                EnsureAct1Started();
+            }
+        }
+
         private void OnDestroy()
         {
             _hudState?.Dispose();
             _eventRouter?.Dispose();
             _questLog?.Dispose();
+        }
+
+        /// <summary>
+        /// Skips D00_OPENING cleanly at any frame while guaranteeing all mandatory Q00_OPENING rewards and Act 1 state.
+        /// </summary>
+        public void SkipOpening()
+        {
+            EnsureInitialized();
+            if (_runner.IsRunning && _runner.CurrentSceneId == OpeningSceneId)
+            {
+                _runner.Stop();
+            }
+
+            EnsureAct1Started();
+        }
+
+        /// <summary>Resets all runtime state and triggers cleanly for New Game / Restart.</summary>
+        public void ResetForNewGame(bool startWithOpening)
+        {
+            EnsureInitialized();
+            if (_runner.IsRunning)
+            {
+                _runner.Stop();
+            }
+
+            _triggers.Reset();
+            _state.ResetToDefaults();
+            _questLog.EvaluateAll(notify: true);
+
+            if (startWithOpening && _database.HasScene(OpeningSceneId))
+            {
+                _runner.StartScene(OpeningSceneId);
+            }
+            else
+            {
+                EnsureAct1Started();
+            }
         }
 
         private void EnsureInitialized()
@@ -68,29 +121,28 @@ namespace SiTu8X.Core
                     Debug.LogError($"[Narrative] {error}", this);
                 }
                 Debug.Log($"[Narrative] Loaded {_database.Lines.Count} dialogue rows, {_database.Variables.Count} variables, " +
-                          $"{_database.Objectives.Count} objectives. Validation: {report.Errors.Count} errors, {report.Warnings.Count} warnings.", this);
+                          $"{_database.Objectives.Count} objectives, {_database.Triggers.Count} triggers. " +
+                          $"Validation: {report.Errors.Count} errors, {report.Warnings.Count} warnings.", this);
             }
 
             _state = new GameState(_database);
             _questLog = new QuestLog(_database, _state);
+            _triggers = new TriggerTable(_database);
             _runner = new DialogueRunner(_database, _state);
             _eventRouter = new NarrativeEventRouter(_runner, _state);
-
-            if (startAct1OnAwake)
-            {
-                BootstrapAct1();
-            }
-
             _hudState = new GameHudState(_state, _questLog, deadlineMinutes, initialObjective);
         }
 
-        private void BootstrapAct1()
+        private void EnsureAct1Started()
         {
-            if (_database.HasQuest("Q00_OPENING")) _state.CompleteQuest("Q00_OPENING");
-            if (_database.HasQuest("Q01_MAIN_FIND_ROOM")) _state.StartQuest("Q01_MAIN_FIND_ROOM");
-            if (_database.HasItem("item_address_note")) _state.AddItem("item_address_note");
+            _state.SetInt(GameState.Money, 450000);
+            _state.SetInt(GameState.Day, 1);
+            _state.SetInt(GameState.Clock, 930); // 15:30
             if (_database.HasItem("item_noodle_pack")) _state.AddItem("item_noodle_pack");
             if (_database.HasItem("item_muoi_vung_jar")) _state.AddItem("item_muoi_vung_jar");
+            if (_database.HasItem("item_address_note")) _state.AddItem("item_address_note");
+            if (_database.HasQuest("Q00_OPENING")) _state.CompleteQuest("Q00_OPENING");
+            if (_database.HasQuest("Q01_MAIN_FIND_ROOM")) _state.StartQuest("Q01_MAIN_FIND_ROOM");
         }
     }
 }
