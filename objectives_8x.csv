@@ -1,0 +1,25 @@
+objective_id,quest_id,order,text_vi,complete_condition,optional,hidden
+OBJ_ASK_BABA,Q01_A_ASK_BABA,1,Hỏi đường Bà Ba Trà Đá,flag:heard_tien404,0,0
+OBJ_FLYER_ROOM,Q01_B_FLYER,1,Soi cột điện và xé tờ rơi phòng 300k,flag:took_flyer_room,0,0
+OBJ_FLYER_LO99,Q01_B_FLYER,2,Nhặt tờ rơi Lò Thầy Chín đậu 99%,flag:took_flyer_lo99,1,0
+OBJ_REACH_XOMTRO,Q01_MAIN_FIND_ROOM,1,Tới cổng xóm trọ cuối Ngõ 199 trước 17:00,flag:reached_xomtro,0,0
+OBJ_WATCH_DRAMA,S01_DRAMA_HAI,1,Hóng chuyện đám đông giữa ngõ,flag:watched_drama,1,0
+OBJ_SEE_VNET,S03_VNET_BOOTH,1,Xem bốt điện thoại V-NÉT đầu ngõ,flag:seen_vnet_booth,1,0
+OBJ_INSPECT_WINDOW,Q02_A_INSPECT_ROOM,1,Soi cửa sổ,flag:insp_window,0,0
+OBJ_INSPECT_PAINTING,Q02_A_INSPECT_ROOM,2,Soi bức tranh,flag:insp_painting,0,0
+OBJ_INSPECT_METER,Q02_A_INSPECT_ROOM,3,Soi công tơ điện,flag:insp_meter,0,0
+OBJ_INSPECT_FAN,Q02_A_INSPECT_ROOM,4,Soi quạt trần,flag:insp_fan,1,1
+OBJ_INSPECT_ROOF,Q02_A_INSPECT_ROOM,5,Sờ mái nhà,flag:insp_roof,1,1
+OBJ_RENT_404,Q02_B_NEGOTIATE,1,Mặc cả và thuê phòng 404 với Bà Sáu,flag:rented_404,0,0
+OBJ_CLEAN_ROOM,Q02_C_CLEAN_404,1,Dọn 8 món rác trong phòng 404,clean_count>=8,0,0
+OBJ_FIND_FAN,Q02_C_CLEAN_404,2,Nhặt quạt con cóc,item:item_fan,0,0
+OBJ_READ_LETTER,Q02_C_CLEAN_404,3,Đọc lá thư viết dở trong phòng,flag:read_letter,0,0
+OBJ_READ_BREAKER,Q02_C_CLEAN_404,4,Đọc kỹ giấy nhắc cầu dao,flag:read_breaker_note,1,0
+OBJ_FIND_MATH,Q02_C_CLEAN_404,5,Nhặt bài kiểm tra Toán 3 điểm,flag:found_math_test,1,1
+OBJ_THERMOS,Q02_D_FIRST_NIGHT,1,Lấy nước sôi từ phích Bình Minh,flag:got_hot_water,0,0
+OBJ_NOODLE,Q02_D_FIRST_NIGHT,2,Úp gói mì Mì-Lí-Kẹt,noodle_count>=1,0,0
+OBJ_MUOI_VUNG,Q02_D_FIRST_NIGHT,3,Mở lọ muối vừng mẹ gói,flag:found_mom_money,0,0
+OBJ_BED,Q02_D_FIRST_NIGHT,4,Nằm xuống giường ngủ,quest:done:Q02_D_FIRST_NIGHT,0,0
+OBJ_PAY_COTU,Q04_A_PREP,1,Trả nợ Cô Tư,debt_cotu_meals==0,1,0
+OBJ_REDEEM_CMT,Q04_A_PREP,2,Chuộc chứng minh thư,!flag:pawn_cmt,1,1
+OBJ_BUY_CARD,Q04_A_PREP,3,Mua thẻ A-Lô,flag:has_phone_card,0,0

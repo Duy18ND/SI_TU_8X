@@ -36,9 +36,8 @@ namespace SiTu8X.Core
     }
 
     /// <summary>
-    /// HUD-facing adapter over the narrative GameState (single source of truth since M2).
-    /// Re-emits a HudStateSnapshot whenever a HUD-relevant value changes.
-    /// The objective line is held here until QuestLog (T14) drives it.
+    /// HUD-facing adapter over GameState and QuestLog (single source of truth).
+    /// Re-emits a HudStateSnapshot whenever a HUD-relevant stat or active objective changes.
     /// </summary>
     public sealed class GameHudState : IDisposable
     {
@@ -47,17 +46,24 @@ namespace SiTu8X.Core
         public event Action<HudStateSnapshot> OnChanged;
 
         private readonly GameState _state;
+        private readonly QuestLog _questLog;
         private readonly int _deadlineMinutes;
         private readonly bool _hasDeadlineFlag;
-        private string _objectiveText;
+        private string _manualObjectiveFallback;
 
-        public GameHudState(GameState state, int deadlineMinutes, string initialObjective)
+        public GameHudState(GameState state, QuestLog questLog, int deadlineMinutes, string initialObjective)
         {
             _state = state ?? throw new ArgumentNullException(nameof(state));
+            _questLog = questLog;
             _deadlineMinutes = deadlineMinutes;
-            _objectiveText = initialObjective ?? string.Empty;
+            _manualObjectiveFallback = initialObjective ?? string.Empty;
             _hasDeadlineFlag = state.Database.IsFlag(ReachedXomTroFlag);
+
             _state.OnChanged += HandleStateChanged;
+            if (_questLog != null)
+            {
+                _questLog.OnQuestLogChanged += HandleQuestLogChanged;
+            }
         }
 
         public HudStateSnapshot Snapshot => new HudStateSnapshot(
@@ -67,7 +73,7 @@ namespace SiTu8X.Core
             _state.GetInt(GameState.Clock),
             _deadlineMinutes,
             !_hasDeadlineFlag || !_state.GetFlag(ReachedXomTroFlag),
-            _objectiveText);
+            ResolveObjectiveText());
 
         public void AddMoney(int delta) => _state.AddInt(GameState.Money, delta);
         public void AddHunger(int delta) => _state.AddInt(GameState.Hunger, delta);
@@ -77,8 +83,8 @@ namespace SiTu8X.Core
         public void SetObjective(string objectiveText)
         {
             string normalized = objectiveText ?? string.Empty;
-            if (string.Equals(_objectiveText, normalized, StringComparison.Ordinal)) return;
-            _objectiveText = normalized;
+            if (string.Equals(_manualObjectiveFallback, normalized, StringComparison.Ordinal)) return;
+            _manualObjectiveFallback = normalized;
             OnChanged?.Invoke(Snapshot);
         }
 
@@ -94,6 +100,20 @@ namespace SiTu8X.Core
         public void Dispose()
         {
             _state.OnChanged -= HandleStateChanged;
+            if (_questLog != null)
+            {
+                _questLog.OnQuestLogChanged -= HandleQuestLogChanged;
+            }
+        }
+
+        private string ResolveObjectiveText()
+        {
+            if (_questLog != null)
+            {
+                string summary = _questLog.GetHudObjectiveSummary();
+                if (!string.IsNullOrEmpty(summary)) return summary;
+            }
+            return _manualObjectiveFallback;
         }
 
         private void HandleStateChanged(string key)
@@ -109,6 +129,11 @@ namespace SiTu8X.Core
                     OnChanged?.Invoke(Snapshot);
                     break;
             }
+        }
+
+        private void HandleQuestLogChanged()
+        {
+            OnChanged?.Invoke(Snapshot);
         }
     }
 }

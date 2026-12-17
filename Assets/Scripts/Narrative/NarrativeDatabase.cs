@@ -16,6 +16,7 @@ namespace SiTu8X.Narrative
         public const string ItemsFile = "items_8x.csv";
         public const string SpeakersFile = "speakers_8x.csv";
         public const string QuestsFile = "quests_8x.csv";
+        public const string ObjectivesFile = "objectives_8x.csv";
 
         private readonly List<DialogueLine> _lines = new List<DialogueLine>();
         private readonly Dictionary<string, DialogueLine> _linesById = new Dictionary<string, DialogueLine>(StringComparer.Ordinal);
@@ -27,11 +28,15 @@ namespace SiTu8X.Narrative
         private readonly Dictionary<string, SpeakerDef> _speakers = new Dictionary<string, SpeakerDef>(StringComparer.Ordinal);
         private readonly Dictionary<string, QuestDef> _quests = new Dictionary<string, QuestDef>(StringComparer.Ordinal);
         private readonly List<QuestDef> _questList = new List<QuestDef>();
+        private readonly Dictionary<string, ObjectiveDef> _objectives = new Dictionary<string, ObjectiveDef>(StringComparer.Ordinal);
+        private readonly List<ObjectiveDef> _objectiveList = new List<ObjectiveDef>();
+        private readonly Dictionary<string, List<ObjectiveDef>> _objectivesByQuest = new Dictionary<string, List<ObjectiveDef>>(StringComparer.Ordinal);
         private readonly List<string> _loadErrors = new List<string>();
 
         public IReadOnlyList<DialogueLine> Lines => _lines;
         public IReadOnlyList<VariableDef> Variables => _variableList;
         public IReadOnlyList<QuestDef> Quests => _questList;
+        public IReadOnlyList<ObjectiveDef> Objectives => _objectiveList;
         public IReadOnlyList<string> LoadErrors => _loadErrors;
         public IEnumerable<string> SceneIds => _sceneFirstLine.Keys;
 
@@ -51,7 +56,8 @@ namespace SiTu8X.Narrative
                 ReadRequired(directory, VariablesFile),
                 ReadOptional(directory, ItemsFile),
                 ReadOptional(directory, SpeakersFile),
-                ReadOptional(directory, QuestsFile));
+                ReadOptional(directory, QuestsFile),
+                ReadOptional(directory, ObjectivesFile));
         }
 
         public static NarrativeDatabase LoadFromTexts(
@@ -59,13 +65,15 @@ namespace SiTu8X.Narrative
             string variablesCsv,
             string itemsCsv = null,
             string speakersCsv = null,
-            string questsCsv = null)
+            string questsCsv = null,
+            string objectivesCsv = null)
         {
             var db = new NarrativeDatabase();
             db.LoadVariables(CsvTable.Parse(VariablesFile, variablesCsv));
             if (!string.IsNullOrEmpty(itemsCsv)) db.LoadItems(CsvTable.Parse(ItemsFile, itemsCsv));
             if (!string.IsNullOrEmpty(speakersCsv)) db.LoadSpeakers(CsvTable.Parse(SpeakersFile, speakersCsv));
             if (!string.IsNullOrEmpty(questsCsv)) db.LoadQuests(CsvTable.Parse(QuestsFile, questsCsv));
+            if (!string.IsNullOrEmpty(objectivesCsv)) db.LoadObjectives(CsvTable.Parse(ObjectivesFile, objectivesCsv));
             db.LoadDialogues(CsvTable.Parse(DialoguesFile, dialoguesCsv));
             return db;
         }
@@ -101,8 +109,17 @@ namespace SiTu8X.Narrative
         public ItemDef GetItem(string id) => id != null && _items.TryGetValue(id, out ItemDef item) ? item : null;
         public bool HasItemTable => _items.Count > 0;
         public bool HasQuestTable => _quests.Count > 0;
+        public bool HasObjectiveTable => _objectives.Count > 0;
         public bool HasSpeakerTable => _speakers.Count > 0;
         public bool HasSpeaker(string id) => _speakers.ContainsKey(id);
+        public bool HasObjective(string id) => id != null && _objectives.ContainsKey(id);
+
+        public IReadOnlyList<ObjectiveDef> GetObjectivesForQuest(string questId)
+        {
+            return questId != null && _objectivesByQuest.TryGetValue(questId, out List<ObjectiveDef> list)
+                ? list
+                : (IReadOnlyList<ObjectiveDef>)Array.Empty<ObjectiveDef>();
+        }
 
         /// <summary>Display name of a speaker; empty means "no name plate" (thoughts, cards).</summary>
         public string GetSpeakerDisplayName(string speakerId)
@@ -168,7 +185,7 @@ namespace SiTu8X.Narrative
                 string id = table.Get(r, "item_id");
                 if (id.Length == 0) continue;
                 if (_items.ContainsKey(id)) { _loadErrors.Add($"{ItemsFile}: duplicate item_id '{id}'."); continue; }
-                _items[id] = new ItemDef { Id = id, NameVi = table.Get(r, "name_vi") };
+                _items[id] = new ItemDef { Id = id, NameVi = table.Get(r, "name_vi"), SourceVi = table.Get(r, "source_vi") };
             }
         }
 
@@ -200,6 +217,46 @@ namespace SiTu8X.Narrative
                 };
                 _quests[id] = q;
                 _questList.Add(q);
+            }
+        }
+
+        private void LoadObjectives(CsvTable table)
+        {
+            for (int r = 0; r < table.RowCount; r++)
+            {
+                string id = table.Get(r, "objective_id");
+                if (id.Length == 0) continue;
+                if (_objectives.ContainsKey(id))
+                {
+                    _loadErrors.Add($"{ObjectivesFile}: duplicate objective_id '{id}'.");
+                    continue;
+                }
+
+                var obj = new ObjectiveDef
+                {
+                    Id = id,
+                    QuestId = table.Get(r, "quest_id"),
+                    Order = ParseInt(table.Get(r, "order"), 0),
+                    TextVi = table.Get(r, "text_vi"),
+                    CompleteCondition = table.Get(r, "complete_condition"),
+                    Optional = table.Get(r, "optional") == "1",
+                    Hidden = table.Get(r, "hidden") == "1"
+                };
+
+                _objectives[id] = obj;
+                _objectiveList.Add(obj);
+
+                if (!_objectivesByQuest.TryGetValue(obj.QuestId, out List<ObjectiveDef> list))
+                {
+                    list = new List<ObjectiveDef>();
+                    _objectivesByQuest[obj.QuestId] = list;
+                }
+                list.Add(obj);
+            }
+
+            foreach (List<ObjectiveDef> list in _objectivesByQuest.Values)
+            {
+                list.Sort((a, b) => a.Order.CompareTo(b.Order));
             }
         }
 

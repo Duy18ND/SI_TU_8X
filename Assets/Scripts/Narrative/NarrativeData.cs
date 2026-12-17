@@ -58,6 +58,7 @@ namespace SiTu8X.Narrative
     {
         public string Id;
         public string NameVi;
+        public string SourceVi;
     }
 
     public sealed class SpeakerDef
@@ -73,5 +74,17 @@ namespace SiTu8X.Narrative
         public string ParentId;
         public string NameVi;
         public string StartCondition;
+    }
+
+    /// <summary>One row of objectives_8x.csv (NARRATIVE_DATA_SCHEMA.md §4.2).</summary>
+    public sealed class ObjectiveDef
+    {
+        public string Id;
+        public string QuestId;
+        public int Order;
+        public string TextVi;
+        public string CompleteCondition;
+        public bool Optional;
+        public bool Hidden;
     }
 }

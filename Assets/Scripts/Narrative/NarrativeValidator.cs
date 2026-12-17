@@ -130,6 +130,31 @@ namespace SiTu8X.Narrative
                 }
             }
 
+            // Validate objectives_8x.csv (§4.2)
+            foreach (ObjectiveDef obj in db.Objectives)
+            {
+                if (db.HasQuestTable && !db.HasQuest(obj.QuestId))
+                {
+                    report.Errors.Add($"objectives_8x.csv/{obj.Id}: unknown quest_id '{obj.QuestId}'.");
+                }
+
+                if (obj.TextVi.Length > 0 && !obj.TextVi.IsNormalized(NormalizationForm.FormC))
+                {
+                    report.Warnings.Add($"objectives_8x.csv/{obj.Id}: text_vi is not Unicode NFC.");
+                }
+
+                refs.Clear();
+                try
+                {
+                    ConditionEvaluator.Compile(obj.CompleteCondition).CollectReferences(refs);
+                }
+                catch (NarrativeDataException ex)
+                {
+                    report.Errors.Add($"objectives_8x.csv/{obj.Id}: complete_condition error: {ex.Message}");
+                }
+                CheckReferences(db, refs, $"objectives_8x.csv/{obj.Id}", report);
+            }
+
             return report;
         }
 
@@ -181,6 +206,9 @@ namespace SiTu8X.Narrative
                         break;
                     case ReferenceKind.Quest:
                         if (db.HasQuestTable && !db.HasQuest(r.Id)) report.Errors.Add($"{where}: unknown quest '{r.Id}'.");
+                        break;
+                    case ReferenceKind.Objective:
+                        if (db.HasObjectiveTable && !db.HasObjective(r.Id)) report.Errors.Add($"{where}: unknown objective '{r.Id}'.");
                         break;
                     case ReferenceKind.Event:
                         if (!KnownEvents.Contains(r.Id)) report.Errors.Add($"{where}: unknown event '{r.Id}'.");
