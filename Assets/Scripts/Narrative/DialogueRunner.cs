@@ -330,7 +330,10 @@ namespace SiTu8X.Narrative
                     switch (n.Kind)
                     {
                         case PendingKind.SceneStarted: OnSceneStarted?.Invoke(n.Id); break;
-                        case PendingKind.SceneEnded: OnSceneEnded?.Invoke(n.Id); break;
+                        case PendingKind.SceneEnded:
+                            if (n.Version == _stepVersion && CurrentKind == DialogueStepKind.Ended)
+                                OnSceneEnded?.Invoke(n.Id);
+                            break;
                         case PendingKind.Event: OnNarrativeEvent?.Invoke(n.Id); break;
                         case PendingKind.Goto: OnGoto?.Invoke(n.Id); break;
                         case PendingKind.Album: OnAlbumUnlocked?.Invoke(n.Id); break;

@@ -27,6 +27,7 @@ namespace SiTu8X.Core
         private GameState _state;
         private QuestLog _questLog;
         private DialogueRunner _runner;
+        private NarrativeEventRouter _eventRouter;
         private GameHudState _hudState;
 
         public NarrativeDatabase Database { get { EnsureInitialized(); return _database; } }
@@ -43,6 +44,7 @@ namespace SiTu8X.Core
         private void OnDestroy()
         {
             _hudState?.Dispose();
+            _eventRouter?.Dispose();
             _questLog?.Dispose();
         }
 
@@ -72,6 +74,7 @@ namespace SiTu8X.Core
             _state = new GameState(_database);
             _questLog = new QuestLog(_database, _state);
             _runner = new DialogueRunner(_database, _state);
+            _eventRouter = new NarrativeEventRouter(_runner, _state);
 
             if (startAct1OnAwake)
             {

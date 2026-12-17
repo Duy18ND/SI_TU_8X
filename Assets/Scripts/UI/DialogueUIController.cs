@@ -64,6 +64,8 @@ namespace SiTu8X.UI
         private InputAction _choice2Action;
         private InputAction _choice3Action;
         private InputAction _choice4Action;
+        private InputAction _choice5Action;
+        private InputAction _choice6Action;
 
         private void Awake()
         {
@@ -75,6 +77,8 @@ namespace SiTu8X.UI
             _choice2Action = CreateChoiceKey("Choice2", "<Keyboard>/2", "<Keyboard>/numpad2");
             _choice3Action = CreateChoiceKey("Choice3", "<Keyboard>/3", "<Keyboard>/numpad3");
             _choice4Action = CreateChoiceKey("Choice4", "<Keyboard>/4", "<Keyboard>/numpad4");
+            _choice5Action = CreateChoiceKey("Choice5", "<Keyboard>/5", "<Keyboard>/numpad5");
+            _choice6Action = CreateChoiceKey("Choice6", "<Keyboard>/6", "<Keyboard>/numpad6");
 
             HideAllPanels();
             if (dialogueRoot != null)
@@ -90,12 +94,16 @@ namespace SiTu8X.UI
             _choice2Action.Enable();
             _choice3Action.Enable();
             _choice4Action.Enable();
+            _choice5Action.Enable();
+            _choice6Action.Enable();
 
             _advanceKeyAction.performed += OnAdvanceKey;
             _choice1Action.performed += OnChoice1;
             _choice2Action.performed += OnChoice2;
             _choice3Action.performed += OnChoice3;
             _choice4Action.performed += OnChoice4;
+            _choice5Action.performed += OnChoice5;
+            _choice6Action.performed += OnChoice6;
 
             if (gameStateHost != null)
             {
@@ -114,12 +122,16 @@ namespace SiTu8X.UI
             _choice2Action.performed -= OnChoice2;
             _choice3Action.performed -= OnChoice3;
             _choice4Action.performed -= OnChoice4;
+            _choice5Action.performed -= OnChoice5;
+            _choice6Action.performed -= OnChoice6;
 
             _advanceKeyAction.Disable();
             _choice1Action.Disable();
             _choice2Action.Disable();
             _choice3Action.Disable();
             _choice4Action.Disable();
+            _choice5Action.Disable();
+            _choice6Action.Disable();
 
             if (_runner != null)
             {
@@ -138,6 +150,8 @@ namespace SiTu8X.UI
             _choice2Action?.Dispose();
             _choice3Action?.Dispose();
             _choice4Action?.Dispose();
+            _choice5Action?.Dispose();
+            _choice6Action?.Dispose();
         }
 
         private void Update()
@@ -434,6 +448,8 @@ namespace SiTu8X.UI
         private void OnChoice2(InputAction.CallbackContext _) => TryPickChoiceHotkey(1);
         private void OnChoice3(InputAction.CallbackContext _) => TryPickChoiceHotkey(2);
         private void OnChoice4(InputAction.CallbackContext _) => TryPickChoiceHotkey(3);
+        private void OnChoice5(InputAction.CallbackContext _) => TryPickChoiceHotkey(4);
+        private void OnChoice6(InputAction.CallbackContext _) => TryPickChoiceHotkey(5);
 
         private void TryPickChoiceHotkey(int index)
         {
