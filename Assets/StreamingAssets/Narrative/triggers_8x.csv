@@ -37,4 +37,15 @@ TRG_USE_STOVE,LOC_XOMTRO,E,flag:rented_404,D02_USE_STOVE,10,1
 TRG_THERMOS,LOC_XOMTRO,E,quest:done:Q02_C_CLEAN_404 && !flag:got_hot_water,D02_NIGHT_THERMOS,10,1
 TRG_NIGHT_NOODLE,LOC_XOMTRO,E,flag:got_hot_water && noodle_count==0,D02_NIGHT_NOODLE,10,1
 TRG_NIGHT_JAR,LOC_XOMTRO,E,quest:done:Q02_C_CLEAN_404 && !flag:found_mom_money,D02_NIGHT_JAR,10,1
-TRG_NIGHT_BED,LOC_XOMTRO,E,noodle_count>=1 && flag:found_mom_money,D02_NIGHT_BED,10,0
+TRG_NIGHT_BED,LOC_XOMTRO,E,noodle_count>=1 && flag:found_mom_money && !quest:done:Q02_D_FIRST_NIGHT,D02_NIGHT_BED,10,0
+TRG_BASAU,LOC_XOMTRO,E,flag:reached_xomtro,D02_BASAU_IDLE,10,0
+TRG_MEME_GIANGHO,LOC_NGO199,ENTER,day==1 && !flag:found_mom_money,D_MEME_GIANGHO,10,1
+TRG_MEME_GIANGHO,LOC_NGO199,E,day==1 && !flag:found_mom_money,D_MEME_GIANGHO,10,1
+TRG_MEME_REVIEWER,LOC_NGO199,ENTER,day==1 && !flag:found_mom_money,D_MEME_REVIEWER,10,1
+TRG_MEME_REVIEWER,LOC_NGO199,E,day==1 && !flag:found_mom_money,D_MEME_REVIEWER,10,1
+TRG_MEME_LIVESTREAM,LOC_XOMTRO,ENTER,flag:insp_done && !flag:found_mom_money,D_MEME_LIVESTREAM,10,1
+TRG_MEME_LIVESTREAM,LOC_XOMTRO,E,flag:insp_done && !flag:found_mom_money,D_MEME_LIVESTREAM,10,1
+TRG_MEME_DACAP,LOC_XOMTRO,ENTER,clean_count>=4 && !flag:found_mom_money,D_MEME_DACAP,10,1
+TRG_MEME_DACAP,LOC_XOMTRO,E,clean_count>=4 && !flag:found_mom_money,D_MEME_DACAP,10,1
+TRG_MEME_WIBU,LOC_XOMTRO,ENTER,quest:done:Q02_C_CLEAN_404 && !flag:found_mom_money,D_MEME_WIBU,10,1
+TRG_MEME_WIBU,LOC_XOMTRO,E,quest:done:Q02_C_CLEAN_404 && !flag:found_mom_money,D_MEME_WIBU,10,1

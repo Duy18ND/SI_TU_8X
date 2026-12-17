@@ -32,6 +32,20 @@ namespace SiTu8X.UI
             { "CHECKLIST_SUNDAY", "Trước cuộc gọi Chủ nhật: kiểm tra nợ Cô Tư, chuộc đồ, mua thẻ A-Lô." }
         };
 
+        private static readonly Dictionary<string, string> MemeNotebookLabels = new Dictionary<string, string>
+        {
+            { "MEME_AMERICA_DINH", "America Đình — Bến xe Mỹ Đình nắng 40°C" },
+            { "MEME_TAM_CHIEU", "Tấm chiếu mới — Bị xe ôm quần ba vòng" },
+            { "MEME_QUAY_XE", "Hải! Quay xe! — Cặp đôi phòng 403" },
+            { "MEME_AO_THAT", "Ảo thật đấy — Phòng trọ 'nhìn ra hồ'" },
+            { "MEME_CAI_NIT", "Còn đúng cái nịt! — Bẫy giữ chỗ 50k" },
+            { "MEME_HUAN_DAO_LY", "Giang hồ đạo lý — Nợ 9.000₫ cơm đậu Cô Tư" },
+            { "MEME_CHIEN_THAN_REVIEW", "Chiến thần Review — Ăn chổi đót Bà Ba" },
+            { "MEME_IDOL_MUA_QUAT", "Idol múa quạt — Livestream bên bể nước" },
+            { "MEME_CHU_TICH_LUA_GA", "Chủ tịch tuổi 18 — Đi mượn xe đạp Hòa Bình" },
+            { "MEME_PHAP_SU_WIBU", "Pháp sư Wibu 402 — Phong ấn đề Tích phân" }
+        };
+
         [Header("Bindings")]
         [SerializeField] private GameStateHost gameStateHost;
         [SerializeField] private FirstPersonController playerController;
@@ -64,6 +78,8 @@ namespace SiTu8X.UI
 
             if (notebookRoot != null) notebookRoot.SetActive(false);
             if (canvasGroup != null) canvasGroup.alpha = 0f;
+            if (leftBodyText != null) leftBodyText.overflowMode = TextOverflowModes.Truncate;
+            if (rightBodyText != null) rightBodyText.overflowMode = TextOverflowModes.Truncate;
         }
 
         private void OnEnable()
@@ -172,7 +188,11 @@ namespace SiTu8X.UI
                     playerController.SetCursorLocked(false);
                 }
                 if (interactionRaycaster != null) interactionRaycaster.IsInteractionLocked = true;
-                if (hudController != null) hudController.SetCrosshairVisible(false);
+                if (hudController != null)
+                {
+                    hudController.SetCrosshairVisible(false);
+                    hudController.ClearFeedbackToast();
+                }
             }
             else
             {
@@ -257,7 +277,7 @@ namespace SiTu8X.UI
         private string BuildLeftPage(NarrativeDatabase db, GameState state, QuestLog questLog)
         {
             _sb.Clear();
-            _sb.Append("<color=#C8372D><b>VIỆC CẦN LÀM</b></color>\n\n");
+            _sb.Append("<color=#C8372D><b>VIỆC CẦN LÀM</b></color>\n");
 
             int shownMain = AppendQuestSection(db, state, questLog, mainOnly: true, activeOnly: true);
             int shownSide = AppendQuestSection(db, state, questLog, mainOnly: false, activeOnly: true);
@@ -267,10 +287,18 @@ namespace SiTu8X.UI
                 _sb.Append("<color=#5C6670>Chưa có việc nào đang mở.</color>\n");
             }
 
-            int shownDone = AppendCompletedQuests(db, state);
-            if (shownDone > 0)
+            AppendCompletedQuests(db, state);
+
+            if (state.Album.Count > 0)
             {
-                // Already appended
+                _sb.Append("\n<color=#C8372D><b>KÝ SỰ MEME ĐÃ GẶP (").Append(state.Album.Count).Append(")</b></color>\n<size=78%><line-height=90%>");
+                for (int i = 0; i < state.Album.Count; i++)
+                {
+                    string memeId = state.Album[i];
+                    string label = MemeNotebookLabels.TryGetValue(memeId, out string ml) ? ml : memeId;
+                    _sb.Append("• ").Append(label).Append('\n');
+                }
+                _sb.Append("</line-height></size>");
             }
 
             return _sb.ToString();

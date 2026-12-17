@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Globalization;
 using SiTu8X.Core;
 using SiTu8X.Interaction;
@@ -23,6 +24,18 @@ namespace SiTu8X.UI
         private static readonly Color32 ColorCrosshairFocus = new Color32(0xF2, 0xC1, 0x4E, 0xFF);
 
         private static readonly CultureInfo ViCulture = new CultureInfo("vi-VN");
+
+        private static readonly Dictionary<string, string> MemeToastTitles = new Dictionary<string, string>
+        {
+            { "MEME_QUAY_XE", "Hải! Quay xe!" },
+            { "MEME_AO_THAT", "Ảo thật đấy!" },
+            { "MEME_CAI_NIT", "Còn đúng cái nịt!" },
+            { "MEME_HUAN_DAO_LY", "Giang hồ mạng: Có làm thì mới có ăn!" },
+            { "MEME_CHIEN_THAN_REVIEW", "Chiến thần Review gặp chổi đót Bà Ba!" },
+            { "MEME_IDOL_MUA_QUAT", "Idol giới trẻ livestream múa quạt!" },
+            { "MEME_CHU_TICH_LUA_GA", "Chủ tịch tuổi 18 đi mượn xe đạp!" },
+            { "MEME_PHAP_SU_WIBU", "Pháp sư Wibu phong ấn đề Tích phân!" }
+        };
 
         [Header("Bindings")]
         [SerializeField] private GameStateHost gameStateHost;
@@ -56,11 +69,37 @@ namespace SiTu8X.UI
         private float _moneyFlashTimer;
         private Color32 _moneyFlashColor;
         private float _feedbackTimer;
+        private int _lastAlbumCount;
+
+        private void Awake()
+        {
+            // Keep Feedback Toast anchored at top-center between Top-Left & Top-Right HUD bars
+            // so it never collides with bottom Dialogue or Notebook footer hints.
+            if (feedbackGroup != null)
+            {
+                var rt = feedbackGroup.GetComponent<RectTransform>();
+                if (rt != null)
+                {
+                    rt.anchorMin = new Vector2(0.5f, 1f);
+                    rt.anchorMax = new Vector2(0.5f, 1f);
+                    rt.pivot = new Vector2(0.5f, 1f);
+                    rt.anchoredPosition = new Vector2(0f, -24f);
+                }
+            }
+        }
+
+        public void ClearFeedbackToast()
+        {
+            _feedbackTimer = 0f;
+            if (feedbackGroup != null) feedbackGroup.alpha = 0f;
+        }
 
         private void OnEnable()
         {
             if (gameStateHost != null)
             {
+                _lastAlbumCount = gameStateHost.State.Album.Count;
+                gameStateHost.State.OnChanged += HandleGameStateChanged;
                 gameStateHost.HudState.OnChanged += HandleHudStateChanged;
                 HandleHudStateChanged(gameStateHost.HudState.Snapshot);
             }
@@ -77,6 +116,10 @@ namespace SiTu8X.UI
         {
             if (gameStateHost != null)
             {
+                if (gameStateHost.State != null)
+                {
+                    gameStateHost.State.OnChanged -= HandleGameStateChanged;
+                }
                 gameStateHost.HudState.OnChanged -= HandleHudStateChanged;
             }
 
@@ -243,6 +286,27 @@ namespace SiTu8X.UI
             feedbackText.text = message;
             feedbackGroup.alpha = 1f;
             _feedbackTimer = feedbackDuration;
+        }
+
+        private void HandleGameStateChanged(string _)
+        {
+            if (gameStateHost == null) return;
+            var album = gameStateHost.State.Album;
+            if (album.Count < _lastAlbumCount)
+            {
+                _lastAlbumCount = album.Count;
+                return;
+            }
+            if (album.Count == _lastAlbumCount) return;
+
+            string newestMeme = album[album.Count - 1];
+            _lastAlbumCount = album.Count;
+
+            if (gameStateHost.Runner.CurrentSceneId == GameStateHost.OpeningSceneId) return;
+            if (MemeToastTitles.TryGetValue(newestMeme, out string titleVi))
+            {
+                HandleFeedbackMessage($"[MEME] Bắt gặp: {titleVi}");
+            }
         }
     }
 }

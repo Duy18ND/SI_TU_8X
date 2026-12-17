@@ -12,6 +12,7 @@ namespace SiTu8X.Narrative
         private readonly NarrativeDatabase _db;
         private readonly GameState _state;
         private readonly HashSet<int> _firedOnceRows = new HashSet<int>();
+        private readonly HashSet<string> _firedOnceTriggerScenes = new HashSet<string>(StringComparer.Ordinal);
 
         public TriggerTable(NarrativeDatabase db, GameState state)
         {
@@ -22,6 +23,7 @@ namespace SiTu8X.Narrative
         public void Reset()
         {
             _firedOnceRows.Clear();
+            _firedOnceTriggerScenes.Clear();
         }
 
         public TriggerDef Resolve(string triggerId, TriggerInput input)
@@ -31,7 +33,7 @@ namespace SiTu8X.Narrative
             {
                 TriggerDef row = candidates[i];
                 if (row.Input != input) continue;
-                if (row.Once && _firedOnceRows.Contains(row.RowIndex)) continue;
+                if (row.Once && (_firedOnceRows.Contains(row.RowIndex) || _firedOnceTriggerScenes.Contains(MakeOnceKey(row)))) continue;
                 if (!ConditionEvaluator.Evaluate(row.Condition, _state)) continue;
                 return row;
             }
@@ -51,11 +53,14 @@ namespace SiTu8X.Narrative
             if (match.Once)
             {
                 _firedOnceRows.Add(match.RowIndex);
+                _firedOnceTriggerScenes.Add(MakeOnceKey(match));
             }
 
             fired = match;
             runner.StartScene(match.SceneId);
             return true;
         }
+
+        private static string MakeOnceKey(TriggerDef row) => $"{row.TriggerId}|{row.SceneId}";
     }
 }

@@ -26,6 +26,32 @@ namespace SiTu8X.Interaction
 
         private bool _hideOnSceneEndPending;
 
+        private void Awake()
+        {
+            if (gameStateHost != null)
+            {
+                gameStateHost.OnWorldReset += HandleWorldReset;
+            }
+        }
+
+        private void OnDestroy()
+        {
+            if (gameStateHost != null)
+            {
+                gameStateHost.OnWorldReset -= HandleWorldReset;
+            }
+        }
+
+        private void HandleWorldReset()
+        {
+            _hideOnSceneEndPending = false;
+            if (hideAfterOnceTrigger)
+            {
+                if (extraObjectToHide != null) extraObjectToHide.SetActive(true);
+                gameObject.SetActive(true);
+            }
+        }
+
         public string TriggerId => triggerId;
         public string DisplayName => displayName;
 

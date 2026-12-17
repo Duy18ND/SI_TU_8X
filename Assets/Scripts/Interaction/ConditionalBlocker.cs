@@ -14,6 +14,22 @@ namespace SiTu8X.Interaction
         [SerializeField] private string openCondition;
         [SerializeField] private GameObject targetToDisable;
 
+        private void Awake()
+        {
+            if (gameStateHost != null)
+            {
+                gameStateHost.OnWorldReset += Evaluate;
+            }
+        }
+
+        private void OnDestroy()
+        {
+            if (gameStateHost != null)
+            {
+                gameStateHost.OnWorldReset -= Evaluate;
+            }
+        }
+
         private void OnEnable()
         {
             if (gameStateHost != null)

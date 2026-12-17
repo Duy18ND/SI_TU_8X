@@ -3,12 +3,16 @@ using System;
 namespace SiTu8X.Narrative
 {
     /// <summary>
-    /// T15: Handles narrative events that chain scenes or combine state + scene jumps (schema §8):
+    /// T15 + T24: Handles narrative events that chain scenes or apply composite rules (schema §8):
     /// - EVT_COTU_SHOUT: starts scene EVT_COTU_SHOUT (Cô Tư shouts across the alley, spirit -= 30).
     /// - CAL_SHORTFALL: adds 1 debt meal (+5000đ) if debt_cotu_meals < 3, otherwise triggers EVT_COTU_SHOUT.
+    /// - NIGHT: overnight stat rule (QUEST_DESIGN.md §2.3: hunger -= 10; spirit += 15 if has fan & not pawned, else -= 20).
+    /// - END_DEMO_OR_CONTINUE: signals completion of the v0.1 playable demo (fires OnDemoEnded).
     /// </summary>
     public sealed class NarrativeEventRouter : IDisposable
     {
+        public event Action OnDemoEnded;
+
         private readonly DialogueRunner _runner;
         private readonly GameState _state;
 
@@ -45,6 +49,16 @@ namespace SiTu8X.Narrative
                     {
                         _runner.StartScene("EVT_COTU_SHOUT");
                     }
+                    break;
+
+                case "NIGHT":
+                    _state.AddInt(GameState.Hunger, -10);
+                    bool hasWorkingFan = _state.HasItem("item_fan") && !_state.GetFlag("pawn_fan");
+                    _state.AddInt(GameState.Spirit, hasWorkingFan ? 15 : -20);
+                    break;
+
+                case "END_DEMO_OR_CONTINUE":
+                    OnDemoEnded?.Invoke();
                     break;
             }
         }

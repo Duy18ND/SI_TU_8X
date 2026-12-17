@@ -1,3 +1,4 @@
+using System;
 using System.IO;
 using SiTu8X.Narrative;
 using UnityEngine;
@@ -12,6 +13,9 @@ namespace SiTu8X.Core
     public sealed class GameStateHost : MonoBehaviour
     {
         public const string OpeningSceneId = "D00_OPENING";
+
+        public event Action OnDemoEnded;
+        public event Action OnWorldReset;
 
         [Header("Data")]
         [SerializeField] private string narrativeFolder = "Narrative";
@@ -59,6 +63,10 @@ namespace SiTu8X.Core
 
         private void OnDestroy()
         {
+            if (_eventRouter != null)
+            {
+                _eventRouter.OnDemoEnded -= HandleRouterDemoEnded;
+            }
             _hudState?.Dispose();
             _eventRouter?.Dispose();
             _questLog?.Dispose();
@@ -90,6 +98,19 @@ namespace SiTu8X.Core
             _triggers.Reset();
             _state.ResetToDefaults();
             _questLog.EvaluateAll(notify: true);
+
+            // Reset Player spawn position & notify all world props/encounters to restore initial state
+            var playerGo = GameObject.Find("Player");
+            if (playerGo != null)
+            {
+                var cc = playerGo.GetComponent<CharacterController>();
+                if (cc != null) cc.enabled = false;
+                playerGo.transform.position = Vector3.zero;
+                playerGo.transform.rotation = Quaternion.identity;
+                if (cc != null) cc.enabled = true;
+            }
+
+            OnWorldReset?.Invoke();
 
             if (startWithOpening && _database.HasScene(OpeningSceneId))
             {
@@ -130,8 +151,11 @@ namespace SiTu8X.Core
             _triggers = new TriggerTable(_database, _state);
             _runner = new DialogueRunner(_database, _state);
             _eventRouter = new NarrativeEventRouter(_runner, _state);
+            _eventRouter.OnDemoEnded += HandleRouterDemoEnded;
             _hudState = new GameHudState(_state, _questLog, deadlineMinutes, initialObjective);
         }
+
+        private void HandleRouterDemoEnded() => OnDemoEnded?.Invoke();
 
         private void EnsureAct1Started()
         {

@@ -22,6 +22,28 @@ namespace SiTu8X.Interaction
 
         private bool _pickedUp;
 
+        private void Awake()
+        {
+            if (gameStateHost != null)
+            {
+                gameStateHost.OnWorldReset += HandleWorldReset;
+            }
+        }
+
+        private void OnDestroy()
+        {
+            if (gameStateHost != null)
+            {
+                gameStateHost.OnWorldReset -= HandleWorldReset;
+            }
+        }
+
+        private void HandleWorldReset()
+        {
+            _pickedUp = false;
+            gameObject.SetActive(true);
+        }
+
         public string DisplayName => displayName;
         public bool CanInteractE => !_pickedUp && inspectController != null;
         public string InteractPromptE => interactPromptE;
