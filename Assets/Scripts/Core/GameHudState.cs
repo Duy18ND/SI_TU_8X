@@ -1,4 +1,5 @@
 using System;
+using SiTu8X.Narrative;
 
 namespace SiTu8X.Core
 {
@@ -35,137 +36,79 @@ namespace SiTu8X.Core
     }
 
     /// <summary>
-    /// Pure C# runtime HUD state holder (GDD §6: plain C# class, never mutating ScriptableObjects).
-    /// M2 GameState will drive or wrap this directly without touching HUD code.
+    /// HUD-facing adapter over the narrative GameState (single source of truth since M2).
+    /// Re-emits a HudStateSnapshot whenever a HUD-relevant value changes.
+    /// The objective line is held here until QuestLog (T14) drives it.
     /// </summary>
-    public sealed class GameHudState
+    public sealed class GameHudState : IDisposable
     {
+        private const string ReachedXomTroFlag = "reached_xomtro";
+
         public event Action<HudStateSnapshot> OnChanged;
 
-        private int _money;
-        private int _hunger;
-        private int _spirit;
-        private int _clockMinutes;
-        private int _deadlineMinutes;
-        private bool _showDeadline;
+        private readonly GameState _state;
+        private readonly int _deadlineMinutes;
+        private readonly bool _hasDeadlineFlag;
         private string _objectiveText;
 
-        public GameHudState(
-            int initialMoney = 450000,
-            int initialHunger = 60,
-            int initialSpirit = 70,
-            int initialClockMinutes = 930, // 15:30
-            int deadlineMinutes = 1020,    // 17:00
-            bool showDeadline = true,
-            string initialObjective = "Hỏi đường Bà Ba Trà Đá")
+        public GameHudState(GameState state, int deadlineMinutes, string initialObjective)
         {
-            _money = initialMoney;
-            _hunger = ClampStat(initialHunger);
-            _spirit = ClampStat(initialSpirit);
-            _clockMinutes = Math.Max(0, initialClockMinutes);
+            _state = state ?? throw new ArgumentNullException(nameof(state));
             _deadlineMinutes = deadlineMinutes;
-            _showDeadline = showDeadline;
-            _objectiveText = initialObjective;
+            _objectiveText = initialObjective ?? string.Empty;
+            _hasDeadlineFlag = state.Database.IsFlag(ReachedXomTroFlag);
+            _state.OnChanged += HandleStateChanged;
         }
 
         public HudStateSnapshot Snapshot => new HudStateSnapshot(
-            _money, _hunger, _spirit, _clockMinutes, _deadlineMinutes, _showDeadline, _objectiveText);
+            _state.GetInt(GameState.Money),
+            _state.GetInt(GameState.Hunger),
+            _state.GetInt(GameState.Spirit),
+            _state.GetInt(GameState.Clock),
+            _deadlineMinutes,
+            !_hasDeadlineFlag || !_state.GetFlag(ReachedXomTroFlag),
+            _objectiveText);
 
-        public void AddMoney(int delta)
-        {
-            if (delta == 0) return;
-            _money = Math.Max(0, _money + delta);
-            NotifyChanged();
-        }
-
-        public void AddHunger(int delta)
-        {
-            int next = ClampStat(_hunger + delta);
-            if (next == _hunger) return;
-            _hunger = next;
-            NotifyChanged();
-        }
-
-        public void AddSpirit(int delta)
-        {
-            int next = ClampStat(_spirit + delta);
-            if (next == _spirit) return;
-            _spirit = next;
-            NotifyChanged();
-        }
-
-        public void AdvanceClock(int minutes)
-        {
-            if (minutes == 0) return;
-            _clockMinutes = Math.Max(0, _clockMinutes + minutes);
-            NotifyChanged();
-        }
+        public void AddMoney(int delta) => _state.AddInt(GameState.Money, delta);
+        public void AddHunger(int delta) => _state.AddInt(GameState.Hunger, delta);
+        public void AddSpirit(int delta) => _state.AddInt(GameState.Spirit, delta);
+        public void AdvanceClock(int minutes) => _state.AdvanceTime(minutes);
 
         public void SetObjective(string objectiveText)
         {
             string normalized = objectiveText ?? string.Empty;
             if (string.Equals(_objectiveText, normalized, StringComparison.Ordinal)) return;
             _objectiveText = normalized;
-            NotifyChanged();
-        }
-
-        public void SetShowDeadline(bool show)
-        {
-            if (_showDeadline == show) return;
-            _showDeadline = show;
-            NotifyChanged();
+            OnChanged?.Invoke(Snapshot);
         }
 
         public void ApplyDelta(int moneyDelta, int hungerDelta, int spiritDelta, int clockDeltaMinutes, string newObjective = null)
         {
-            bool changed = false;
-
-            if (moneyDelta != 0)
-            {
-                int nextMoney = Math.Max(0, _money + moneyDelta);
-                if (nextMoney != _money) { _money = nextMoney; changed = true; }
-            }
-
-            if (hungerDelta != 0)
-            {
-                int nextHunger = ClampStat(_hunger + hungerDelta);
-                if (nextHunger != _hunger) { _hunger = nextHunger; changed = true; }
-            }
-
-            if (spiritDelta != 0)
-            {
-                int nextSpirit = ClampStat(_spirit + spiritDelta);
-                if (nextSpirit != _spirit) { _spirit = nextSpirit; changed = true; }
-            }
-
-            if (clockDeltaMinutes != 0)
-            {
-                int nextClock = Math.Max(0, _clockMinutes + clockDeltaMinutes);
-                if (nextClock != _clockMinutes) { _clockMinutes = nextClock; changed = true; }
-            }
-
-            if (!string.IsNullOrEmpty(newObjective) && !string.Equals(_objectiveText, newObjective, StringComparison.Ordinal))
-            {
-                _objectiveText = newObjective;
-                changed = true;
-            }
-
-            if (changed)
-            {
-                NotifyChanged();
-            }
+            if (moneyDelta != 0) _state.AddInt(GameState.Money, moneyDelta);
+            if (hungerDelta != 0) _state.AddInt(GameState.Hunger, hungerDelta);
+            if (spiritDelta != 0) _state.AddInt(GameState.Spirit, spiritDelta);
+            if (clockDeltaMinutes != 0) _state.AdvanceTime(clockDeltaMinutes);
+            if (!string.IsNullOrEmpty(newObjective)) SetObjective(newObjective);
         }
 
-        private static int ClampStat(int value)
+        public void Dispose()
         {
-            if (value < 0) return 0;
-            if (value > 100) return 100;
-            return value;
+            _state.OnChanged -= HandleStateChanged;
         }
 
-        private void NotifyChanged()
+        private void HandleStateChanged(string key)
         {
-            OnChanged?.Invoke(Snapshot);
+            switch (key)
+            {
+                case "*":
+                case GameState.Money:
+                case GameState.Hunger:
+                case GameState.Spirit:
+                case GameState.Clock:
+                case "flag:" + ReachedXomTroFlag:
+                    OnChanged?.Invoke(Snapshot);
+                    break;
+            }
         }
     }
 }

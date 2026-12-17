@@ -1,0 +1,14 @@
+{
+    "name": "SiTu8X.Narrative",
+    "rootNamespace": "SiTu8X.Narrative",
+    "references": [],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": true
+}
