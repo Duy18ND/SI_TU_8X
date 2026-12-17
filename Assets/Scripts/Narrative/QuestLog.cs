@@ -64,22 +64,64 @@ namespace SiTu8X.Narrative
                     }
 
                     // 2. Complete objectives whose condition is met (irreversible per schema §4.2)
+                    //    Also auto-discover & complete prose-triggered side quests (e.g. S01_DRAMA_HAI, S03_VNET_BOOTH)
+                    //    once their parent quest is Active and their objective condition fires.
                     foreach (QuestDef quest in _db.Quests)
                     {
-                        if (_state.GetQuestStatus(quest.Id) != QuestStatus.Active) continue;
+                        QuestStatus status = _state.GetQuestStatus(quest.Id);
+                        if (status == QuestStatus.NotStarted)
+                        {
+                            if (IsMainQuest(quest)) continue;
+                            if (!string.IsNullOrEmpty(quest.ParentId) &&
+                                _state.GetQuestStatus(quest.ParentId) != QuestStatus.Active)
+                            {
+                                continue;
+                            }
+
+                            IReadOnlyList<ObjectiveDef> sideObjs = _db.GetObjectivesForQuest(quest.Id);
+                            bool anyTriggered = false;
+                            for (int i = 0; i < sideObjs.Count; i++)
+                            {
+                                if (!string.IsNullOrEmpty(sideObjs[i].CompleteCondition) &&
+                                    ConditionEvaluator.Evaluate(sideObjs[i].CompleteCondition, _state))
+                                {
+                                    anyTriggered = true;
+                                    break;
+                                }
+                            }
+                            if (!anyTriggered) continue;
+
+                            _state.StartQuest(quest.Id);
+                            status = QuestStatus.Active;
+                            passChanged = true;
+                        }
+
+                        if (status != QuestStatus.Active) continue;
 
                         IReadOnlyList<ObjectiveDef> objs = _db.GetObjectivesForQuest(quest.Id);
+                        bool allRequiredDone = objs.Count > 0;
                         for (int i = 0; i < objs.Count; i++)
                         {
                             ObjectiveDef obj = objs[i];
-                            if (_state.IsObjectiveDone(obj.Id)) continue;
-                            if (string.IsNullOrEmpty(obj.CompleteCondition)) continue;
-
-                            if (ConditionEvaluator.Evaluate(obj.CompleteCondition, _state))
+                            if (!_state.IsObjectiveDone(obj.Id) && !string.IsNullOrEmpty(obj.CompleteCondition))
                             {
-                                _state.CompleteObjective(obj.Id);
-                                passChanged = true;
+                                if (ConditionEvaluator.Evaluate(obj.CompleteCondition, _state))
+                                {
+                                    _state.CompleteObjective(obj.Id);
+                                    passChanged = true;
+                                }
                             }
+
+                            if (!_state.IsObjectiveDone(obj.Id))
+                            {
+                                allRequiredDone = false;
+                            }
+                        }
+
+                        if (!IsMainQuest(quest) && allRequiredDone)
+                        {
+                            _state.CompleteQuest(quest.Id);
+                            passChanged = true;
                         }
                     }
 

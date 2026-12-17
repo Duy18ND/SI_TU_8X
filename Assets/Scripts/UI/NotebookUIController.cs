@@ -37,6 +37,7 @@ namespace SiTu8X.UI
         [SerializeField] private FirstPersonController playerController;
         [SerializeField] private InteractionRaycaster interactionRaycaster;
         [SerializeField] private InGameHudController hudController;
+        [SerializeField] private InspectCanvasController inspectController;
 
         [Header("Notebook UI")]
         [SerializeField] private GameObject notebookRoot;
@@ -118,6 +119,30 @@ namespace SiTu8X.UI
                 _dirty = false;
                 RefreshPages();
             }
+
+            if (_isOpen &&
+                rightBodyText != null &&
+                inspectController != null &&
+                !inspectController.IsOpen &&
+                Mouse.current != null &&
+                Mouse.current.leftButton.wasPressedThisFrame)
+            {
+                int linkIndex = TMP_TextUtilities.FindIntersectingLink(rightBodyText, Mouse.current.position.ReadValue(), null);
+                if (linkIndex >= 0 && linkIndex < rightBodyText.textInfo.linkCount)
+                {
+                    string clickedItemId = rightBodyText.textInfo.linkInfo[linkIndex].GetLinkID();
+                    OpenPaperItem(clickedItemId);
+                }
+            }
+        }
+
+        public bool OpenPaperItem(string itemId)
+        {
+            if (!_isOpen || inspectController == null || gameStateHost == null) return false;
+            if (!gameStateHost.State.HasItem(itemId) || !InspectCanvasController.CanInspectItem(itemId)) return false;
+
+            SetOpen(false, instant: true);
+            return inspectController.ShowDocument(itemId, returnToNotebook: true);
         }
 
         public void SetOpen(bool open, bool instant = false)
@@ -170,11 +195,13 @@ namespace SiTu8X.UI
 
         private void HandleTabPressed(InputAction.CallbackContext _)
         {
+            if (inspectController != null && inspectController.IsOpen) return;
             SetOpen(!_isOpen);
         }
 
         private void HandleEscPressed(InputAction.CallbackContext _)
         {
+            if (inspectController != null && inspectController.IsOpen) return;
             if (_isOpen)
             {
                 SetOpen(false);
@@ -366,7 +393,17 @@ namespace SiTu8X.UI
                 {
                     string itemId = state.Items[i];
                     ItemDef def = db.GetItem(itemId);
-                    _sb.Append("• <b>").Append(def != null ? def.NameVi : itemId).Append("</b>");
+                    string itemName = def != null ? def.NameVi : itemId;
+                    if (InspectCanvasController.CanInspectItem(itemId))
+                    {
+                        _sb.Append("• <link=\"").Append(itemId).Append("\"><b><u>")
+                           .Append(itemName)
+                           .Append("</u></b> <color=#C8372D>[Soi]</color></link>");
+                    }
+                    else
+                    {
+                        _sb.Append("• <b>").Append(itemName).Append("</b>");
+                    }
                     if (def != null && !string.IsNullOrEmpty(def.SourceVi))
                     {
                         _sb.Append(" <color=#5C6670>(").Append(def.SourceVi).Append(")</color>");

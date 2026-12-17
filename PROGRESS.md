@@ -1,29 +1,28 @@
-# PROGRESS — Sĩ Tử 8x: America Đình (hè 2004) (MODE: UNITY)
-- **Updated:** `2026-12-17 15:02` · **Branch/Commit:** `main@30d46e8` (+ uncommitted M3.1 `T16`–`T18` scene, scripts & `triggers_8x.csv`)
+# PROGRESS — Sĩ Tử 8x: America Đình (hè 2004)
+- **Mode / Stack:** `UNITY` · `Unity 6 (6000.6.3f1), URP 3D, C#, uGUI + TextMeshPro, New Input System`
+- **Updated:** `2026-12-17 15:50` · **Branch/Commit:** `main@cfd03ce` (+ uncommitted M3.2 `T19`–`T20` verified)
 - **Last Agent:** `Gemini Antigravity (Gemini 4 Carbon High)`
 - **Handoff Mode:** `sequential` · **Next Agent:** `Gemini Antigravity (Gemini 4 Carbon High / Neon High)`
-- **Phase:** **M0 DONE (4/4)** · **M1 DONE (3/3)** · **M2 DONE (8/8)** · **M3 IN PROGRESS (3/10 — M3.1 `T16`–`T18` DONE; next M3.2 Act 1 `T19`–`T20`)**
 
 ## Active Workers & File Locks
 | Agent / Model | Branch / Worktree | Owned Scope (Files/Dirs) | Task | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | *(none — free to claim)* | | | | |
 
+## Tasks & Progress
+- [x] **M0 (`T01`–`T04`)** & **M1 (`T05`–`T07`)** & **M2 (`T08`–`T15`)** — Core CSV, GameState, DialogueRunner, QuestLog, Sổ Tay, Quán Cô Tư (`15/15 xong`)
+- [x] **M3.1 (`T16`–`T18`)** — Greybox 4 khu `Ngo199.unity`, `triggers_8x.csv` (39 dòng), `OpeningCanvas` 7 khung (`79/79` EditMode + Play Mode QA, commit `cfd03ce`)
+- [x] **M3.2 (`T19`–`T20`)** — `InspectCanvas` (`Order 40`, `[T]` bản dịch chữ in), Balo đầu ngõ, link `[Soi]` Sổ Tay, cổng chặn Xóm Trọ & sự kiện phụ Hồi 1 (`82/82` EditMode + 4 ảnh QA; `20/25` task v0.1 xong)
+- [ ] **Feature mới (Đang chờ `duyệt` Gate thiết kế):** Tiểu phẩm Meme Tình Huống Bất Ngờ theo nhịp (*Giang hồ mạng Huấn/Trường Con, Idol livestream, Pháp sư Wibu...*) *(model fit: `Gemini 4 Carbon High`)*
+- [ ] **M3.3 (`T21`–`T24`)** — Hồi 2 trọn vẹn: Bẫy cọc 50k, soi 5 lỗi Phòng 405, mặc cả 280k/300k, dọn 8 rác + 3 di vật + 3 đồ dùng Phòng 404, Đêm đầu & Thẻ kết demo `END_DEMO_OR_CONTINUE` *(model fit: `Gemini 4 Carbon High`)*
+- [ ] **M3.4 (`T25`)** — `MenuCanvas` (Main Menu `Chơi mới`/`Thoát` + Pause `Esc` reset sạch `GameState`), chốt M3 (`10/10`) *(model fit: `Gemini 4 Neon High`)*
+- [ ] **M4a & M4b** — 11 texture chữ + 7 tranh mở màn, playtest 6 ca kiểm, ánh sáng/âm thanh CC0 & xuất `.exe` *(model fit: `Gemini 4 Neon High` + `Claude Sonnet` cross-review)*
+
 ## Last Completed & Verification
-- **M3.1 (`T16`–`T18`) DONE & Verified in Unity 6 (`6000.6.3f1`)**:
-  - `T16`: Built 4-zone greybox in `Assets/Scenes/Ngo199.unity` (Zone 1 Ngõ 199, Zone 2 Sân Xóm Trọ, Zone 3 Phòng 405, Zone 4 Phòng 404) with zero floor-seam gaps, doorway lintels, and forward-facing Vietnamese 3D world signs; verified `CharacterController.Move` traversal across all 4 zones (`WalkAlleyToCourt=True`, `WalkTo405=True`, `WalkBackCourt=True`, `WalkTo404=True`).
-  - `T17`: Authored `Assets/StreamingAssets/Narrative/triggers_8x.csv` (39 trigger rows, mirrored at root `triggers_8x.csv`), `TriggerTable.cs`, `WorldTriggerInteractable.cs`, `WorldZoneTrigger.cs`, `ConditionalBlocker.cs`; audited 31 scene interactables + 2 enter zones (`MissingTriggerIds=0`, `GateBlocked=True`, `Door404Blocked=True`); **79/79 EditMode tests PASSED (`0` failed)**.
-  - `T18`: Built `OpeningCanvas` (Order 25, 7-frame 16:9 greybox storyboard in upper 72%) + `OpeningSkipCanvas` (Order 60, `[Esc / Giữ Space] Bỏ qua`); verified Frame 1 + `D00_OPENING_002` paper box rendering and Skip state (`Money=450000`, `Clock=930`, `Items=3`, `Q00=Done`, `Q01=Active`, `0` Console errors) with Game View screenshots (`Screenshots/m31_01_opening_frame1.png`, `m31_02_ngo199_spawn.png`, `m31_03_xomtro_courtyard.png`).
-  - Marked `T16`, `T17`, `T18` = `Xong` in `TASKS_v0.1.xlsx`.
+- Completed **M3.2 (`T19`–`T20`)**: `InspectCanvasController.cs`, `BackpackInspectInteractable.cs`, `NotebookUIController.cs` `[Soi]` links, `QuestLog.cs` side-quest sync, `Act1FlowTests.cs`; **`82/82` EditMode tests PASSED**, **`0` Console errors/warnings**, 4 Game View QA screenshots (`Screenshots/m32_01..04_*.png`), marked `T19`–`T20` = `Xong` in `TASKS_v0.1.xlsx`.
 
 ## Next Task (Start Here)
-- **M3.2 — Hồi 1 End-to-End Playthrough & Inspect Overlay (`T19`–`T20`)**:
-  1. `T19` (P0): Verify/implement `InspectCanvas` (`F` / click from `NotebookCanvas` for `item_address_note`, `TRG_POLE` flyer 300k, `TRG_POLE_LO99`), full `D01_INTRO` -> `D01_BABA` (all 3 choices incl. Nhổn detour) -> `D01_POLE` -> `TRG_GATE` (`Blocker_XomTroGate` blocks until `heard_tien404 && took_flyer_room`, then unlocks into `D02_BASAU_GREET`).
-  2. `T20` (P1): Verify optional Act 1 encounters (`TRG_DRAMA` "Hải! Quay xe!" `once=1`, `TRG_BOOTH` V-NÉT, `TRG_CHUTAM` closed pawnshop) + EditMode/PlayMode tests & Game View QA.
-  3. Optional local git commit for M3.1 (`T16`–`T18`) before starting M3.2.
-
-## Key Active Files
-- `Assets/Scenes/Ngo199.unity`, `Assets/StreamingAssets/Narrative/triggers_8x.csv`, `Assets/Scripts/Core/GameStateHost.cs`, `Assets/Scripts/Narrative/TriggerTable.cs`, `Assets/Scripts/Interaction/WorldTriggerInteractable.cs`, `Assets/Scripts/Interaction/WorldZoneTrigger.cs`, `Assets/Scripts/Interaction/ConditionalBlocker.cs`, `Assets/Scripts/UI/OpeningCanvasController.cs`, `TASKS_v0.1.xlsx`
+- Commit local M3.2 (`T19`–`T20`), chốt hướng thiết kế **Tiểu phẩm Meme Tình Huống Bất Ngờ** (Cách 1 / 2 / 3 Hybrid), rồi triển khai cùng **M3.3 (`T21`–`T24`)** trên `Assets/Scenes/Ngo199.unity`, `dialogues_8x.csv`, `triggers_8x.csv`.
 
 ## Blockers / Decisions
-- None. Unity Editor (`PID 25524`, port `7800`, `autoTick=true`) is running cleanly in Edit Mode (`playMode=stopped`, `consoleErrors=0`).
+- Chờ user chốt **Cách 1 / 2 / 3 (Hybrid)** (`duyệt`) cho tính năng Tiểu phẩm Meme Bất Ngờ (hoặc làm xong **M3.3 `T21`–`T24`** trước rồi ghép bể tiểu phẩm). Unity Editor tạm đóng sau khi server restart (mở lại sạch khi chạy task kế tiếp).

@@ -20,8 +20,11 @@ namespace SiTu8X.Interaction
         [SerializeField] private string inspectPromptF = "Soi";
 
         [Header("Optional Behaviour")]
-        [Tooltip("Deactivate this GameObject once its one-shot trigger fires (e.g. picked-up trash/items).")]
+        [Tooltip("Deactivate this GameObject once its one-shot trigger completes (e.g. picked-up trash/items or dispersed crowd).")]
         [SerializeField] private bool hideAfterOnceTrigger;
+        [SerializeField] private GameObject extraObjectToHide;
+
+        private bool _hideOnSceneEndPending;
 
         public string TriggerId => triggerId;
         public string DisplayName => displayName;
@@ -50,6 +53,15 @@ namespace SiTu8X.Interaction
             TryFire(TriggerInput.InspectF);
         }
 
+        private void OnDisable()
+        {
+            if (_hideOnSceneEndPending && gameStateHost != null)
+            {
+                gameStateHost.Runner.OnSceneEnded -= HandleRunnerSceneEnded;
+                _hideOnSceneEndPending = false;
+            }
+        }
+
         private void TryFire(TriggerInput input)
         {
             if (gameStateHost == null || string.IsNullOrEmpty(triggerId)) return;
@@ -58,9 +70,36 @@ namespace SiTu8X.Interaction
             {
                 if (hideAfterOnceTrigger && fired.Once)
                 {
-                    gameObject.SetActive(false);
+                    if (gameStateHost.Runner.IsRunning)
+                    {
+                        if (!_hideOnSceneEndPending)
+                        {
+                            _hideOnSceneEndPending = true;
+                            gameStateHost.Runner.OnSceneEnded += HandleRunnerSceneEnded;
+                        }
+                    }
+                    else
+                    {
+                        HideTargets();
+                    }
                 }
             }
+        }
+
+        private void HandleRunnerSceneEnded(string _)
+        {
+            if (gameStateHost != null)
+            {
+                gameStateHost.Runner.OnSceneEnded -= HandleRunnerSceneEnded;
+            }
+            _hideOnSceneEndPending = false;
+            HideTargets();
+        }
+
+        private void HideTargets()
+        {
+            if (extraObjectToHide != null) extraObjectToHide.SetActive(false);
+            gameObject.SetActive(false);
         }
     }
 }
