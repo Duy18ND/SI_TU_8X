@@ -5,9 +5,8 @@ using UnityEngine;
 namespace SiTu8X.Interaction
 {
     /// <summary>
-    /// T17: Data-driven world interactable backed by triggers_8x.csv (TriggerTable).
-    /// Exposes [E] and/or [F] dynamically only when a matching trigger condition is currently true.
-    /// Optionally hides itself once exhausted and reveals a hidden prop underneath (e.g. Room 404 relics).
+    /// T17: Data-driven world prop/NPC wired to triggers_8x.csv by triggerId.
+    /// Dynamically reports CanInteractE / CanInspectF from TriggerTable so completed once=1 props hide prompts automatically.
     /// </summary>
     public sealed class WorldTriggerInteractable : MonoBehaviour, IInteractable
     {
@@ -15,81 +14,52 @@ namespace SiTu8X.Interaction
         [SerializeField] private GameStateHost gameStateHost;
         [SerializeField] private string triggerId;
 
-        [Header("Display")]
-        [SerializeField] private string displayName;
-        [SerializeField] private string promptE = "Tương tác";
-        [SerializeField] private string promptF = "Soi";
+        [Header("Display Prompts")]
+        [SerializeField] private string displayName = "Vật thể";
+        [SerializeField] private string interactPromptE = "Tương tác";
+        [SerializeField] private string inspectPromptF = "Soi";
 
-        [Header("Optional World Effects")]
-        [SerializeField] private bool hideWhenExhausted;
-        [SerializeField] private GameObject revealObjectOnFire;
+        [Header("Optional Behaviour")]
+        [Tooltip("Deactivate this GameObject once its one-shot trigger fires (e.g. picked-up trash/items).")]
+        [SerializeField] private bool hideAfterOnceTrigger;
 
         public string TriggerId => triggerId;
         public string DisplayName => displayName;
-        public string InteractPromptE => promptE;
-        public string InspectPromptF => promptF;
 
-        public bool CanInteractE => HasValidTrigger(TriggerInput.InteractE);
-        public bool CanInspectF => HasValidTrigger(TriggerInput.InspectF);
+        public bool CanInteractE =>
+            gameStateHost != null &&
+            !string.IsNullOrEmpty(triggerId) &&
+            gameStateHost.Triggers.CanTrigger(triggerId, TriggerInput.InteractE);
 
-        private void OnEnable()
-        {
-            if (gameStateHost != null)
-            {
-                gameStateHost.State.OnChanged += HandleStateChanged;
-            }
-        }
+        public string InteractPromptE => interactPromptE;
 
-        private void OnDisable()
-        {
-            if (gameStateHost != null && gameStateHost.State != null)
-            {
-                gameStateHost.State.OnChanged -= HandleStateChanged;
-            }
-        }
+        public bool CanInspectF =>
+            gameStateHost != null &&
+            !string.IsNullOrEmpty(triggerId) &&
+            gameStateHost.Triggers.CanTrigger(triggerId, TriggerInput.InspectF);
+
+        public string InspectPromptF => inspectPromptF;
 
         public void OnInteractE(InteractionContext context)
         {
-            Fire(TriggerInput.InteractE);
+            TryFire(TriggerInput.InteractE);
         }
 
         public void OnInspectF(InteractionContext context)
         {
-            Fire(TriggerInput.InspectF);
+            TryFire(TriggerInput.InspectF);
         }
 
-        private bool HasValidTrigger(TriggerInput input)
-        {
-            if (gameStateHost == null || string.IsNullOrEmpty(triggerId)) return false;
-            return gameStateHost.Triggers.TryResolve(triggerId, input, gameStateHost.State, out _);
-        }
-
-        private void Fire(TriggerInput input)
+        private void TryFire(TriggerInput input)
         {
             if (gameStateHost == null || string.IsNullOrEmpty(triggerId)) return;
 
-            if (gameStateHost.Triggers.TryFire(triggerId, input, gameStateHost.State, gameStateHost.Runner, out _))
+            if (gameStateHost.Triggers.TryExecute(triggerId, input, gameStateHost.Runner, out TriggerDef fired))
             {
-                if (revealObjectOnFire != null && !revealObjectOnFire.activeSelf)
+                if (hideAfterOnceTrigger && fired.Once)
                 {
-                    revealObjectOnFire.SetActive(true);
+                    gameObject.SetActive(false);
                 }
-
-                RefreshExhaustedVisibility();
-            }
-        }
-
-        private void HandleStateChanged(string _)
-        {
-            RefreshExhaustedVisibility();
-        }
-
-        private void RefreshExhaustedVisibility()
-        {
-            if (!hideWhenExhausted) return;
-            if (!CanInteractE && !CanInspectF && gameObject.activeSelf)
-            {
-                gameObject.SetActive(false);
             }
         }
     }

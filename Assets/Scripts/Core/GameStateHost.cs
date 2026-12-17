@@ -127,7 +127,7 @@ namespace SiTu8X.Core
 
             _state = new GameState(_database);
             _questLog = new QuestLog(_database, _state);
-            _triggers = new TriggerTable(_database);
+            _triggers = new TriggerTable(_database, _state);
             _runner = new DialogueRunner(_database, _state);
             _eventRouter = new NarrativeEventRouter(_runner, _state);
             _hudState = new GameHudState(_state, _questLog, deadlineMinutes, initialObjective);
