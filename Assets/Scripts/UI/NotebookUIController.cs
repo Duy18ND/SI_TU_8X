@@ -28,7 +28,7 @@ namespace SiTu8X.UI
         {
             { "NOTE_SUNDAY_CALL", "Chủ nhật 17:00: ra bốt V-NÉT gọi điện về số bác Bảy." },
             { "NOTE_BREAKER", "Giấy nhắc cầu dao: rút quạt trước khi cắm bếp lò xo." },
-            { "PAGE_HONG_CHUYEN", "Hóng chuyện đầu ngõ: 'Hải! Quay xe!' — cặp phòng 403." },
+            { "PAGE_HONG_CHUYEN", "Đêm đầu cổng xóm trọ: 'Hải! Quay xe!' — cặp phòng 403 cãi nhau bị quay lại." },
             { "CHECKLIST_SUNDAY", "Trước cuộc gọi Chủ nhật: kiểm tra nợ Cô Tư, chuộc đồ, mua thẻ A-Lô." }
         };
 
@@ -36,14 +36,14 @@ namespace SiTu8X.UI
         {
             { "MEME_AMERICA_DINH", "America Đình — Bến xe Mỹ Đình nắng 40°C" },
             { "MEME_TAM_CHIEU", "Tấm chiếu mới — Bị xe ôm quần ba vòng" },
-            { "MEME_QUAY_XE", "Hải! Quay xe! — Cặp đôi phòng 403" },
+            { "MEME_QUAY_XE", "Hải! Quay xe! — Cãi nhau dưới đèn đường buổi tối" },
             { "MEME_AO_THAT", "Ảo thật đấy — Phòng trọ 'nhìn ra hồ'" },
             { "MEME_CAI_NIT", "Còn đúng cái nịt! — Bẫy giữ chỗ 50k" },
-            { "MEME_HUAN_DAO_LY", "Giang hồ đạo lý — Nợ 9.000₫ cơm đậu Cô Tư" },
-            { "MEME_CHIEN_THAN_REVIEW", "Chiến thần Review — Ăn chổi đót Bà Ba" },
-            { "MEME_IDOL_MUA_QUAT", "Idol múa quạt — Livestream bên bể nước" },
-            { "MEME_CHU_TICH_LUA_GA", "Chủ tịch tuổi 18 — Đi mượn xe đạp Hòa Bình" },
-            { "MEME_PHAP_SU_WIBU", "Pháp sư Wibu 402 — Phong ấn đề Tích phân" }
+            { "MEME_HUAN_DAO_LY", "Giang hồ đạo lý — Có làm mới có ăn, nợ 9.000₫ cơm đậu" },
+            { "MEME_CHIEN_THAN_REVIEW", "Chiến thần diễn đàn — Đòi chấm 1 điểm, ăn chổi đót Bà Ba" },
+            { "MEME_IDOL_MUA_QUAT", "Vũ công đài cassette — Múa quạt bên bể nước suýt sập cầu dao" },
+            { "MEME_CHU_TICH_LUA_GA", "Chủ tịch đa cấp 2004 — Mượn xe đạp Hòa Bình đi họp" },
+            { "MEME_PHAP_SU_WIBU", "Sĩ tử phòng 402 — Quấn chăn con công kết ấn Phân thân" }
         };
 
         [Header("Bindings")]
@@ -192,6 +192,7 @@ namespace SiTu8X.UI
                 {
                     hudController.SetCrosshairVisible(false);
                     hudController.ClearFeedbackToast();
+                    hudController.SetHudVisible(false);
                 }
             }
             else
@@ -209,21 +210,33 @@ namespace SiTu8X.UI
                     playerController.SetCursorLocked(true);
                 }
                 if (interactionRaycaster != null) interactionRaycaster.IsInteractionLocked = false;
-                if (hudController != null) hudController.SetCrosshairVisible(true);
+                if (hudController != null)
+                {
+                    bool keepHudHidden = MainAndPauseMenuController.IsAnyMenuOpen ||
+                                         (inspectController != null && inspectController.IsOpen);
+                    if (!keepHudHidden)
+                    {
+                        hudController.SetHudVisible(true);
+                    }
+                    hudController.SetCrosshairVisible(!keepHudHidden);
+                }
             }
         }
 
         private void HandleTabPressed(InputAction.CallbackContext _)
         {
+            if (MainAndPauseMenuController.IsAnyMenuOpen) return;
             if (inspectController != null && inspectController.IsOpen) return;
             SetOpen(!_isOpen);
         }
 
         private void HandleEscPressed(InputAction.CallbackContext _)
         {
+            if (MainAndPauseMenuController.IsAnyMenuOpen) return;
             if (inspectController != null && inspectController.IsOpen) return;
             if (_isOpen)
             {
+                MainAndPauseMenuController.ConsumeEscapeThisFrame();
                 SetOpen(false);
             }
         }
@@ -291,7 +304,7 @@ namespace SiTu8X.UI
 
             if (state.Album.Count > 0)
             {
-                _sb.Append("\n<color=#C8372D><b>KÝ SỰ MEME ĐÃ GẶP (").Append(state.Album.Count).Append(")</b></color>\n<size=78%><line-height=90%>");
+                _sb.Append("\n<color=#C8372D><b>KÝ SỰ MEME ĐÃ GẶP (").Append(state.Album.Count).Append('/').Append(MemeCatalog.TotalFor(state.GetInt(GameState.Day))).Append(")</b></color>\n<size=74%><line-height=86%>");
                 for (int i = 0; i < state.Album.Count; i++)
                 {
                     string memeId = state.Album[i];
@@ -410,7 +423,7 @@ namespace SiTu8X.UI
             }
 
             // Section 2: Trong Balo
-            _sb.Append("\n<color=#C8372D><b>TRONG BALO</b></color>\n");
+            _sb.Append("\n<color=#C8372D><b>TRONG BALO</b></color> <size=80%><color=#5C6670>(Bấm [Soi] để xem lại)</color></size>\n");
             if (state.Items.Count == 0)
             {
                 _sb.Append("<color=#5C6670>(Balo đang trống)</color>\n");

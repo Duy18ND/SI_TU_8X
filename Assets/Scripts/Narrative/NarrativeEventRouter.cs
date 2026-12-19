@@ -8,10 +8,12 @@ namespace SiTu8X.Narrative
     /// - CAL_SHORTFALL: adds 1 debt meal (+5000đ) if debt_cotu_meals < 3, otherwise triggers EVT_COTU_SHOUT.
     /// - NIGHT: overnight stat rule (QUEST_DESIGN.md §2.3: hunger -= 10; spirit += 15 if has fan & not pawned, else -= 20).
     /// - END_DEMO_OR_CONTINUE: signals completion of the v0.1 playable demo (fires OnDemoEnded).
+    /// - END_SCREEN: an ending was reached (fires OnWeekEnded, shown as the week sheet).
     /// </summary>
     public sealed class NarrativeEventRouter : IDisposable
     {
         public event Action OnDemoEnded;
+        public event Action OnWeekEnded;
 
         private readonly DialogueRunner _runner;
         private readonly GameState _state;
@@ -59,6 +61,10 @@ namespace SiTu8X.Narrative
 
                 case "END_DEMO_OR_CONTINUE":
                     OnDemoEnded?.Invoke();
+                    break;
+
+                case "END_SCREEN":
+                    OnWeekEnded?.Invoke();
                     break;
             }
         }

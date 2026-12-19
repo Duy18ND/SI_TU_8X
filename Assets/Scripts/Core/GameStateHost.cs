@@ -15,6 +15,7 @@ namespace SiTu8X.Core
         public const string OpeningSceneId = "D00_OPENING";
 
         public event Action OnDemoEnded;
+        public event Action OnWeekEnded;
         public event Action OnWorldReset;
 
         [Header("Data")]
@@ -36,6 +37,7 @@ namespace SiTu8X.Core
         private DialogueRunner _runner;
         private NarrativeEventRouter _eventRouter;
         private GameHudState _hudState;
+        private bool _deferredToMainMenu;
 
         public NarrativeDatabase Database { get { EnsureInitialized(); return _database; } }
         public GameState State { get { EnsureInitialized(); return _state; } }
@@ -44,13 +46,21 @@ namespace SiTu8X.Core
         public DialogueRunner Runner { get { EnsureInitialized(); return _runner; } }
         public GameHudState HudState { get { EnsureInitialized(); return _hudState; } }
 
+        public Vector3 PlayerSpawnPosition => Vector3.zero;
+
         private void Awake()
         {
             EnsureInitialized();
+            gameObject.AddComponent<DayCycleDirector>().Initialize(this);
         }
 
         private void Start()
         {
+            if (_deferredToMainMenu)
+            {
+                return;
+            }
+
             if (playOpeningOnStart && _database.HasScene(OpeningSceneId))
             {
                 _runner.StartScene(OpeningSceneId);
@@ -61,11 +71,40 @@ namespace SiTu8X.Core
             }
         }
 
+        /// <summary>
+        /// Called by MainAndPauseMenuController.Awake when Main Menu owns initial startup.
+        /// Prevents Opening or Act 1 from starting behind the Main Menu screen.
+        /// </summary>
+        public void DeferStartupToMainMenu()
+        {
+            _deferredToMainMenu = true;
+        }
+
+        /// <summary>
+        /// Resets runtime state, triggers, player position, and world props without starting Opening or Act 1
+        /// (used when returning to the Main Menu screen).
+        /// </summary>
+        public void ResetToMainMenuIdle()
+        {
+            EnsureInitialized();
+            if (_runner.IsRunning)
+            {
+                _runner.Stop();
+            }
+
+            _triggers.Reset();
+            _state.ResetToDefaults();
+            _questLog.EvaluateAll(notify: true);
+            ResetPlayerPosition();
+            OnWorldReset?.Invoke();
+        }
+
         private void OnDestroy()
         {
             if (_eventRouter != null)
             {
                 _eventRouter.OnDemoEnded -= HandleRouterDemoEnded;
+                _eventRouter.OnWeekEnded -= HandleRouterWeekEnded;
             }
             _hudState?.Dispose();
             _eventRouter?.Dispose();
@@ -99,16 +138,7 @@ namespace SiTu8X.Core
             _state.ResetToDefaults();
             _questLog.EvaluateAll(notify: true);
 
-            // Reset Player spawn position & notify all world props/encounters to restore initial state
-            var playerGo = GameObject.Find("Player");
-            if (playerGo != null)
-            {
-                var cc = playerGo.GetComponent<CharacterController>();
-                if (cc != null) cc.enabled = false;
-                playerGo.transform.position = Vector3.zero;
-                playerGo.transform.rotation = Quaternion.identity;
-                if (cc != null) cc.enabled = true;
-            }
+            ResetPlayerPosition();
 
             OnWorldReset?.Invoke();
 
@@ -152,10 +182,25 @@ namespace SiTu8X.Core
             _runner = new DialogueRunner(_database, _state);
             _eventRouter = new NarrativeEventRouter(_runner, _state);
             _eventRouter.OnDemoEnded += HandleRouterDemoEnded;
+            _eventRouter.OnWeekEnded += HandleRouterWeekEnded;
             _hudState = new GameHudState(_state, _questLog, deadlineMinutes, initialObjective);
         }
 
         private void HandleRouterDemoEnded() => OnDemoEnded?.Invoke();
+        private void HandleRouterWeekEnded() => OnWeekEnded?.Invoke();
+
+        private void ResetPlayerPosition()
+        {
+            var playerGo = GameObject.Find("Player");
+            if (playerGo != null)
+            {
+                var cc = playerGo.GetComponent<CharacterController>();
+                if (cc != null) cc.enabled = false;
+                playerGo.transform.position = PlayerSpawnPosition;
+                playerGo.transform.rotation = Quaternion.identity;
+                if (cc != null) cc.enabled = true;
+            }
+        }
 
         private void EnsureAct1Started()
         {

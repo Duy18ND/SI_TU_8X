@@ -12,6 +12,7 @@ namespace SiTu8X.UI
     /// T24: Demo Ending Screen (END_DEMO_OR_CONTINUE, Sorting Order 65) per UNITY_UI_DESIGN.md §5.6.
     /// Warm dark #120E0A backdrop with "Còn 6 ngày. Còn một cuộc gọi.", Day 1 summary stats,
     /// and 2 buttons: "Chơi lại" (full reset with opening) and "Chơi lại từ Ngõ 199" (quick skip to Act 1).
+    /// TM9 (F4): after one of the four endings (END_SCREEN) the same canvas shows the week sheet instead.
     /// </summary>
     public sealed class DemoEndingUIController : MonoBehaviour
     {
@@ -22,6 +23,7 @@ namespace SiTu8X.UI
         [SerializeField] private FirstPersonController playerController;
         [SerializeField] private InteractionRaycaster interactionRaycaster;
         [SerializeField] private InGameHudController hudController;
+        [SerializeField] private MainAndPauseMenuController menuController;
 
         [Header("UI Elements")]
         [SerializeField] private GameObject endingRoot;
@@ -29,6 +31,14 @@ namespace SiTu8X.UI
         [SerializeField] private TMP_Text summaryStatsText;
         [SerializeField] private UnityEngine.UI.Button replayFullButton;
         [SerializeField] private UnityEngine.UI.Button replaySkipOpeningButton;
+
+        private TMP_Text _headlineText;
+        private TMP_Text _subtitleText;
+        private TMP_Text _badgeText;
+        private string _demoHeadline;
+        private string _demoSubtitle;
+        private string _demoBadge;
+        private bool _showWeekReport;
 
         private bool _pendingShowAfterScene;
         private bool _isOpen;
@@ -39,10 +49,22 @@ namespace SiTu8X.UI
         private void Awake()
         {
             if (replayFullButton != null) replayFullButton.onClick.AddListener(HandleReplayFull);
-            if (replaySkipOpeningButton != null) replaySkipOpeningButton.onClick.AddListener(HandleReplayAct1);
+            if (replaySkipOpeningButton != null) replaySkipOpeningButton.onClick.AddListener(HandleSecondaryButton);
+
+            _headlineText = FindText("HeadlineText", out _demoHeadline);
+            _subtitleText = FindText("SubtitleText", out _demoSubtitle);
+            _badgeText = FindText("DemoBadge/BadgeText", out _demoBadge);
 
             if (endingRoot != null) endingRoot.SetActive(false);
             if (canvasGroup != null) canvasGroup.alpha = 0f;
+        }
+
+        private TMP_Text FindText(string path, out string original)
+        {
+            Transform found = endingRoot != null ? endingRoot.transform.Find(path) : null;
+            TMP_Text text = found != null ? found.GetComponent<TMP_Text>() : null;
+            original = text != null ? text.text : string.Empty;
+            return text;
         }
 
         private void OnEnable()
@@ -50,6 +72,7 @@ namespace SiTu8X.UI
             if (gameStateHost != null)
             {
                 gameStateHost.OnDemoEnded += HandleDemoEndedSignal;
+                gameStateHost.OnWeekEnded += HandleWeekEndedSignal;
                 gameStateHost.Runner.OnSceneEnded += HandleRunnerSceneEnded;
             }
         }
@@ -59,6 +82,7 @@ namespace SiTu8X.UI
             if (gameStateHost != null)
             {
                 gameStateHost.OnDemoEnded -= HandleDemoEndedSignal;
+                gameStateHost.OnWeekEnded -= HandleWeekEndedSignal;
                 if (gameStateHost.Runner != null)
                 {
                     gameStateHost.Runner.OnSceneEnded -= HandleRunnerSceneEnded;
@@ -69,7 +93,7 @@ namespace SiTu8X.UI
         private void OnDestroy()
         {
             if (replayFullButton != null) replayFullButton.onClick.RemoveListener(HandleReplayFull);
-            if (replaySkipOpeningButton != null) replaySkipOpeningButton.onClick.RemoveListener(HandleReplayAct1);
+            if (replaySkipOpeningButton != null) replaySkipOpeningButton.onClick.RemoveListener(HandleSecondaryButton);
         }
 
         private void Update()
@@ -108,8 +132,21 @@ namespace SiTu8X.UI
 
         public void ReplayFull() => HandleReplayFull();
         public void ReplayFromAct1() => HandleReplayAct1();
+        public void ReturnToMainMenu() => HandleReturnToMainMenu();
 
         private void HandleDemoEndedSignal()
+        {
+            _showWeekReport = false;
+            ShowNowOrAfterScene();
+        }
+
+        private void HandleWeekEndedSignal()
+        {
+            _showWeekReport = true;
+            ShowNowOrAfterScene();
+        }
+
+        private void ShowNowOrAfterScene()
         {
             if (gameStateHost != null && gameStateHost.Runner.IsRunning)
             {
@@ -143,20 +180,60 @@ namespace SiTu8X.UI
         {
             if (summaryStatsText == null || gameStateHost == null) return;
             GameState s = gameStateHost.State;
+
+            if (_showWeekReport)
+            {
+                WeekReport report = WeekReport.Build(s);
+                SetText(_badgeText, "PHIẾU CUỐI TUẦN");
+                SetText(_headlineText, report.Title);
+                SetText(_subtitleText, report.Remark);
+                summaryStatsText.text = report.Facts;
+                return;
+            }
+
+            SetText(_badgeText, _demoBadge);
+            SetText(_headlineText, _demoHeadline);
+            SetText(_subtitleText, _demoSubtitle);
             int money = s.GetInt(GameState.Money);
             int spirit = s.GetInt(GameState.Spirit);
-            string letterState = s.GetFlag("kept_letter") ? "Đã cất giữ cho Tí" : "Đã bỏ qua";
+            string letterState = s.GetFlag("kept_letter") ? "Đã cất vào balo" : "Đã bỏ qua";
             int memes = s.Album.Count;
 
             summaryStatsText.text =
                 $"Tổng kết Ngày 1   ·   Ví còn <b>{DialogueRunner.FormatNumber(money)}₫</b>   ·   Tinh thần <b>{spirit}/100</b>\n" +
-                $"Lá thư phòng 404: <b>{letterState}</b>   ·   Ký sự Meme bắt gặp: <b>{memes}</b>";
+                $"Lá thư phòng 404: <b>{letterState}</b>   ·   Ký sự Meme bắt gặp: <b>{memes}/{MemeCatalog.DemoTotal}</b>";
+        }
+
+        private static void SetText(TMP_Text target, string value)
+        {
+            if (target != null) target.text = value;
         }
 
         private void HandleReplayFull()
         {
             CloseOverlay();
             if (gameStateHost != null) gameStateHost.ResetForNewGame(startWithOpening: true);
+        }
+
+        private void HandleSecondaryButton()
+        {
+            if (menuController != null)
+            {
+                HandleReturnToMainMenu();
+            }
+            else
+            {
+                HandleReplayAct1();
+            }
+        }
+
+        private void HandleReturnToMainMenu()
+        {
+            CloseOverlay();
+            if (menuController != null)
+            {
+                menuController.ShowMainMenu(resetWorld: true);
+            }
         }
 
         private void HandleReplayAct1()

@@ -162,6 +162,11 @@ namespace SiTu8X.UI
                 return;
             }
 
+            if (MainAndPauseMenuController.IsAnyMenuOpen || Time.frameCount <= MainAndPauseMenuController.LastMenuClosedFrame)
+            {
+                return;
+            }
+
             float dt = Time.unscaledDeltaTime;
 
             if (_runner.CurrentKind == DialogueStepKind.Line)
@@ -446,6 +451,7 @@ namespace SiTu8X.UI
         private void OnAdvanceKey(InputAction.CallbackContext _)
         {
             if (Time.frameCount < _blockInputUntilFrame) return;
+            if (MainAndPauseMenuController.IsAnyMenuOpen || Time.frameCount <= MainAndPauseMenuController.LastMenuClosedFrame) return;
             if (_runner != null && _runner.CurrentKind == DialogueStepKind.Line)
             {
                 RevealOrAdvance();
@@ -462,6 +468,7 @@ namespace SiTu8X.UI
         private void TryPickChoiceHotkey(int index)
         {
             if (Time.frameCount < _blockInputUntilFrame) return;
+            if (MainAndPauseMenuController.IsAnyMenuOpen || Time.frameCount <= MainAndPauseMenuController.LastMenuClosedFrame) return;
             if (_runner != null && _runner.CurrentKind == DialogueStepKind.Choices)
             {
                 SelectChoice(index);

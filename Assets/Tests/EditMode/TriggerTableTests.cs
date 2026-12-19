@@ -51,6 +51,7 @@ namespace SiTu8X.Narrative.Tests
             var runner = new DialogueRunner(db, state);
             var table = new TriggerTable(db, state);
 
+            state.CompleteQuest("Q02_C_CLEAN_404");
             Assert.IsTrue(table.CanTrigger("TRG_DRAMA", TriggerInput.InteractE));
             Assert.IsTrue(table.TryExecute("TRG_DRAMA", TriggerInput.InteractE, runner, out TriggerDef fired));
             Assert.AreEqual("D01_DRAMA", fired.SceneId);

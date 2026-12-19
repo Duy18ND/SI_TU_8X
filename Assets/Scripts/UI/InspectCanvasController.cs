@@ -49,6 +49,13 @@ namespace SiTu8X.UI
             }
         }
 
+        [Serializable]
+        public struct DocumentTextureEntry
+        {
+            public string documentId;
+            public Sprite sprite;
+        }
+
         private static readonly Dictionary<string, DocumentContent> Documents =
             new Dictionary<string, DocumentContent>(StringComparer.Ordinal)
             {
@@ -58,11 +65,11 @@ namespace SiTu8X.UI
                         "item_address_note",
                         "MẨU GIẤY VIẾT TAY · CHỮ BỐ",
                         "Tờ giấy địa chỉ bố đưa ở bến Mỹ Đình",
-                        "Ngõ 199 (189? 799?) — gần Lò Thầy Chín\n" +
+                        "Ngõ 199 — gần Lò Thầy Chín\n" +
                         "Vào xóm hỏi thằng Tí (con bác Bảy)\n\n" +
                         "-----------------------------------\n" +
                         "Mặt sau: ĐT nhà bác Bảy 0350.862.419\n" +
-                        "Tối Chủ nhật gọi về — đừng gọi giờ Thời sự 19h!",
+                        "Tối Chủ nhật gọi về — đừng gọi giờ Thời sự 19:00!",
                         "Bản dịch chữ in: \"Ngõ 199 (nét chữ bố dễ nhầm 189 / 799), gần Lò Thầy Chín — hỏi thằng Tí. Mặt sau: Số ĐT nhà bác Bảy, hẹn gọi tối Chủ nhật (tránh giờ Thời sự 19:00).\"",
                         isHandwritten: true,
                         new Color32(0xF4, 0xEB, 0xD9, 0xFF))
@@ -133,6 +140,41 @@ namespace SiTu8X.UI
                         "Bản dịch chữ in: Thư viết dở của Tí gửi bố mẹ — nửa trên chép y nguyên lời khoe 'cửa sổ nhìn ra hồ, học đến 12h đêm', nửa dưới gạch xóa dở câu 'Con xin lỗi bố...'.",
                         isHandwritten: true,
                         new Color32(0xF4, 0xEB, 0xD9, 0xFF))
+                },
+                {
+                    "doc_baba_ledger",
+                    new DocumentContent(
+                        "doc_baba_ledger",
+                        "SỔ GHI NỢ TRÀ ĐÁ · BÀ BA",
+                        "Trang sổ nợ ghi tên Tiến (phòng 404)",
+                        "Tiến (Phòng 404 — con bác Bảy): 12 cốc trà đá (12.000đ)\n" +
+                        "Ghi chú: Hay ngồi thẫn thờ một mình, bỏ phòng đi đâu không nói một câu!",
+                        "Bản dịch chữ in: Sổ nợ 20 năm của Bà Ba — Tiến (phòng 404) nợ 12 cốc trà đá (12.000đ), hay ngồi thẫn thờ rồi bỏ phòng không báo.",
+                        isHandwritten: true,
+                        new Color32(0xEF, 0xE2, 0xC4, 0xFF))
+                },
+                {
+                    "doc_breaker_note",
+                    new DocumentContent(
+                        "doc_breaker_note",
+                        "GIẤY DÁN CẠNH BẾP LÒ XO · PHÒNG 404",
+                        "Giấy nhắc cầu dao của Tí",
+                        "CHÚ Ý CẦU DAO PHÒNG 404!\n" +
+                        "Phải rút quạt con cóc ra trước khi cắm bếp lò xo, kẻo nhảy cầu dao Bà Sáu cắt điện!",
+                        "Bản dịch chữ in: Tí viết giấy nhắc phải rút quạt con cóc ra trước khi cắm bếp lò xo, nếu cắm cùng lúc sẽ nhảy cầu dao cả dãy.",
+                        isHandwritten: true,
+                        new Color32(0xF4, 0xEC, 0xD6, 0xFF))
+                },
+                {
+                    "doc_mom_jar_note",
+                    new DocumentContent(
+                        "doc_mom_jar_note",
+                        "MẨU GIẤY DƯỚI ĐÁY LỌ MUỐI VỪNG",
+                        "Lời nhắn của mẹ gửi Tùng",
+                        "Tùng con,\nMẹ giấu thêm 50.000đ dưới đáy lọ muối vừng.\nĐừng để bố biết. Ăn uống cho đủ bữa nhé con.",
+                        "Bản dịch chữ in: Mẹ giấu thêm 50.000đ dưới đáy lọ muối vừng, dặn đừng để bố biết và nhớ ăn uống đủ bữa.",
+                        isHandwritten: true,
+                        new Color32(0xF7, 0xEE, 0xDA, 0xFF))
                 }
             };
 
@@ -148,6 +190,8 @@ namespace SiTu8X.UI
         [SerializeField] private CanvasGroup canvasGroup;
         [SerializeField] private RectTransform paperSheetRect;
         [SerializeField] private UnityEngine.UI.Image paperBackgroundImage;
+        [SerializeField] private UnityEngine.UI.Image documentImage;
+        [SerializeField] private DocumentTextureEntry[] documentTextures;
         [SerializeField] private UnityEngine.UI.Button backdropCloseButton;
         [SerializeField] private UnityEngine.UI.Button headerCloseButton;
         [SerializeField] private TMP_Text badgeText;
@@ -261,11 +305,30 @@ namespace SiTu8X.UI
             _blockInputUntilFrame = Time.frameCount + 1;
             _isOpen = true;
 
+            Sprite docSprite = FindDocumentSprite(documentId);
+            bool hasSprite = docSprite != null && documentImage != null;
+
+            if (documentImage != null)
+            {
+                documentImage.gameObject.SetActive(hasSprite);
+                if (hasSprite)
+                {
+                    documentImage.sprite = docSprite;
+                    documentImage.preserveAspect = true;
+                    documentImage.color = Color.white;
+                }
+            }
+
             if (paperBackgroundImage != null) paperBackgroundImage.color = doc.PaperColor;
             if (badgeText != null) badgeText.text = doc.BadgeVi;
-            if (titleText != null) titleText.text = doc.TitleVi;
+            if (titleText != null)
+            {
+                titleText.gameObject.SetActive(!hasSprite);
+                titleText.text = doc.TitleVi;
+            }
             if (bodyText != null)
             {
+                bodyText.gameObject.SetActive(!hasSprite);
                 if (doc.IsHandwritten && handwrittenFont != null) bodyText.font = handwrittenFont;
                 else if (!doc.IsHandwritten && printedFont != null) bodyText.font = printedFont;
                 bodyText.fontSize = doc.IsHandwritten ? 30f : 25f;
@@ -289,7 +352,11 @@ namespace SiTu8X.UI
                 playerController.SetCursorLocked(false);
             }
             if (interactionRaycaster != null) interactionRaycaster.IsInteractionLocked = true;
-            if (hudController != null) hudController.SetCrosshairVisible(false);
+            if (hudController != null)
+            {
+                hudController.SetCrosshairVisible(false);
+                hudController.SetHudVisible(false);
+            }
 
             return true;
         }
@@ -323,6 +390,10 @@ namespace SiTu8X.UI
                 _animProgress = 0f;
                 ApplyAnim(0f);
                 if (inspectRoot != null) inspectRoot.SetActive(false);
+                if (hudController != null && !MainAndPauseMenuController.IsAnyMenuOpen)
+                {
+                    hudController.SetHudVisible(true);
+                }
                 return;
             }
 
@@ -341,12 +412,19 @@ namespace SiTu8X.UI
                 playerController.SetCursorLocked(true);
             }
             if (interactionRaycaster != null) interactionRaycaster.IsInteractionLocked = false;
-            if (hudController != null) hudController.SetCrosshairVisible(true);
+            if (hudController != null)
+            {
+                bool keepHudHidden = MainAndPauseMenuController.IsAnyMenuOpen;
+                if (!keepHudHidden) hudController.SetHudVisible(true);
+                hudController.SetCrosshairVisible(!keepHudHidden);
+            }
         }
 
         private void HandleCloseKey(InputAction.CallbackContext _)
         {
             if (!_isOpen || Time.frameCount < _blockInputUntilFrame) return;
+            if (MainAndPauseMenuController.IsAnyMenuOpen) return;
+            MainAndPauseMenuController.ConsumeEscapeThisFrame();
             Close();
         }
 
@@ -362,6 +440,19 @@ namespace SiTu8X.UI
             {
                 transcriptBoxRoot.SetActive(_hasHandwrittenTranscript && _showTranscript);
             }
+        }
+
+        private Sprite FindDocumentSprite(string documentId)
+        {
+            if (documentTextures == null || string.IsNullOrEmpty(documentId)) return null;
+            for (int i = 0; i < documentTextures.Length; i++)
+            {
+                if (string.Equals(documentTextures[i].documentId, documentId, StringComparison.Ordinal))
+                {
+                    return documentTextures[i].sprite;
+                }
+            }
+            return null;
         }
 
         private void ApplyAnim(float t)

@@ -1,6 +1,6 @@
 # QUEST_DESIGN — Sĩ Tử 8X: America Đình
 
-> **Phiên bản:** 1.0 · 16/12/2026
+> **Phiên bản:** 1.1 · 18/12/2026
 > **Phụ thuộc:** `STORY_BIBLE.md` (truyện), `CHARACTER_BIBLE.md` (nhân vật, biến quan hệ), `NARRATIVE_DATA_SCHEMA.md` (cú pháp điều kiện và hiệu ứng), `DIALOGUE_DESIGN.md` (mã thoại).
 > **Vai trò:** đây là nguồn số liệu chính thức. Mọi con số trong các tài liệu khác là tham khảo; khi lệch, theo tài liệu này.
 > **Mọi giá cả là giá trong game (hư cấu, để cân bằng)**, không phải giá thật năm 2004.
@@ -42,16 +42,31 @@ Mỗi quest có đủ các trường bạn yêu cầu: ID, tên, mục đích tr
 | Biến | Tên hiển thị | Khoảng | Bắt đầu | Hiệu ứng |
 |---|---|---|---|---|
 | `money` | Ví | 0 trở lên (đồng) | 450000 | Hiện trên HUD và Sổ Tay |
-| `hunger` | Cái Bụng | 0–100 (cao là no) | 60 | < 25: đi chậm 30%, màn hình mờ. < 10: sự kiện "hoa mắt" (mục 2.6) |
-| `spirit` | Tinh Thần | 0–100 | 70 | < 30: thời gian chọn câu ở cuộc gọi còn 6 giây thay vì 8. = 0: sự kiện "gục" (mục 2.6) |
+| `hunger` | Cái Bụng | 0–100 (cao là no) | 60 | < 25: đi chậm 30% và không chạy được. < 10: ngất (mục 2.6) |
+| `spirit` | Tinh Thần | 0–100 | 70 | < 30: thời gian chọn câu ở cuộc gọi còn 6 giây thay vì 8. = 0: gục (mục 2.6) |
 | `honesty` | (ẩn) | 0–3 | 0 | Chỉ tăng trong cuộc gọi Hồi 4 |
 | `noodle_count` | (ẩn, hiện ở Kết 2) | 0+ | 0 | Đếm gói mì đã ăn |
 
 ### 2.2. Đồng hồ trong game
 
-Đồng hồ chỉ chạy trong các hồi chơi được. Không có đồng hồ thời gian thực ép người chơi.
+Đồng hồ chạy thật khi người chơi đang điều khiển nhân vật, nhưng không bao giờ làm hỏng truyện.
 
-- **Chạy nền:** 1 phút thật = 10 phút trong game (chỉ khi người chơi điều khiển, dừng khi đang thoại). **v0.1 bỏ đồng hồ chạy nền**, giờ chỉ trôi theo sự kiện.
+- **Tốc độ:** 1 phút thật = 5 phút trong game (12 giây thật đổi 1 phút trên HUD). Dừng khi đang thoại, mở Sổ Tay, soi giấy, tạm dừng, ở menu và lúc mở màn.
+- **Trần giờ:** tới trần thì đồng hồ đứng lại, bụng và tinh thần cũng ngừng giảm. Nhờ vậy giờ không bao giờ bị kéo lùi khi truyện đặt mốc mới.
+
+| Đoạn | Trần | Truyện nhảy tới |
+|---|---|---|
+| Thứ Hai, chưa vào xóm trọ | 18:30 | |
+| Thứ Hai, chưa dọn xong phòng 404 | 20:45 | 21:00 |
+| Đêm đầu | 23:00 | |
+| Thứ Năm, trước khi gặp Tí xong | 11:15 | 11:30 |
+| Thứ Năm, ghế băng | 12:45 | 13:00 |
+| Thứ Năm, chiều và tối | 20:45 | 21:00 |
+| Thứ Năm, từ cầu dao | 23:00 | |
+| Chủ nhật | 22:00 | |
+
+- **Nắng theo giờ:** 15:30 gắt → 17:30 vàng → 18:45 chạng vạng → 19:15 đêm. Đèn đường bật lần lượt từ 18:15 tới 19:15.
+- **Ngõ theo giờ:** 17:30 trẻ con bị gọi về, 18:00 mùi cơm và bếp than, 19:00 nhạc hiệu thời sự.
 - **Chi phí sự kiện:** mỗi sự kiện cộng thêm phút cố định (cột `time_cost` trong dữ liệu).
 - **Giờ bắt đầu:** Hồi 1 lúc 15:30 (Thứ Hai). Hồi 3 lúc 5:30 (Thứ Năm). Hồi 4 lúc 17:00 (Chủ nhật).
 - **Đồng hồ Ca-Si-Ô:** nếu đã cắm, đồng hồ HUD ẩn. Người chơi vẫn xem giờ được ở bốt V-NÉT và loa lò.
@@ -67,7 +82,7 @@ Mỗi quest có đủ các trường bạn yêu cầu: ID, tên, mục đích tr
 | Mặc cả với Bà Sáu | 15 |
 | Dọn một món rác | 5 |
 
-**Mốc 17:00 (Hồi 1):** người chơi cẩn thận tới xóm trọ khoảng 15:50–16:20. Đi lạc Nhổn cộng ăn cơm thì quá 17:00 (xem `Q01_MAIN_FIND_ROOM`).
+**Mốc 17:00 (Hồi 1):** tính riêng giờ sự kiện, người chơi cẩn thận tới xóm trọ khoảng 15:50–16:20; đi lạc Nhổn cộng ăn cơm thì quá 17:00 (xem `Q01_MAIN_FIND_ROOM`). Nay cộng thêm giờ đi bộ: mỗi 10 phút thật lang thang là 50 phút trong game. Cần chơi thử để xem mốc 17:00 có quá gắt không.
 
 ### 2.3. Bụng và Tinh Thần theo thời gian
 
@@ -115,8 +130,11 @@ Cầm đồ chỉ mở từ chiều Thứ Năm (Hồi 1 tiệm đóng cửa).
 
 | Tình huống | Xử lý |
 |---|---|
-| `hunger<10` | Sự kiện "hoa mắt": Tùng tự đi ăn ở Cô Tư. Có tiền thì trả 3.000, không có thì ghi nợ. Nếu đã nợ 3 bữa: ăn gói mì cuối trong balo (`hunger+=35`, `noodle_count+=1`) |
-| `spirit<=0` | Sự kiện "gục": tua tới cảnh kế tiếp, `hunger-=10`, `spirit=20` |
+| `hunger<10` (`EVT_FAINT`, tối đa một lần mỗi ngày chơi) | Ngất, tỉnh ở quán Cô Tư: `hunger+=40; time+=30; flag+=fainted`. Trả 3.000đ, không đủ thì ghi nợ một bữa. Đã nợ đủ 3 bữa thì Linh cho bát cơm nguội, không ghi nợ. `fainted` mở một câu nói thật với mẹ ở cuộc gọi |
+| `spirit<=0` (`EVT_COLLAPSE`) | Gục, tỉnh ở quán Bà Ba: `time+=60; hunger-=10; spirit=20`. Lần đầu có màn "Game Over" giả: "SĨ TỬ ĐÃ GỤC NGÃ." rồi "...Ngủ quên thôi." |
+| Chạy cắt ngang đầu xe đạp, xích lô | Ngã ngồi 1 giây, `spirit-=5`, không thương tích. Đi bộ, đứng yên hoặc chạy dọc đường thì xe tự phanh. Xe buýt luôn phanh |
+| Chạy cắt ngang xe ga của công tử, lần đầu (`EVT_CONGTU`) | Cầm 20.000đ: `money+=20000; spirit-=10`. Không cầm: `spirit+=10` |
+| Đêm đầu, từ lúc mở lọ muối vừng | Không ngất, không gục, để không cắt ngang cảnh cảm xúc |
 | Ngày xé lịch mà `money<30000` | Xem mục 2.7 |
 | Chủ nhật không đủ 5.000 mua thẻ | Theo thứ tự: (1) nếu `rel_baba>=3`, Bà Ba cho mượn thẻ, ghi sổ (`flag+=baba_loan`); (2) nếu đồng hồ chưa cắm, Bà Ba bảo sang Chú Tám cầm đồng hồ (Chú Tám luôn nhận); (3) nếu đồng hồ đã cắm, Bà Ba vẫn bán chịu: "Lần này thôi đấy." (`flag+=baba_loan`) |
 | Bị phạt cầu dao mà không đủ tiền | Bà Sáu trừ vào tiền cọc; không đổi `money`, chỉ đổi thoại |
@@ -178,7 +196,7 @@ Danh sách đầy đủ, dùng đúng tên này trong dữ liệu.
 | `knows_father_loan` | Tí nói bố vay tiền (luôn bật ở ghế băng) | Mở trả hộ nợ trà, thoại Hồi 4 |
 | `ti_dream_revealed` | Tí kể giấc mơ sửa đài | Hồi 3 cầu dao (thoại) |
 | `promised_cover_ti` | Hứa giữ bí mật | Hồi 4 |
-| `ti_will_call` | Tí đồng ý tự gọi | Hồi 4, Kết 1 |
+| `ti_will_call` | Tí đồng ý tự gọi | Hồi 4: nhịp 1 và cảnh `D04_TI_CALL` |
 | `seen_ti_bike` | Thấy xe đạp Tí ở tiệm | Thoại |
 | `paid_ti_tea` | Trả hộ 12 cốc trà | Kết 3 |
 | `breaker_tripped` | Nhảy cầu dao | Hồi 3 |
@@ -187,14 +205,18 @@ Danh sách đầy đủ, dùng đúng tên này trong dữ liệu.
 | `cotu_shouted` | Bị gọi tên giữa ngõ | Thoại Hồi 4 |
 | `baba_loan` | Bà Ba cho mượn thẻ | Kết 3 thoại |
 | `has_phone_card` | Có thẻ A-Lô | Mở cuộc gọi |
-| `called_lie_bo` | Nhịp 3 chọn sĩ diện | Kết 1/2 nội tâm |
-| `father_85_revealed` | Bố kể chuyện năm 85 | Kết |
+| `called_lie_bo` | Nhịp 3 chọn sĩ diện | Chặn Kết 1; thoại `D04_TI_CALL`, Kết 2, Kết 3 |
+| `father_85_revealed` | Bố kể chuyện năm 85 ("Con đang cố") | Kết 1 |
+| `father_loan_admitted` | Bố nhận đã vay tiền | Kết 1 |
+| `fainted` | Từng ngất vì đói | Nhịp 2 cuộc gọi; phiếu cuối tuần |
+| `collapsed` | Từng gục vì kiệt sức | Không lặp màn "Game Over" giả |
+| `met_cong_tu` | Đã bị công tử xe ga quẹt | Mỗi ván một lần |
 | `ending_1` … `ending_4` | Đã vào kết | Màn hình kết, thành tựu |
 | `got_hot_water` | Lấy nước sôi ở phích | Đêm đầu: mở gói mì |
 | `baba_tea_thu`, `baba_tea_sun` | Đã uống trà Bà Ba Thứ Năm / Chủ nhật | Giới hạn 1 cốc mỗi ngày chơi |
 | `insp_window`, `insp_painting`, `insp_meter`, `insp_fan`, `insp_roof`, `insp_done` | Soi từng lỗi phòng 405 | Hồi 2 soi phòng |
 
-Biến số đếm: `noodle_count`, `honesty`, `debt_cotu_meals`, `debt_cotu_amount`, `rel_baba`, `rel_basau`, `rel_403`, `rel_ti`, `clean_count` (0–8), `roach_tries` (0–3), `good_relations` (tính lúc kiểm tra kết). Biến thời gian: `day` (1–7, Thứ Hai là 1) và `clock` (phút từ nửa đêm). Danh sách đầy đủ kèm kiểu dữ liệu ở `NARRATIVE_DATA_SCHEMA.md`. Đồ cắm là cờ: `pawn_fan`, `pawn_watch`, `pawn_cmt`.
+Biến số đếm: `noodle_count`, `honesty`, `debt_cotu_meals`, `debt_cotu_amount`, `rel_baba`, `rel_basau`, `rel_403`, `rel_ti`, `clean_count` (0–8), `roach_tries` (0–3), `good_relations` (tính lúc kiểm tra kết), `faint_day` (ngày ngất gần nhất). Biến thời gian: `day` (1–7, Thứ Hai là 1) và `clock` (phút từ nửa đêm). Danh sách đầy đủ kèm kiểu dữ liệu ở `NARRATIVE_DATA_SCHEMA.md`. Đồ cắm là cờ: `pawn_fan`, `pawn_watch`, `pawn_cmt`.
 
 ---
 
@@ -291,7 +313,7 @@ Q00_OPENING
 |---|---|
 | Loại | Phụ, sự kiện |
 | Mục đích truyện | Giới thiệu cặp 403, cài câu trả về ở Hồi 3 |
-| Bắt đầu | Người chơi đi qua vùng kích hoạt giữa ngõ lần đầu |
+| Bắt đầu | Tối Thứ Hai (21:00), sau khi dọn xong phòng 404 và trước khi mở lọ muối vừng, ở ngoài cổng xóm trọ |
 | NPC | `TUAN`, `LINH`, `HAI` |
 | Mục tiêu | Bấm E vào đám đông để xem, hoặc đi tiếp |
 | Lựa chọn | Xem → `spirit+=15; time+=10; flag+=watched_drama`; mở trang Sổ Tay Hóng Chuyện; Album `MEME_QUAY_XE`. Đi tiếp → không có gì |
@@ -522,12 +544,13 @@ Q00_OPENING
 | NPC | `ONG_BAY`, `ME`, `BO` (giọng) |
 | Cơ chế | Đồng hồ 60 giây trên máy. Mỗi lựa chọn 8 giây (6 nếu `spirit<30`). Không chọn = câu "giấu" đầu tiên của nhịp đó |
 | Nhịp 1 (ông Bảy) | Bao che: nếu `promised_cover_ti` thì `rel_ti+=1`. "Tí gầy lắm": `honesty+=1`. Bóc phốt (cần `found_math_test` để nói "3 điểm Toán", không có thì chỉ nói "nhìn ra tường"): `honesty+=1; rel_ti-=3` (−5 nếu `promised_cover_ti`). Trả quyền cho Tí (cần `ti_will_call`): `honesty+=1; rel_ti+=2` |
-| Nhịp 2 (mẹ) | "Con ổn lắm mẹ ơi!": không đổi, Album `MEME_THIS_IS_FINE`. Lọ muối vừng (cần `found_mom_money`): `honesty+=1`. "Ăn mì nhiều lắm" (cần `noodle_count>=7`): `honesty+=1` |
-| Nhịp 3 (bố) | Nếu `pawn_cmt` → nhánh CMT, chuyển thẳng `ending_4`. Ngược lại: sĩ diện `flag+=called_lie_bo`; "Con đang cố": `honesty+=1; flag+=father_85_revealed`; "Bố vay tiền bác Bảy à?": `honesty+=1; flag+=father_85_revealed` |
+| Nhịp 2 (mẹ) | "Con ổn lắm mẹ ơi!": không đổi, Album `MEME_THIS_IS_FINE`. Lọ muối vừng (cần `found_mom_money`): `honesty+=1`. "Ăn mì nhiều lắm" (cần `noodle_count>=5`): `honesty+=1`. "Con... ngất một lần" (cần `fainted`): `honesty+=1` |
+| Nhịp 3 (bố) | Nếu `pawn_cmt` → nhánh CMT, chuyển thẳng `ending_4`. Ngược lại: sĩ diện `flag+=called_lie_bo`; "Con đang cố": `honesty+=1; flag+=father_85_revealed`; "Bố vay tiền bác Bảy à?": `honesty+=1; flag+=father_loan_admitted` |
+| Giờ thời sự | Gọi lúc 19:00–19:45 thì ông Bảy gắt "Đang thời sự!" trước nhịp 1, mất thêm vài giây |
 | Thành công | Tiếng tút tút |
 | Hệ quả | Kiểm tra kết (`ENDING_DESIGN.md`) |
 
-> **Thay đổi so với bản truyện:** điều kiện "ăn mì nhiều lắm" đổi từ `noodle_count>=5` thành `noodle_count>=7`. Lý do: theo quy tắc xé lịch, người chơi nào cũng ăn ít nhất 6 gói trước Chủ nhật (Thứ Hai đêm, Thứ Ba, Thứ Tư, Thứ Năm đêm, Thứ Sáu, Thứ Bảy), nên ngưỡng 5 làm lựa chọn này luôn mở. Ngưỡng 7 chỉ mở khi người chơi chọn mì thay cơm ít nhất một lần. Gói thứ 7 ở Kết 2 vẫn khớp.
+> **Ngưỡng mì:** giữ `noodle_count>=5`. Ngưỡng 7 ở bản trước không ai đạt được, vì tới Chủ nhật dữ liệu chỉ cho tối đa 6 gói.
 
 ### Q04_C_ENDING — "Kết"
 
@@ -553,6 +576,7 @@ Toàn bộ ở `ENDING_DESIGN.md`.
 | Cầm từng món | ✓ | | ✓ | | ✓ | ✓ |
 | Trả hộ nợ trà | ✓ | | | ✓ | ✓ | ✓ |
 | Cầu dao | ✓ | | | | ✓ | |
+| Cầm / không cầm tiền công tử | ✓ | | ✓ | | ✓ | |
 | 3 câu với cặp 403 | | ✓ | ✓ | ✓ | ✓ | ✓ |
 | 3 nhịp cuộc gọi | | | | ✓ | ✓ | ✓ |
 
@@ -563,5 +587,5 @@ Mọi lựa chọn đều đổi ít nhất một cột.
 ## 7. Điểm cần bạn cân bằng khi chơi thử
 
 1. **Kết 1 và cặp 403:** chỉ câu "Hòa giải" cho `rel_403` đủ 2. Nếu người chơi thử thấy câu "quay xe" bị thiệt, có thể cho hóng drama ở Hồi 1 cộng `rel_403+=1`.
-2. **Kết 3:** cần `rel_baba>=5`, tức gần như phải trả hộ nợ trà của Tí và ghé trà hai ngày. Đây là chủ ý (kết bí mật).
-3. **Đồng hồ Hồi 1:** nếu người chơi thử hiếm khi trễ 17:00, đẩy giờ bắt đầu lên 15:45 (khi đó riêng đi lạc Nhổn đã trễ).
+2. **Kết 3:** cần `rel_baba>=5`, tức gần như phải trả hộ nợ trà của Tí và ghé trà hai ngày, và không đủ điều kiện Kết 1. Đây là chủ ý (kết bí mật), nhưng nay hiếm hơn trước.
+3. **Đồng hồ Hồi 1:** đồng hồ nay chạy 1:5. Nếu người chơi thử hầu như luôn trễ 17:00, lùi giờ bắt đầu về 15:00 hoặc giảm tốc độ.

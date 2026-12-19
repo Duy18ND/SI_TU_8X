@@ -62,3 +62,4 @@ crashlytics-build.properties
 Thumbs.db
 ~$*.xlsx
 ~$*.docx
+Quarantine_Raw/

@@ -39,17 +39,17 @@ namespace SiTu8X.Interaction
 
         private void HandleWorldReset()
         {
-            transform.position = initialPos;
+            transform.localPosition = initialPos;
         }
 
         private void HandleStateChanged(string _)
         {
             if (gameStateHost == null) return;
             int tries = gameStateHost.State.GetInt("roach_tries");
-            if (tries <= 0) transform.position = initialPos;
-            else if (tries == 1) transform.position = try1Pos;
-            else if (tries == 2) transform.position = try2Pos;
-            else transform.position = settledPos;
+            if (tries <= 0) transform.localPosition = initialPos;
+            else if (tries == 1) transform.localPosition = try1Pos;
+            else if (tries == 2) transform.localPosition = try2Pos;
+            else transform.localPosition = settledPos;
         }
     }
 }

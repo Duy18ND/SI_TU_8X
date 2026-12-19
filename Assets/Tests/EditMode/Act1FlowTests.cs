@@ -168,7 +168,10 @@ namespace SiTu8X.Narrative.Tests
 
             SetupAct1Start(db, state);
 
-            // 1. Drama "Hải! Quay xe!" (once=1) -> watched_drama, spirit +15 (-0 for 10m), notebook PAGE_HONG_CHUYEN, S01_DRAMA_HAI Done
+            // 1. Drama "Hải! Quay xe!" is a NIGHT encounter (blocked during daytime Act 1, unlocks after Q02_C_CLEAN_404)
+            Assert.IsFalse(triggers.CanTrigger("TRG_DRAMA", TriggerInput.InteractE));
+            state.CompleteQuest("Q02_C_CLEAN_404");
+            state.StartQuest("Q02_D_FIRST_NIGHT");
             Assert.IsTrue(triggers.TryExecute("TRG_DRAMA", TriggerInput.InteractE, runner, out _));
             Assert.AreEqual("D01_DRAMA", runner.CurrentSceneId);
             while (runner.IsRunning) runner.Advance();

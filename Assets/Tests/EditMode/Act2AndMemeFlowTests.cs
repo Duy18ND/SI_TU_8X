@@ -62,6 +62,16 @@ namespace SiTu8X.Narrative.Tests
 
             for (int i = 0; i < skitTriggers.Length; i++)
             {
+                if (skitTriggers[i] == "TRG_MEME_WIBU")
+                {
+                    // F1: Anh 402 belongs to Thursday evening, never to the first night
+                    Assert.IsFalse(triggers.CanTrigger(skitTriggers[i], TriggerInput.EnterZone));
+                    state.SetInt(GameState.Day, 4);
+                    state.SetInt(GameState.Clock, 18 * 60 + 44);
+                    Assert.IsFalse(triggers.CanTrigger(skitTriggers[i], TriggerInput.EnterZone));
+                    state.SetInt(GameState.Clock, 18 * 60 + 45);
+                }
+
                 int beforeSpirit = state.GetInt(GameState.Spirit);
                 Assert.IsTrue(triggers.TryExecute(skitTriggers[i], TriggerInput.EnterZone, runner, out _), skitTriggers[i]);
                 while (runner.IsRunning)
@@ -81,6 +91,7 @@ namespace SiTu8X.Narrative.Tests
 
             // Anti-goal: Once Mom's 50k jar is opened (found_mom_money), no meme trigger can ever fire
             triggers.Reset();
+            state.SetInt(GameState.Day, 1);
             state.SetFlag("found_mom_money", true);
             foreach (string trg in skitTriggers)
             {
@@ -256,6 +267,13 @@ namespace SiTu8X.Narrative.Tests
             Assert.IsTrue(state.GetFlag("read_breaker_note"));
             Assert.IsTrue(state.GetFlag("found_math_test"));
 
+            // 3b. Roadmap 5.1 case 6: pressing the bed right after cleaning (no noodle/jar yet) must still answer, never stay silent
+            Assert.IsTrue(triggers.CanTrigger("TRG_NIGHT_BED", TriggerInput.InteractE));
+            Assert.IsTrue(triggers.TryExecute("TRG_NIGHT_BED", TriggerInput.InteractE, runner, out _));
+            Assert.AreEqual("D02_NIGHT_BED_005", runner.CurrentLine.LineId);
+            while (runner.IsRunning) runner.Advance();
+            Assert.IsFalse(demoEndedFired);
+
             // 4. First Night: get hot water -> cook noodle -> open Mom's jar (+50.000đ!)
             Assert.IsTrue(triggers.TryExecute("TRG_THERMOS", TriggerInput.InteractE, runner, out _));
             while (runner.IsRunning) runner.Advance();
@@ -302,6 +320,43 @@ namespace SiTu8X.Narrative.Tests
             Assert.AreEqual(QuestStatus.Done, state.GetQuestStatus("Q02_D_FIRST_NIGHT"));
             Assert.AreEqual(Mathf.Max(0, hungerBeforeSleep - 10), state.GetInt(GameState.Hunger));
             Assert.AreEqual(Mathf.Min(100, spiritBeforeSleep + 15), state.GetInt(GameState.Spirit));
+        }
+
+        [Test]
+        public void Bed_Hints_Name_The_Missing_Item_In_Order_Fan_Letter_Noodle_Jar_Before_Sleeping()
+        {
+            NarrativeDatabase db = LoadRealDb();
+            var state = new GameState(db);
+            var triggers = new TriggerTable(db, state);
+            var runner = new DialogueRunner(db, state);
+            using var router = new NarrativeEventRouter(runner, state);
+            bool demoEndedFired = false;
+            router.OnDemoEnded += () => demoEndedFired = true;
+
+            // Before renting 404 the bed is not interactable at all
+            Assert.IsFalse(triggers.CanTrigger("TRG_NIGHT_BED", TriggerInput.InteractE));
+
+            state.SetFlag("rented_404", true);
+            state.SetInt(GameState.Day, 1);
+
+            string[] expectedHint = { "D02_NIGHT_BED_005", "D02_NIGHT_BED_006", "D02_NIGHT_BED_009", "D02_NIGHT_BED_010" };
+            for (int step = 0; step < expectedHint.Length; step++)
+            {
+                Assert.IsTrue(triggers.TryExecute("TRG_NIGHT_BED", TriggerInput.InteractE, runner, out _), $"step {step}");
+                Assert.AreEqual(expectedHint[step], runner.CurrentLine.LineId, $"step {step}");
+                while (runner.IsRunning) runner.Advance();
+                Assert.IsFalse(demoEndedFired, $"step {step} must not end the demo");
+
+                if (step == 0) state.AddItem("item_fan");
+                else if (step == 1) state.SetFlag("read_letter", true);
+                else if (step == 2) state.SetInt("noodle_count", 1);
+            }
+
+            state.SetFlag("found_mom_money", true);
+            Assert.IsTrue(triggers.TryExecute("TRG_NIGHT_BED", TriggerInput.InteractE, runner, out _));
+            while (runner.IsRunning) runner.Advance();
+            Assert.IsTrue(demoEndedFired);
+            Assert.AreEqual(QuestStatus.Done, state.GetQuestStatus("Q02_D_FIRST_NIGHT"));
         }
     }
 }

@@ -13,6 +13,7 @@ rel_ti,relation,int,0,-7,5,1,Tí
 good_relations,derived,int,0,0,3,0,"Tính bằng sự kiện CALC_GOOD_RELATIONS, không lưu"
 clean_count,counter,int,0,0,8,1,Số món đã dọn ở phòng 404
 roach_tries,counter,int,0,0,3,1,Số lần bắt gián
+faint_day,counter,int,0,0,7,1,Ngày gần nhất bị ngất (tối đa một lần mỗi ngày chơi)
 day,time,int,1,1,7,1,Thứ Hai = 1 … Chủ nhật = 7
 clock,time,int,930,0,1439,1,Phút từ nửa đêm. 15:30 = 930
 got_lost_nhon,flag,bool,0,,,1,Hỏi Bà Ba mà không mua
@@ -56,10 +57,14 @@ breaker_tripped,flag,bool,0,,,1,Nhảy cầu dao
 breaker_caught,flag,bool,0,,,1,Bị Bà Sáu bắt
 tuan_secret_revealed,flag,bool,0,,,1,Tuấn kể thi lại
 cotu_shouted,flag,bool,0,,,1,Bị gọi tên giữa ngõ
+fainted,flag,bool,0,,,1,Đã ngất vì đói ít nhất một lần
+collapsed,flag,bool,0,,,1,Đã xem màn Game Over giả
+met_cong_tu,flag,bool,0,,,1,Đã bị công tử xe ga quẹt
 baba_loan,flag,bool,0,,,1,Bà Ba cho mượn thẻ
 has_phone_card,flag,bool,0,,,1,Có thẻ A-Lô
 called_lie_bo,flag,bool,0,,,1,Nhịp 3 chọn sĩ diện
 father_85_revealed,flag,bool,0,,,1,Bố kể chuyện năm 85
+father_loan_admitted,flag,bool,0,,,1,"Bố nhận đã vay tiền, kể chuyện ông nội"
 ending_1,flag,bool,0,,,1,Đã vào kết
 ending_2,flag,bool,0,,,1,Đã vào kết
 ending_3,flag,bool,0,,,1,Đã vào kết

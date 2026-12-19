@@ -27,19 +27,20 @@ namespace SiTu8X.UI
 
         private static readonly Dictionary<string, string> MemeToastTitles = new Dictionary<string, string>
         {
-            { "MEME_QUAY_XE", "Hải! Quay xe!" },
+            { "MEME_QUAY_XE", "Hải! Quay xe! (Cãi nhau dưới đèn đường tối)" },
             { "MEME_AO_THAT", "Ảo thật đấy!" },
             { "MEME_CAI_NIT", "Còn đúng cái nịt!" },
-            { "MEME_HUAN_DAO_LY", "Giang hồ mạng: Có làm thì mới có ăn!" },
-            { "MEME_CHIEN_THAN_REVIEW", "Chiến thần Review gặp chổi đót Bà Ba!" },
-            { "MEME_IDOL_MUA_QUAT", "Idol giới trẻ livestream múa quạt!" },
-            { "MEME_CHU_TICH_LUA_GA", "Chủ tịch tuổi 18 đi mượn xe đạp!" },
-            { "MEME_PHAP_SU_WIBU", "Pháp sư Wibu phong ấn đề Tích phân!" }
+            { "MEME_HUAN_DAO_LY", "Giang hồ đạo lý: Có làm thì mới có ăn!" },
+            { "MEME_CHIEN_THAN_REVIEW", "Chiến thần diễn đàn ăn chổi đót Bà Ba!" },
+            { "MEME_IDOL_MUA_QUAT", "Đài cassette múa quạt suýt sập cầu dao!" },
+            { "MEME_CHU_TICH_LUA_GA", "Chủ tịch đa cấp 2004 đi mượn xe đạp!" },
+            { "MEME_PHAP_SU_WIBU", "Sĩ tử phòng 402 kết ấn Phân thân chi thuật!" }
         };
 
         [Header("Bindings")]
         [SerializeField] private GameStateHost gameStateHost;
         [SerializeField] private InteractionRaycaster interactionRaycaster;
+        [SerializeField] private GameObject[] hudCanvasesToHideOnMenu;
 
         [Header("Top-Left Bars & Objective")]
         [SerializeField] private Image hungerFillImage;
@@ -58,6 +59,7 @@ namespace SiTu8X.UI
         [SerializeField] private Image crosshairImage;
         [SerializeField] private GameObject promptRoot;
         [SerializeField] private TMP_Text promptText;
+        [SerializeField] private GameObject controlsHintRoot;
 
         [Header("M1 Feedback Toast")]
         [SerializeField] private CanvasGroup feedbackGroup;
@@ -92,6 +94,11 @@ namespace SiTu8X.UI
         {
             _feedbackTimer = 0f;
             if (feedbackGroup != null) feedbackGroup.alpha = 0f;
+        }
+
+        public void ShowFeedbackToast(string message)
+        {
+            HandleFeedbackMessage(message);
         }
 
         private void OnEnable()
@@ -165,7 +172,7 @@ namespace SiTu8X.UI
             }
             if (hungerValueText != null)
             {
-                hungerValueText.SetText("{0}", state.Hunger);
+                hungerValueText.SetText("{0}/100", state.Hunger);
             }
 
             // Spirit bar
@@ -176,7 +183,7 @@ namespace SiTu8X.UI
             }
             if (spiritValueText != null)
             {
-                spiritValueText.SetText("{0}", state.Spirit);
+                spiritValueText.SetText("{0}/100", state.Spirit);
             }
 
             // Objective
@@ -233,9 +240,28 @@ namespace SiTu8X.UI
             {
                 crosshairRect.gameObject.SetActive(visible);
             }
+            if (controlsHintRoot != null)
+            {
+                controlsHintRoot.SetActive(visible);
+            }
             if (!visible && promptRoot != null)
             {
                 promptRoot.SetActive(false);
+            }
+        }
+
+        /// <summary>Hides or restores the full In-Game HUD canvases (e.g. while Main Menu is shown).</summary>
+        public void SetHudVisible(bool visible)
+        {
+            if (hudCanvasesToHideOnMenu != null)
+            {
+                for (int i = 0; i < hudCanvasesToHideOnMenu.Length; i++)
+                {
+                    if (hudCanvasesToHideOnMenu[i] != null)
+                    {
+                        hudCanvasesToHideOnMenu[i].SetActive(visible);
+                    }
+                }
             }
         }
 

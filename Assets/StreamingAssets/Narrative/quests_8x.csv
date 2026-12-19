@@ -1,9 +1,9 @@
-﻿quest_id,quest_type,parent_id,name_vi,start_condition
+quest_id,quest_type,parent_id,name_vi,start_condition
 Q00_OPENING,main,,Con nhà người ta,Bấm Chơi mới
-Q01_MAIN_FIND_ROOM,main,,Tìm chỗ trọ trước 17h,quest:done:Q00_OPENING
+Q01_MAIN_FIND_ROOM,main,,Tìm chỗ trọ trước 17:00,quest:done:Q00_OPENING
 Q01_A_ASK_BABA,main,Q01_MAIN_FIND_ROOM,Hỏi đường phải ngồi,quest:done:Q00_OPENING
 Q01_B_FLYER,main,Q01_MAIN_FIND_ROOM,Cột điện ba lớp,flag:heard_tien404
-S01_DRAMA_HAI,side,Q01_MAIN_FIND_ROOM,Hải! Quay xe!,Bấm E vào đám đông
+S01_DRAMA_HAI,side,Q02_D_FIRST_NIGHT,Hải! Quay xe!,Bấm E xem cãi nhau buổi tối dưới đèn đường
 S02_COTU_FIRST_MEAL,side,Q01_MAIN_FIND_ROOM,Luật sổ nợ,Bấm E vào Cô Tư
 S03_VNET_BOOTH,side,Q01_MAIN_FIND_ROOM,Bốt điện thoại,Bấm E vào bốt
 Q02_A_INSPECT_ROOM,main,,Ảnh chỉ mang tính minh họa,flag:reached_xomtro

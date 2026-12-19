@@ -1,7 +1,7 @@
 # NARRATIVE_DATA_SCHEMA: Cấu trúc dữ liệu cốt truyện cho Unity 6
 
 **Dự án:** SĨ TỬ 8X: AMERICA ĐÌNH (KIẾP Ở TRỌ)
-**Phiên bản tài liệu:** 1.0 (16/12/2026)
+**Phiên bản tài liệu:** 1.1 (18/12/2026)
 
 **Vai trò:** đây là nguồn chính thức cho **tên biến, tên cờ, cú pháp điều kiện, cú pháp hiệu ứng và định dạng file**. Khi tài liệu khác viết lệch tên, theo tài liệu này.
 
@@ -23,12 +23,12 @@
 
 | File | Nội dung | Số hàng hiện có | Trạng thái |
 |---|---|---|---|
-| `dialogues_8x.csv` | Mọi dòng thoại, thẻ chữ, lựa chọn, rẽ nhánh | 436 | Đã có, đầy đủ v0.2 (nguồn chính) |
+| `dialogues_8x.csv` | Mọi dòng thoại, thẻ chữ, lựa chọn, rẽ nhánh | 518 | Đã có, đầy đủ v0.2 (nguồn chính) |
 | `quests_8x.csv` | Task Mẹ: quest chính, phụ, xé lịch | 26 | Đã có |
 | `objectives_8x.csv` | Task Con của từng quest | (tự điền theo `QUEST_DESIGN.md`) | Mẫu ở mục 4.2 |
-| `variables_8x.csv` | Mọi biến số và cờ, giá trị đầu | 65 | Đã có |
+| `variables_8x.csv` | Mọi biến số và cờ, giá trị đầu | 70 | Đã có |
 | `items_8x.csv` | Vật phẩm trong balo | 11 | Đã có |
-| `speakers_8x.csv` | Người nói, tên hiển thị | 18 | Đã có |
+| `speakers_8x.csv` | Người nói, tên hiển thị | 25 | Đã có |
 | `triggers_8x.csv` | Vật nào trong cảnh gọi cảnh thoại nào | (điền khi dựng cảnh 3D) | Mẫu ở mục 9.3 |
 
 **Mã hóa:** UTF-8, có hoặc không có BOM đều được, nhưng cả dự án dùng một kiểu. Dấu phân cách là dấu phẩy. Ô có dấu phẩy, dấu ngoặc kép hoặc xuống dòng thì bọc trong ngoặc kép (Excel và Google Sheets tự làm).
@@ -195,16 +195,17 @@ Cột: `var_id, kind, type, default, min, max, save, note_vi`.
 | `roach_tries` | counter | 0 | 0..3 | có | Số lần bắt gián |
 | `day` | time | 1 | 1..7 | có | Thứ Hai = 1 … Chủ nhật = 7 |
 | `clock` | time | 930 | 0..1439 | có | Phút từ nửa đêm. 15:30 = 930 |
+| `faint_day` | counter | 0 | 0..7 | có | Ngày ngất gần nhất, để mỗi ngày chơi chỉ ngất một lần |
 
-### 5.2. Cờ (49 cờ)
+### 5.2. Cờ (53 cờ)
 
-`got_lost_nhon`, `heard_tien404`, `got_baba_tip`, `watched_drama`, `took_flyer_room`, `took_flyer_lo99`, `seen_vnet_booth`, `reached_xomtro`, `late_after_17h`, `took_deposit_trap`, `insp_window`, `insp_painting`, `insp_meter`, `insp_fan`, `insp_roof`, `insp_done`, `used_baba_tip`, `rented_404`, `read_breaker_note`, `found_math_test`, `read_letter`, `kept_letter`, `got_hot_water`, `found_mom_money`, `bought_outline`, `woke_ti`, `knows_father_loan`, `ti_dream_revealed`, `promised_cover_ti`, `ti_will_call`, `seen_ti_bike`, `paid_ti_tea`, `baba_tea_thu`, `baba_tea_sun`, `pawn_fan`, `pawn_watch`, `pawn_cmt`, `breaker_tripped`, `breaker_caught`, `tuan_secret_revealed`, `cotu_shouted`, `baba_loan`, `has_phone_card`, `called_lie_bo`, `father_85_revealed`, `ending_1`, `ending_2`, `ending_3`, `ending_4`
+`got_lost_nhon`, `heard_tien404`, `got_baba_tip`, `watched_drama`, `took_flyer_room`, `took_flyer_lo99`, `seen_vnet_booth`, `reached_xomtro`, `late_after_17h`, `took_deposit_trap`, `insp_window`, `insp_painting`, `insp_meter`, `insp_fan`, `insp_roof`, `insp_done`, `used_baba_tip`, `rented_404`, `read_breaker_note`, `found_math_test`, `read_letter`, `kept_letter`, `got_hot_water`, `found_mom_money`, `bought_outline`, `woke_ti`, `knows_father_loan`, `ti_dream_revealed`, `promised_cover_ti`, `ti_will_call`, `seen_ti_bike`, `paid_ti_tea`, `baba_tea_thu`, `baba_tea_sun`, `pawn_fan`, `pawn_watch`, `pawn_cmt`, `breaker_tripped`, `breaker_caught`, `tuan_secret_revealed`, `cotu_shouted`, `baba_loan`, `has_phone_card`, `called_lie_bo`, `father_85_revealed`, `father_loan_admitted`, `fainted`, `collapsed`, `met_cong_tu`, `ending_1`, `ending_2`, `ending_3`, `ending_4`
 
 Nghĩa của từng cờ và chỗ bật, chỗ dùng: `QUEST_DESIGN.md` mục 3.
 
 ### 5.3. Album meme và Sổ Tay
 
-- **Album:** 9 mã `MEME_...` (bảng meme trong `STORY_BIBLE.md`). Lưu dạng danh sách mã đã mở.
+- **Album:** mã `MEME_...`. Bản thử có 8, cả game có 13 (`ENDING_DESIGN.md` mục 3). Lưu dạng danh sách mã đã mở.
 - **Trang Sổ Tay:** `NOTE_SUNDAY_CALL`, `NOTE_BREAKER`, `PAGE_HONG_CHUYEN`, `CHECKLIST_SUNDAY`. Lưu dạng danh sách.
 - **Vật phẩm:** `items_8x.csv`. Lưu dạng danh sách mã đang có trong balo.
 
@@ -259,7 +260,7 @@ Nhiều hiệu ứng cách nhau bằng dấu chấm phẩy `;`, áp theo thứ t
 | `quest:done:Q..` | `quest:done:Q02_B_NEGOTIATE` | Xong quest |
 | `obj:done:OBJ..` | `obj:done:OBJ_BUY_CARD` | Đánh dấu xong một Task Con không dựa vào cờ |
 | `time+=N` | `time+=15` | Cộng N phút vào `clock`, chạy suy giảm đói và tinh thần tương ứng |
-| `goto:LOC_X` | `goto:LOC_NGO199` | Mờ màn hình, chuyển địa điểm |
+| `goto:LOC_X` | `goto:LOC_NGO199` | Mờ màn hình, chuyển địa điểm. `LOC_BABA`, `LOC_COTU` đặt Tùng đứng cạnh quán Bà Ba, quán Cô Tư |
 | `event:TÊN` | `event:MINIGAME_LO` | Gọi sự kiện (mục 8) |
 
 **Luật:**
@@ -285,11 +286,14 @@ Sự kiện là việc mà dữ liệu không tự làm được: mini-game, hi�
 | `HIDE_CLOCK`, `SHOW_CLOCK` | Cầm, chuộc đồng hồ | Ẩn, hiện giờ trên HUD |
 | `CALL_TIMER_START`, `CALL_TIMER_PAUSE` | `D04_CALL`, `D05_E4` | Đồng hồ diễn 60 giây (`DIALOGUE_DESIGN.md` mục 6) |
 | `CALC_GOOD_RELATIONS` | Trước kiểm tra kết | `good_relations` = số vế đúng trong `rel_baba>=2`, `rel_403>=2`, `rel_ti>=2` |
-| `END_SCREEN` | Cuối mỗi kết | Màn hình "Bảng điểm tuần" (`ENDING_DESIGN.md`) |
+| `END_SCREEN` | Cuối mỗi kết | Màn hình "Phiếu cuối tuần" (`ENDING_DESIGN.md` mục 3) |
 
 **Sự kiện tự động không gọi từ thoại** (code theo dõi chỉ số):
-- `hunger<10`: sự kiện "hoa mắt".
-- `spirit<=0`: sự kiện "gục".
+- `hunger<10`: chạy cảnh `EVT_FAINT` (tối đa một lần mỗi ngày chơi).
+- `spirit<=0`: chạy cảnh `EVT_COLLAPSE`.
+- Cả hai chỉ chạy khi người chơi rảnh tay 1,5 giây, và không chạy đêm đầu sau khi có `found_mom_money`.
+- Chạy cắt ngang đầu xe ga lần đầu: chạy cảnh `EVT_CONGTU`.
+- Giờ tự trôi 1:5 khi người chơi điều khiển, dừng ở trần giờ (`QUEST_DESIGN.md` mục 2.2). `time+=N` cũng không vượt trần; `set:clock` thì đặt thẳng.
 - `clock>17:00` ở Hồi 1: không làm gì ngay; cờ `late_after_17h` được bật ở `D01_REACH`.
 
 ---

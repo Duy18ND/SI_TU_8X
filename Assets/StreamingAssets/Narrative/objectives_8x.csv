@@ -1,13 +1,13 @@
 objective_id,quest_id,order,text_vi,complete_condition,optional,hidden
 OBJ_ASK_BABA,Q01_A_ASK_BABA,1,Hỏi đường Bà Ba Trà Đá,flag:heard_tien404,0,0
-OBJ_FLYER_ROOM,Q01_B_FLYER,1,Soi cột điện và xé tờ rơi phòng 300k,flag:took_flyer_room,0,0
+OBJ_FLYER_ROOM,Q01_B_FLYER,1,Soi cột điện và xé tờ rơi phòng 300.000đ,flag:took_flyer_room,0,0
 OBJ_FLYER_LO99,Q01_B_FLYER,2,Nhặt tờ rơi Lò Thầy Chín đậu 99%,flag:took_flyer_lo99,1,0
 OBJ_REACH_XOMTRO,Q01_MAIN_FIND_ROOM,1,Tới cổng xóm trọ cuối Ngõ 199 trước 17:00,flag:reached_xomtro,0,0
-OBJ_WATCH_DRAMA,S01_DRAMA_HAI,1,Hóng chuyện đám đông giữa ngõ,flag:watched_drama,1,0
+OBJ_WATCH_DRAMA,S01_DRAMA_HAI,1,Hóng chuyện cãi nhau dưới đèn đường buổi tối,flag:watched_drama,1,0
 OBJ_SEE_VNET,S03_VNET_BOOTH,1,Xem bốt điện thoại V-NÉT đầu ngõ,flag:seen_vnet_booth,1,0
-OBJ_INSPECT_WINDOW,Q02_A_INSPECT_ROOM,1,Soi cửa sổ,flag:insp_window,0,0
-OBJ_INSPECT_PAINTING,Q02_A_INSPECT_ROOM,2,Soi bức tranh,flag:insp_painting,0,0
-OBJ_INSPECT_METER,Q02_A_INSPECT_ROOM,3,Soi công tơ điện,flag:insp_meter,0,0
+OBJ_INSPECT_WINDOW,Q02_A_INSPECT_ROOM,1,Vào Phòng 405 soi cửa sổ,flag:insp_window,0,0
+OBJ_INSPECT_PAINTING,Q02_A_INSPECT_ROOM,2,Soi bức tranh trong Phòng 405,flag:insp_painting,0,0
+OBJ_INSPECT_METER,Q02_A_INSPECT_ROOM,3,Soi công tơ điện Phòng 405,flag:insp_meter,0,0
 OBJ_INSPECT_FAN,Q02_A_INSPECT_ROOM,4,Soi quạt trần,flag:insp_fan,1,1
 OBJ_INSPECT_ROOF,Q02_A_INSPECT_ROOM,5,Sờ mái nhà,flag:insp_roof,1,1
 OBJ_RENT_404,Q02_B_NEGOTIATE,1,Mặc cả và thuê phòng 404 với Bà Sáu,flag:rented_404,0,0

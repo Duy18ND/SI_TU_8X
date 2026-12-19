@@ -52,7 +52,7 @@ namespace SiTu8X.Narrative.Tests
             Assert.IsTrue(state.IsObjectiveDone("OBJ_ASK_BABA"));
             Assert.AreEqual(QuestStatus.Done, state.GetQuestStatus("Q01_A_ASK_BABA"));
             Assert.AreEqual(QuestStatus.Active, state.GetQuestStatus("Q01_B_FLYER"));
-            Assert.AreEqual("Soi cột điện và xé tờ rơi phòng 300k", log.GetHudObjectiveSummary());
+            Assert.AreEqual("Soi cột điện và xé tờ rơi phòng 300.000đ", log.GetHudObjectiveSummary());
 
             // Complete flyer quest -> falls back to parent objective (reach xom tro)
             state.SetFlag("took_flyer_room", true);

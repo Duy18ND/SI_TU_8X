@@ -105,13 +105,19 @@ namespace SiTu8X.Narrative
         /// <summary>
         /// time+=N (§7): the only way dialogue advances time. Moves clock and applies background decay:
         /// hunger -1 per 10 minutes, spirit -1 per 20 minutes (remainders carry over between calls).
+        /// The clock stops at the story ceiling (StoryClockRules), but the effort of the event still costs its full decay.
         /// </summary>
         public void AdvanceTime(int minutes)
         {
             if (minutes == 0) return;
 
-            AddInt(Clock, minutes);
-            if (minutes < 0) return;
+            if (minutes < 0)
+            {
+                AddInt(Clock, minutes);
+                return;
+            }
+
+            AddInt(Clock, Math.Max(0, Math.Min(minutes, StoryClockRules.GetCeiling(this) - GetInt(Clock))));
 
             _hungerMinuteRemainder += minutes;
             int hungerLoss = _hungerMinuteRemainder / HungerDecayMinutes;

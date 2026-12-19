@@ -50,6 +50,7 @@ namespace SiTu8X.UI
         [Header("Backdrop & 16:9 Frame (Sorting Order 25)")]
         [SerializeField] private GameObject backdropRoot;
         [SerializeField] private Image frameArtBackground;
+        [SerializeField] private Sprite[] frameSprites;
         [SerializeField] private TMP_Text frameBadgeText;
         [SerializeField] private TMP_Text frameTitleText;
         [SerializeField] private TMP_Text frameCaptionText;
@@ -60,7 +61,6 @@ namespace SiTu8X.UI
         [SerializeField] private Image holdProgressFill;
 
         private DialogueRunner _runner;
-        private InputAction _escSkipAction;
         private InputAction _spaceHoldAction;
         private float _spaceHoldTimer;
         private bool _isOpeningActive;
@@ -71,7 +71,6 @@ namespace SiTu8X.UI
 
         private void Awake()
         {
-            _escSkipAction = new InputAction("SkipOpeningEsc", InputActionType.Button, "<Keyboard>/escape");
             _spaceHoldAction = new InputAction("SkipOpeningSpaceHold", InputActionType.Button, "<Keyboard>/space");
 
             if (skipButton != null)
@@ -84,9 +83,7 @@ namespace SiTu8X.UI
 
         private void OnEnable()
         {
-            _escSkipAction.Enable();
             _spaceHoldAction.Enable();
-            _escSkipAction.performed += OnEscPressed;
 
             if (gameStateHost != null)
             {
@@ -105,8 +102,6 @@ namespace SiTu8X.UI
 
         private void OnDisable()
         {
-            _escSkipAction.performed -= OnEscPressed;
-            _escSkipAction.Disable();
             _spaceHoldAction.Disable();
 
             if (_runner != null)
@@ -124,13 +119,12 @@ namespace SiTu8X.UI
             {
                 skipButton.onClick.RemoveListener(SkipOpening);
             }
-            _escSkipAction?.Dispose();
             _spaceHoldAction?.Dispose();
         }
 
         private void Update()
         {
-            if (!_isOpeningActive) return;
+            if (!_isOpeningActive || MainAndPauseMenuController.IsAnyMenuOpen) return;
 
             if (_spaceHoldAction.IsPressed())
             {
@@ -180,14 +174,6 @@ namespace SiTu8X.UI
             SetVisible(false);
         }
 
-        private void OnEscPressed(InputAction.CallbackContext _)
-        {
-            if (_isOpeningActive)
-            {
-                SkipOpening();
-            }
-        }
-
         private void HandleSceneStarted(string sceneId)
         {
             if (sceneId == OpeningSceneId)
@@ -225,10 +211,26 @@ namespace SiTu8X.UI
             _currentFrameIndex = idx;
 
             FrameMeta meta = Frames[idx];
-            if (frameArtBackground != null) frameArtBackground.color = meta.BgColor;
-            if (frameBadgeText != null) frameBadgeText.text = $"KHUNG {meta.Number} / 7  ·  MỞ MÀN (GREYBOX)";
-            if (frameTitleText != null) frameTitleText.text = meta.Title;
-            if (frameCaptionText != null) frameCaptionText.text = meta.Caption;
+            Sprite art = frameSprites != null && idx >= 0 && idx < frameSprites.Length ? frameSprites[idx] : null;
+            bool hasArt = art != null;
+
+            if (frameArtBackground != null)
+            {
+                frameArtBackground.sprite = art;
+                frameArtBackground.preserveAspect = true;
+                frameArtBackground.color = hasArt ? Color.white : (Color)meta.BgColor;
+            }
+            if (frameBadgeText != null) frameBadgeText.text = $"KHUNG {meta.Number} / 7  ·  {meta.Title}";
+            if (frameTitleText != null)
+            {
+                frameTitleText.gameObject.SetActive(!hasArt);
+                frameTitleText.text = meta.Title;
+            }
+            if (frameCaptionText != null)
+            {
+                frameCaptionText.gameObject.SetActive(!hasArt);
+                frameCaptionText.text = meta.Caption;
+            }
         }
 
         private static int ResolveFrameIndex(string lineId)

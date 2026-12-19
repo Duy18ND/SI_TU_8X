@@ -78,6 +78,10 @@ Cuộc gọi Chủ nhật vì thế có ba người nghe: ông Bảy hỏi về 
 | `LOC_XOMTRO` | Xóm trọ Bà Sáu (cuối ngõ) | Hồi 2, đêm Hồi 3, có thể Kết 1 | Dãy 5 phòng mái fibro xi-măng, sân chung có bể nước, dây phơi, bảng công tơ, cầu dao chung, nội quy sơn đỏ; phòng 403, 404, 405 |
 | `LOC_LO` | Lò luyện thi Thầy Chín | Sáng và trưa Hồi 3 | Nhà mái tôn dài, ghế băng gỗ, 3 quạt trần, bảng đen, loa phóng thanh rè |
 
+**Vị trí (chốt 18/12/2026):** Ngõ 199 là ngõ hư cấu cạnh **khu tập thể Nghĩa Tân, quận Cầu Giấy**, không nằm ở Mỹ Đình. Bến xe Mỹ Đình chỉ là nơi bố thả Tùng ở mở màn; Tùng tự đi từ đó về ngõ.
+
+**Khu tập thể và xóm trọ là hai thứ khác nhau:** dãy nhà 3 tầng có chuồng cọp là khu tập thể, làm nền phía sau. Xóm trọ Bà Sáu là dãy phòng cấp 4 mái fibro xi-măng cơi nới dưới chân khu tập thể. Phòng 403, 404, 405 thuộc dãy cấp 4 này.
+
 **Không dựng 3D:** bến xe Mỹ Đình, nhà ở quê, bếp nhà Tùng. Tất cả là khung tranh tĩnh có lồng tiếng (quyết định B).
 
 ### 3.3. Đời sống 2004 trong game
@@ -88,7 +92,7 @@ Cuộc gọi Chủ nhật vì thế có ba người nghe: ông Bảy hỏi về 
 
 ### 3.4. Phân loại chi tiết (bắt buộc giữ khi viết thêm)
 
-**Hư cấu cố ý:** Ngõ 199, xóm trọ Bà Sáu, lò Thầy Chín, toàn bộ nhân vật, các thương hiệu nhại, mọi giá cả trong game (là số cân bằng gameplay, không phải giá thật).
+**Hư cấu cố ý:** Ngõ 199 (đặt cạnh khu tập thể Nghĩa Tân có thật), xóm trọ Bà Sáu, lò Thầy Chín, toàn bộ nhân vật, các thương hiệu nhại, mọi giá cả trong game (là số cân bằng gameplay, không phải giá thật).
 
 **Thương hiệu nhại (dùng đúng tên này):**
 
@@ -106,6 +110,8 @@ Cuộc gọi Chủ nhật vì thế có ba người nghe: ông Bảy hỏi về 
 | Chi tiết | Tình trạng | Cách dùng trong game |
 |---|---|---|
 | Bến xe Mỹ Đình hoạt động vào 6/2004 | Khớp với nguồn đã đọc (mở khoảng 4/2004), **vẫn cần kiểm chứng** | Bến còn mới, vắng (chi tiết không khí, ghi là hư cấu) |
+| Khu tập thể Nghĩa Tân (Cầu Giấy) có sẵn từ trước 2004 | Khớp với nguồn đã đọc (xây từ 1987, nhà 3–5 tầng, căn hộ trung bình 18–20m²) | Nền kiến trúc của Ngõ 199 |
+| Chuồng cọp ở riêng khu Nghĩa Tân năm 2004 | Cần kiểm chứng (nguồn chỉ nói về nhà tập thể Hà Nội nói chung) | Chi tiết không khí |
 | Kỳ thi đại học "3 chung" từ năm 2002 | Khớp với nguồn đã đọc | Nền áp lực thi cử |
 | Lịch thi đợt 1 đầu tháng 7 | Cần kiểm chứng | Chỉ nói "còn vài tuần nữa thi" |
 | Giá trà đá, cơm bụi, phòng trọ, thẻ điện thoại năm 2004 | Cần kiểm chứng | Dùng số tròn, là giá trong game |
@@ -261,7 +267,7 @@ KIỂM TRA KẾT: 4 → 3 → 1 → 2
 |---|---|---|
 | "America Đình" | Tên game, khung tranh bến xe | `MEME_AMERICA_DINH` |
 | "Tấm chiếu mới" | Mở màn (punchline) | `MEME_TAM_CHIEU` |
-| "Hải! Quay xe!" | Hồi 1, drama đầu ngõ | `MEME_QUAY_XE` |
+| "Hải! Quay xe!" | Đêm đầu, ngoài cổng xóm trọ | `MEME_QUAY_XE` |
 | "Ảo thật đấy" | Hồi 2, sau khi soi đủ 3 lỗi | `MEME_AO_THAT` |
 | "Còn đúng cái nịt!" | Hồi 2, bẫy giữ chỗ | `MEME_CAI_NIT` |
 | "Camera chạy bằng cơm" | Hồi 3 đêm, Bà Sáu bắt quả tang cầu dao | `MEME_CAMERA_COM` |
@@ -345,3 +351,4 @@ KIỂM TRA KẾT: 4 → 3 → 1 → 2
 | Ngày | Thay đổi |
 |---|---|
 | 16/12/2026 | Bản 1.0, sau khi duyệt truyện hoàn chỉnh, quyết định A/B/C |
+| 18/12/2026 | Chuyển vị trí Ngõ 199 về cạnh khu tập thể Nghĩa Tân (Cầu Giấy); tách khu tập thể khỏi xóm trọ cấp 4 |

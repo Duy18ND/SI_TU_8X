@@ -23,6 +23,8 @@ namespace SiTu8X.Player
         [SerializeField] private float minPitch = -80f;
         [SerializeField] private float maxPitch = 80f;
         [SerializeField] private bool lockCursorOnStart = true;
+        [Tooltip("Disable when MainAndPauseMenuController owns the Escape key for Pause.")]
+        [SerializeField] private bool toggleCursorOnEscape = false;
 
         private CharacterController _controller;
         private InputAction _moveAction;
@@ -30,11 +32,28 @@ namespace SiTu8X.Player
         private InputAction _sprintAction;
         private InputAction _unlockCursorAction;
 
+        private const float StumbleDuration = 1f;
+        private const float StumbleDrop = 0.6f;
+        private const float StumbleRoll = 16f;
+
         private float _pitch;
+        private float _stumbleRemaining;
+        private Vector3 _cameraRestPosition;
         private float _verticalVelocity;
         private bool _isCursorLocked;
 
         public bool IsMovementLocked { get; set; }
+
+        /// <summary>False while too hungry to run (SurvivalRules).</summary>
+        public bool CanSprint { get; set; } = true;
+
+        /// <summary>Scales walking speed (0.7 while hungry).</summary>
+        public float SpeedMultiplier { get; set; } = 1f;
+
+        public bool IsStumbling => _stumbleRemaining > 0f;
+
+        /// <summary>Horizontal velocity the player asked for this frame; zero when not in control.</summary>
+        public Vector3 PlanarVelocity { get; private set; }
 
         private void Awake()
         {
@@ -44,6 +63,7 @@ namespace SiTu8X.Player
             {
                 cameraPivot = Camera.main.transform;
             }
+            if (cameraPivot != null) _cameraRestPosition = cameraPivot.localPosition;
 
             _moveAction = new InputAction("Move", InputActionType.Value);
             _moveAction.AddCompositeBinding("2DVector")
@@ -95,8 +115,11 @@ namespace SiTu8X.Player
 
         private void Update()
         {
+            UpdateStumble();
+
             if (IsMovementLocked)
             {
+                PlanarVelocity = Vector3.zero;
                 return;
             }
 
@@ -113,6 +136,50 @@ namespace SiTu8X.Player
             HandleMove();
         }
 
+        /// <summary>Knocks Tùng onto his backside for a second: no movement, camera dips and tilts, no injury.</summary>
+        public void Stumble()
+        {
+            _stumbleRemaining = StumbleDuration;
+        }
+
+        public void CancelStumble()
+        {
+            _stumbleRemaining = 0f;
+            ApplyCameraPose();
+        }
+
+        /// <summary>Moves the player and turns them to face a point.</summary>
+        public void Teleport(Vector3 position, Vector3 lookAt)
+        {
+            CancelStumble();
+            _controller.enabled = false;
+            transform.position = position;
+            Vector3 direction = lookAt - position;
+            direction.y = 0f;
+            if (direction.sqrMagnitude > 0.01f) transform.rotation = Quaternion.LookRotation(direction, Vector3.up);
+            _pitch = 0f;
+            _verticalVelocity = 0f;
+            ApplyCameraPose();
+            _controller.enabled = true;
+        }
+
+        private void UpdateStumble()
+        {
+            if (_stumbleRemaining <= 0f) return;
+            _stumbleRemaining = Mathf.Max(0f, _stumbleRemaining - Time.deltaTime);
+            ApplyCameraPose();
+        }
+
+        private void ApplyCameraPose()
+        {
+            if (cameraPivot == null) return;
+            // Fast fall, slow rise; zero at both ends
+            float progress = 1f - _stumbleRemaining / StumbleDuration;
+            float amount = _stumbleRemaining <= 0f ? 0f : Mathf.Sin(Mathf.Sqrt(progress) * Mathf.PI);
+            cameraPivot.localPosition = _cameraRestPosition + Vector3.down * (StumbleDrop * amount);
+            cameraPivot.localRotation = Quaternion.Euler(_pitch, 0f, StumbleRoll * amount);
+        }
+
         public void SetCursorLocked(bool locked)
         {
             _isCursorLocked = locked;
@@ -122,6 +189,7 @@ namespace SiTu8X.Player
 
         private void OnEscapePressed(InputAction.CallbackContext _)
         {
+            if (!toggleCursorOnEscape) return;
             if (!IsMovementLocked)
             {
                 SetCursorLocked(!_isCursorLocked);
@@ -144,14 +212,14 @@ namespace SiTu8X.Player
             if (cameraPivot != null)
             {
                 _pitch = Mathf.Clamp(_pitch - pitchDelta, minPitch, maxPitch);
-                cameraPivot.localRotation = Quaternion.Euler(_pitch, 0f, 0f);
+                ApplyCameraPose();
             }
         }
 
         private void HandleMove()
         {
-            Vector2 moveInput = _moveAction.ReadValue<Vector2>();
-            float speed = _sprintAction.IsPressed() ? sprintSpeed : walkSpeed;
+            Vector2 moveInput = IsStumbling ? Vector2.zero : _moveAction.ReadValue<Vector2>();
+            float speed = (CanSprint && _sprintAction.IsPressed() ? sprintSpeed : walkSpeed) * SpeedMultiplier;
 
             Vector3 planarMove = (transform.right * moveInput.x + transform.forward * moveInput.y);
             if (planarMove.sqrMagnitude > 1f)
@@ -169,6 +237,7 @@ namespace SiTu8X.Player
             }
 
             Vector3 motion = planarMove * speed;
+            PlanarVelocity = motion;
             motion.y = _verticalVelocity;
             _controller.Move(motion * Time.deltaTime);
         }

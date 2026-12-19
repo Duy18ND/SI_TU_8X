@@ -37,7 +37,7 @@ namespace SiTu8X.Narrative
 
         public static readonly HashSet<string> KnownLocations = new HashSet<string>(StringComparer.Ordinal)
         {
-            "LOC_NGO199", "LOC_XOMTRO", "LOC_LO"
+            "LOC_NGO199", "LOC_XOMTRO", "LOC_LO", "LOC_BABA", "LOC_COTU"
         };
 
         public static NarrativeValidationReport Validate(NarrativeDatabase db)

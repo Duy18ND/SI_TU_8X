@@ -1,6 +1,6 @@
 # GDD v0.1 — Sĩ Tử 8X: America Đình
 
-> Phiên bản 1.0 · 16/12/2026 · Phạm vi: **demo v0.1**. Chờ duyệt trước khi sang Gate 3.
+> Phiên bản 1.1 · 18/12/2026 · Phạm vi: **demo v0.1**. Chờ duyệt trước khi sang Gate 3.
 > Tài liệu này chỉ chốt *làm gì*. Nội dung và số liệu nằm ở các tài liệu nguồn, không chép lại.
 
 | Cần gì | Đọc ở |
@@ -17,7 +17,7 @@
 - **Thể loại:** phiêu lưu kể chuyện góc nhìn thứ nhất, hài đời thường, sinh tồn nhẹ.
 - **Bối cảnh:** Hà Nội, tháng 6/2004, Ngõ 199.
 - **Nền tảng:** Windows (`.exe`), Unity 6, URP 3D, New Input System, uGUI + TextMeshPro.
-- **Thời lượng mục tiêu:** 12–18 phút.
+- **Thời lượng mục tiêu:** demo 15–20 phút; bản đầy đủ 30–40 phút một lượt (ước tính, chưa đo).
 - **Kết demo:** thẻ "Còn 6 ngày. Còn một cuộc gọi."
 
 ## 2. Trụ cột
@@ -28,9 +28,9 @@
 
 ## 3. Phạm vi v0.1
 
-**Có:** mở màn 7 khung tranh tĩnh · Hồi 1 (Bà Ba, cột điện, Cô Tư, drama, bốt V-NÉT, tiệm đóng cửa) · Hồi 2 (bẫy giữ chỗ, soi 3 lỗi bắt buộc + 2 tùy chọn, mặc cả, dọn 8 món, 3 di vật, đêm đầu) · HUD ví / bụng / tinh thần / đồng hồ · Sổ Tay dạng chữ · menu tối giản (Chơi mới, Thoát, Tạm dừng).
+**Có:** mở màn 7 khung tranh tĩnh · Hồi 1 (Bà Ba, cột điện, Cô Tư, drama, bốt V-NÉT, tiệm đóng cửa) · Hồi 2 (bẫy giữ chỗ, soi 3 lỗi bắt buộc + 2 tùy chọn, mặc cả, dọn 8 món, 3 di vật, đêm đầu) · HUD ví / bụng / tinh thần / đồng hồ · đồng hồ chạy 1:5 có trần giờ, nắng và đèn đường theo giờ · đói thì đi chậm, ngất, gục (không Game Over) · xe đạp quẹt khi chạy cắt đầu xe · Sổ Tay dạng chữ · menu tối giản (Chơi mới, Thoát, Tạm dừng).
 
-**Không có:** lưu game · đồng hồ chạy nền · lồng tiếng · trang Album meme (thông báo meme cũng bỏ, bộ chạy đọc `album+=` rồi lờ đi) · sự kiện tự động khi `hunger<10` hoặc `spirit<=0` · mini-game · cầm đồ · mọi thứ từ Thứ Ba trở đi.
+**Không có:** lưu game · lồng tiếng · trang Album meme (thông báo meme cũng bỏ, bộ chạy đọc `album+=` rồi lờ đi) · mini-game · cầm đồ · mọi thứ từ Thứ Ba trở đi.
 
 ## 4. Vòng chơi
 Nhận mục tiêu trong Sổ Tay → đi tới → bấm E hoặc soi F → đọc thoại, chọn câu → tiền, chỉ số, cờ thay đổi → mở mục tiêu tiếp.
@@ -41,7 +41,7 @@ Trình tự: Mở màn → nhặt balo, đọc giấy → Bà Ba → xé tờ r�
 - Vào xóm trọ: `heard_tien404 && took_flyer_room`.
 - Đi ngủ: đã nhặt quạt (`item_fan`), đã xem lá thư (`read_letter`), đã ăn mì và mở lọ.
 
-**Hạn 17:00:** bắt đầu 15:30, giờ chỉ trôi theo sự kiện. Đi lạc Nhổn rồi còn ăn cơm hoặc hóng drama thêm thì quá giờ.
+**Hạn 17:00:** bắt đầu 15:30. Giờ trôi theo sự kiện và theo bước chân (1 phút thật = 5 phút game, dừng khi thoại hoặc mở menu). Đi lạc Nhổn rồi còn ăn cơm, hoặc la cà lâu, thì quá giờ. Trần giờ từng đoạn ở `QUEST_DESIGN.md` mục 2.2.
 
 ## 5. Điều khiển
 | Phím | Việc |
