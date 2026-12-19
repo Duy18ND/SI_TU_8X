@@ -223,6 +223,25 @@ namespace SiTu8X.Narrative.Tests
         }
 
         [Test]
+        public void Daylight_Sweeps_Forward_But_Never_Rewinds_Into_A_New_Day()
+        {
+            Assert.AreEqual(330f, DaylightCurve.Follow(1380f, 330f, 0.016f), "23:00 -> next 05:30 is a cut");
+            Assert.AreEqual(1245f + 12f, DaylightCurve.Follow(1245f, 1260f, 0.1f), 0.01f, "story jump sweeps");
+            Assert.AreEqual(1260f, DaylightCurve.Follow(1259.9f, 1260f, 10f), "never overshoots");
+            Assert.AreEqual(930f + 1f / 12f, DaylightCurve.Follow(930f, 931f, 1f), 0.001f, "ticks melt");
+        }
+
+        [Test]
+        public void Closing_Beat_Is_Only_The_First_Night_After_Moms_Jar()
+        {
+            Assert.IsFalse(SurvivalRules.IsClosingBeat(_state));
+            _state.SetFlag("found_mom_money", true);
+            Assert.IsTrue(SurvivalRules.IsClosingBeat(_state));
+            _state.SetInt(GameState.Day, 4);
+            Assert.IsFalse(SurvivalRules.IsClosingBeat(_state));
+        }
+
+        [Test]
         public void Street_Lamps_Come_On_One_By_One()
         {
             int LitAt(float minute)

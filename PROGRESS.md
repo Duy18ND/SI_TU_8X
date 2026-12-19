@@ -1,6 +1,6 @@
 # PROGRESS — Sĩ Tử 8x: America Đình (hè 2004)
 - **Mode / Stack:** `UNITY` · `Unity 6 (6000.6.3f1), URP 3D, C#, uGUI + TextMeshPro, New Input System`
-- **Updated:** `2026-12-18 15:00` · **Branch/Commit:** `main@7094bd2` *(chưa commit: M0–M3, M4a `T26`–`T29`, Living Hanoi Map v2, `TM1`–`TM7` bản tạm Nghĩa Tân, `TM8`–`TM9`; backup scene tại `Quarantine_Raw/Backups/Ngo199_PreTM2.unity`)* · **WBS `29/34` xong · Đợt bản tạm `9/9` xong (chờ Dev chơi thử)**
+- **Updated:** `2026-12-19 11:50` · **Branch/Commit:** `feat/tm1-tm9-nghia-tan` *(đã commit hết, chưa push; backup scene tại `Quarantine_Raw/Backups/Ngo199_PreTM2.unity`)* · **WBS `29/34` xong · Đợt bản tạm `9/9` xong (chờ Dev chơi thử)**
 - **Last Agent:** `Claude Code (Claude Opus High)`
 - **Handoff Mode:** `sequential` · **Next Agent:** `Claude Code (Claude Opus High)` *(Gemini hết token 19/12; review TM8/TM9 ở chat mới)*
 
@@ -31,12 +31,13 @@
 ## Last Completed & Verification
 - **`TM8` + `TM9` (Claude Opus High, 18/12):** không sửa scene nào; `DayCycleDirector` tự gắn vào `GameStateHost` lúc chạy. CSV `518` dòng, `70` biến. Bản cũ của 26 file đã sửa: `Quarantine_Raw/Backups/PreTM8/`.
 - **Kiểm chứng:** `134/134` EditMode PASSED trong Editor thật, console `0` lỗi/`0` cảnh báo. Trên bản sao dự án: `T26SceneAndMenuVerifier` PASS; chạy Play Mode tự động (đồng hồ, dừng khi thoại/tạm dừng/menu, đói, ngất, gục, 10 xe × đi bộ/chạy/đứng/chạy dọc, phiếu tuần). Ảnh: `Screenshots/tm8_nang_theo_gio.png`, `tm8_xe_quet.png`.
+- **Tự soát lại `TM8`/`TM9` (Claude, 19/12):** sửa 2 lỗi: sang ngày mới ánh sáng không còn tua ngược (`DaylightCurve.Follow`); sau khi mở lọ muối vừng đêm đầu thì xe không quẹt nữa (`SurvivalRules.IsClosingBeat`). `136/136` EditMode PASSED trên bản sao dự án (Editor thật đang ở Play Mode nên chưa chạy lại ở đó).
 - **Chưa kiểm:** chưa có người chơi thử. Bản sao điều khiển nhân vật bằng script, không qua bàn phím. Hồi 3, Hồi 4 và 4 kết **chưa chơi tới được trong game** (hết Thứ Hai là màn kết demo, `LoThayChin_Temp` chưa nối), nên phần đó chỉ kiểm bằng test chạy thoại trên CSV thật.
 - **`TM2`–`TM7` (Gemini Carbon, 18/12):** builder `TempMapNghiaTanBuilder.cs`, `TempCharacterAndPropStyler.cs`; ảnh `Screenshots/temp_01..10_*.png`.
 
 ## Next Task (Start Here)
 1. **Dev chơi thử** `Assets/Scenes/Ngo199.unity` từ đầu tới hết đêm đầu. Để ý: mốc 17:00 có quá gắt khi đồng hồ chạy 1:5 không; duyệt luôn bản tạm `TM2`–`TM7`.
-2. **Review độc lập (`Claude Code · Claude Opus High`, mở chat mới vì Gemini hết token), chỉ đọc:** `Assets/Scripts/Core/DayCycleDirector.cs`, `Assets/Scripts/Narrative/{StoryClock,SurvivalRules,DaylightCurve,WeekReport}.cs`, `Assets/Scripts/Interaction/DynamicEncounterDirector.cs`, `Assets/Scripts/LivingWorld/StreetTrafficDirector.cs`. Ca cần soi: trần giờ khi đổi quest giữa chừng; ngất ngay sát cảnh thoại khác; chơi lại từ đầu sau khi trời tối. Kiểm: `unity command test run --mode editor` phải ra `134` PASSED.
+2. **Review độc lập (`Claude Code · Claude Opus High`, mở chat mới vì Gemini hết token), chỉ đọc:** `Assets/Scripts/Core/DayCycleDirector.cs`, `Assets/Scripts/Narrative/{StoryClock,SurvivalRules,DaylightCurve,WeekReport}.cs`, `Assets/Scripts/Interaction/DynamicEncounterDirector.cs`, `Assets/Scripts/LivingWorld/StreetTrafficDirector.cs`. Ca cần soi: trần giờ khi đổi quest giữa chừng; ngất ngay sát cảnh thoại khác; chơi lại từ đầu sau khi trời tối. Kiểm: `unity command test run --mode editor` phải ra `136` PASSED.
 3. Sau khi Dev duyệt: `T32`–`T34`. `T30`, `T31` vẫn chờ Meshy Pro.
 
 ## Blockers / Decisions

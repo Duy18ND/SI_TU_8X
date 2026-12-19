@@ -1,3 +1,5 @@
+using System;
+
 namespace SiTu8X.Narrative
 {
     public enum DaylightPhase
@@ -50,6 +52,20 @@ namespace SiTu8X.Narrative
                 return new DaylightBlend(Phases[i - 1], Phases[i], (minute - Minutes[i - 1]) / span);
             }
             return new DaylightBlend(DaylightPhase.Night, DaylightPhase.Night, 0f);
+        }
+
+        private const float CatchUpMinutesPerSecond = 120f;
+
+        /// <summary>
+        /// Next minute to paint on the way to the game clock. Minute ticks melt into each other and story jumps
+        /// (set:clock=21:00) sweep over in a few seconds. A clock that went back means a new day: no sweep.
+        /// </summary>
+        public static float Follow(float painted, float clock, float deltaSeconds)
+        {
+            float gap = clock - painted;
+            if (gap <= 0f) return clock;
+            float rate = gap > 2f ? CatchUpMinutesPerSecond : 1f / StoryClock.RealSecondsPerGameMinute;
+            return Math.Min(clock, painted + rate * deltaSeconds);
         }
 
         /// <summary>Dark enough for headlights and night staging.</summary>

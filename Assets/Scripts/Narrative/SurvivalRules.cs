@@ -17,11 +17,14 @@ namespace SiTu8X.Narrative
 
         public static bool IsTooHungryToRun(GameState state) => state.GetInt(GameState.Hunger) < HungrySlowBelow;
 
+        /// <summary>Mom's jar opens the closing beat of the first night; nothing may interrupt it.</summary>
+        public static bool IsClosingBeat(GameState state) =>
+            state.GetInt(GameState.Day) == 1 && state.GetFlag("found_mom_money");
+
         /// <summary>Scene that should start now that the player is free, or null.</summary>
         public static string GetPendingScene(GameState state)
         {
-            // Mom's jar opens the closing beat of the first night; nothing may interrupt it.
-            if (state.GetInt(GameState.Day) == 1 && state.GetFlag("found_mom_money")) return null;
+            if (IsClosingBeat(state)) return null;
 
             if (state.GetInt(GameState.Spirit) <= 0) return CollapseScene;
 

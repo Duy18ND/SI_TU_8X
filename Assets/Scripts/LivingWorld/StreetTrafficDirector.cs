@@ -288,6 +288,7 @@ namespace SiTu8X.LivingWorld
         {
             if (_isBus[idx] || _player == null || gameStateHost == null) return;
             if (Time.time < _nextBumpTime || _player.IsStumbling) return;
+            if (SurvivalRules.IsClosingBeat(gameStateHost.State)) return;
 
             Vector3 velocity = _player.PlanarVelocity;
             Vector3 side = new Vector3(dir.z, 0f, -dir.x);

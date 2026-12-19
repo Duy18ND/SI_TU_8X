@@ -40,7 +40,6 @@ namespace SiTu8X.Interaction
         private const int DayMonday = 1;
         private const int DayThursday = 4;
         private const float SceneSavedMinute = 930f; // 15:30, the look the scene is saved with
-        private const float CatchUpMinutesPerSecond = 120f;
 
         private bool _giangHoPlayed;
         private bool _reviewerPlayed;
@@ -314,13 +313,10 @@ namespace SiTu8X.Interaction
             _daylight.Paint(minute);
         }
 
-        /// <summary>Minute ticks melt into each other; story jumps (set:clock=21:00) sweep over in a couple of seconds.</summary>
         private void FollowClock(int clock)
         {
             if (Mathf.Approximately(_paintedMinute, clock)) return;
-            float gap = Mathf.Abs(clock - _paintedMinute);
-            float rate = gap > 2f ? CatchUpMinutesPerSecond : 1f / StoryClock.RealSecondsPerGameMinute;
-            PaintMinute(Mathf.MoveTowards(_paintedMinute, clock, rate * Time.deltaTime));
+            PaintMinute(DaylightCurve.Follow(_paintedMinute, clock, Time.deltaTime));
         }
 
         private static bool IsActive(GameObject go) => go != null && go.activeSelf;
