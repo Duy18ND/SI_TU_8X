@@ -244,5 +244,49 @@ namespace SiTu8X.Narrative.Tests
             Assert.IsFalse(DaylightCurve.IsSunMoonHandover(golden));
             Assert.AreEqual(17f, DaylightCurve.SunPitch(golden, 24f, 10f), 0.01f, "daytime phases still blend smoothly");
         }
+
+        // ---------- P3 (v0.2 list, fixed early) ----------
+
+        [TestCase("Intel(R) UHD Graphics 620", 1024, true)]
+        [TestCase("Intel(R) Arc(TM) A770 Graphics", 16384, false)]
+        [TestCase("AMD Radeon(TM) Graphics", 4096, true)]
+        [TestCase("AMD Radeon(TM) RX Vega 10 Graphics", 2048, true)]
+        [TestCase("AMD Radeon 780M Graphics", 8192, true)]
+        [TestCase("AMD Radeon RX 6600", 8192, false)]
+        [TestCase("Radeon RX Vega 56", 8192, false)]
+        [TestCase("NVIDIA GeForce RTX 2050", 4096, false)]
+        [TestCase("NVIDIA GeForce MX130", 1024, true)]
+        [TestCase(null, 0, true)]
+        [TestCase("", 4096, true)]
+        public void P3_Light_Mode_Picks_Integrated_Chips_Including_Ryzen_Apus(string gpu, int vramMb, bool integrated)
+        {
+            Assert.AreEqual(integrated, GpuRules.IsIntegrated(gpu, vramMb));
+        }
+
+        [TestCase(3 * 60, false)]
+        [TestCase(5 * 60 + 59, false)]
+        [TestCase(6 * 60, true)]
+        [TestCase(15 * 60 + 30, true)]
+        [TestCase(22 * 60 + 29, true)]
+        [TestCase(22 * 60 + 30, false)]
+        public void P3_Room_403_Is_Quiet_From_Lights_Out_Until_Morning(int clock, bool awake)
+        {
+            Assert.AreEqual(awake, SoundMix.AreNeighboursAwake(clock));
+        }
+
+        [Test]
+        public void P3_Week_Sheet_Uses_The_Dong_Sign_And_Does_Not_Count_Faints()
+        {
+            _state.SetFlag("fainted", true);
+            _state.SetInt(GameState.Money, 12000);
+            _state.SetInt("debt_cotu_meals", 1);
+            _state.SetInt("debt_cotu_amount", 3000);
+            WeekReport report = WeekReport.Build(_state);
+
+            StringAssert.DoesNotContain("một lần", report.Remark);
+            StringAssert.Contains("Ví còn 12.000₫", report.Facts);
+            StringAssert.Contains("3.000₫", report.Facts);
+            StringAssert.DoesNotContain("0đ", report.Facts);
+        }
     }
 }

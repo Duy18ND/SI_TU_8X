@@ -1,4 +1,4 @@
-using System;
+using SiTu8X.Narrative;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
 
@@ -13,13 +13,12 @@ namespace SiTu8X.Core
         private const float IntegratedRenderScale = 0.8f;
         private const int IntegratedShadowCascades = 2;
         private const int IntegratedFrameCap = 60;
-        private const int SmallVideoMemoryMb = 2048;
 
         public static void Apply()
         {
             if (Application.isEditor) return;
 
-            if (!IsIntegratedGpu())
+            if (!GpuRules.IsIntegrated(SystemInfo.graphicsDeviceName, SystemInfo.graphicsMemorySize))
             {
                 QualitySettings.vSyncCount = 1;
                 return;
@@ -31,14 +30,6 @@ namespace SiTu8X.Core
             if (pipeline == null) return;
             pipeline.renderScale = IntegratedRenderScale;
             pipeline.shadowCascadeCount = IntegratedShadowCascades;
-        }
-
-        private static bool IsIntegratedGpu()
-        {
-            string gpu = SystemInfo.graphicsDeviceName;
-            bool isIntel = gpu.IndexOf("Intel", StringComparison.OrdinalIgnoreCase) >= 0;
-            bool isArcCard = gpu.IndexOf("Arc", StringComparison.OrdinalIgnoreCase) >= 0;
-            return (isIntel && !isArcCard) || SystemInfo.graphicsMemorySize < SmallVideoMemoryMb;
         }
     }
 }

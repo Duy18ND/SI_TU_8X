@@ -49,6 +49,9 @@ namespace SiTu8X.Core
 
         public Vector3 PlayerSpawnPosition => Vector3.zero;
 
+        /// <summary>True while a reset stops the running scene: its SceneEnded is not the story moving on.</summary>
+        public bool IsResetting { get; private set; }
+
         private void Awake()
         {
             DisplayTuning.Apply();
@@ -90,10 +93,7 @@ namespace SiTu8X.Core
         public void ResetToMainMenuIdle()
         {
             EnsureInitialized();
-            if (_runner.IsRunning)
-            {
-                _runner.Stop();
-            }
+            StopRunnerForReset();
 
             _triggers.Reset();
             _state.ResetToDefaults();
@@ -132,10 +132,7 @@ namespace SiTu8X.Core
         public void ResetForNewGame(bool startWithOpening)
         {
             EnsureInitialized();
-            if (_runner.IsRunning)
-            {
-                _runner.Stop();
-            }
+            StopRunnerForReset();
 
             _triggers.Reset();
             _state.ResetToDefaults();
@@ -192,8 +189,30 @@ namespace SiTu8X.Core
         private void HandleRouterDemoEnded() => OnDemoEnded?.Invoke();
         private void HandleRouterWeekEnded() => OnWeekEnded?.Invoke();
 
+        private void StopRunnerForReset()
+        {
+            if (!_runner.IsRunning) return;
+            IsResetting = true;
+            try
+            {
+                _runner.Stop();
+            }
+            finally
+            {
+                IsResetting = false;
+            }
+        }
+
         private void ResetPlayerPosition()
         {
+            // Teleport also levels the camera, clears the fall speed and any stumble from the last game
+            var player = FindAnyObjectByType<Player.FirstPersonController>();
+            if (player != null)
+            {
+                player.Teleport(PlayerSpawnPosition, PlayerSpawnPosition + Vector3.forward);
+                return;
+            }
+
             var playerGo = GameObject.Find("Player");
             if (playerGo != null)
             {

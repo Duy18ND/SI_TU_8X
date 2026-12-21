@@ -43,7 +43,7 @@ namespace SiTu8X.Narrative
         private static string GetRemark(GameState s)
         {
             if (s.GetFlag("pawn_cmt")) return "Cái tên còn nằm trong ngăn kéo chú Tám.";
-            if (s.GetFlag("fainted")) return "Ngất một lần. Có người trong ngõ đỡ dậy.";
+            if (s.GetFlag("fainted")) return "Có hôm ngất giữa đường. Có người trong ngõ đỡ dậy.";
             if (s.GetInt("debt_cotu_meals") > 0) return "Sổ cô Tư còn một dòng tên Tùng.";
             if (s.GetFlag("paid_ti_tea")) return "Sổ bà Ba bớt được một dòng.";
             return "Bảy ngày. Chưa đỗ gì, mà đã thuộc đường.";
@@ -54,9 +54,9 @@ namespace SiTu8X.Narrative
             string money = DialogueRunner.FormatNumber(s.GetInt(GameState.Money));
             string debt = s.GetInt("debt_cotu_meals") == 0
                 ? "không nợ"
-                : DialogueRunner.FormatNumber(s.GetInt("debt_cotu_amount")) + "đ";
+                : DialogueRunner.FormatNumber(s.GetInt("debt_cotu_amount")) + "₫";
 
-            return $"Ví còn {money}đ   ·   Mì đã ăn: {s.GetInt("noodle_count")} gói   ·   Nói thật: {s.GetInt("honesty")}/3\n" +
+            return $"Ví còn {money}₫   ·   Mì đã ăn: {s.GetInt("noodle_count")} gói   ·   Nói thật: {s.GetInt("honesty")}/3\n" +
                    $"Cô Tư: {debt}   ·   Đang cắm: {GetPawned(s)}   ·   Meme bắt gặp: {s.Album.Count}/{MemeCatalog.FullTotal}";
         }
 

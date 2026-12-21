@@ -20,6 +20,12 @@ namespace SiTu8X.Narrative
         private const float DeepAlleyZ = 80f;
         private const float IndoorFactor = 0.4f;
 
+        public const int NeighboursWake = 6 * 60;
+        public const int NeighboursSleep = 22 * 60 + 30;
+
+        /// <summary>Room 403's cassette and chatter: from 06:00 until the tape is switched off at 22:30.</summary>
+        public static bool AreNeighboursAwake(int clock) => clock >= NeighboursWake && clock < NeighboursSleep;
+
         /// <summary>The opening takes place in the village on a June night: crickets only.</summary>
         public static SoundMix Opening => new SoundMix(0f, 0.6f, 0f);
 

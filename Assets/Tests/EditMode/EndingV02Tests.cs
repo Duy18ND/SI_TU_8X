@@ -242,7 +242,7 @@ namespace SiTu8X.Narrative.Tests
 
             WeekReport report = WeekReport.Build(_state);
             Assert.AreEqual("Chiến Thần Mì 2 Tôm", report.Title);
-            StringAssert.Contains("3.000đ", report.Facts);
+            StringAssert.Contains("3.000₫", report.Facts);
             StringAssert.Contains("quạt", report.Facts);
             Assert.IsNotEmpty(report.Remark);
             Assert.IsFalse((report.Facts + report.Remark).IndexOf("điểm", StringComparison.OrdinalIgnoreCase) >= 0);

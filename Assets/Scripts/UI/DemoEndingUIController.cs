@@ -74,6 +74,7 @@ namespace SiTu8X.UI
                 gameStateHost.OnDemoEnded += HandleDemoEndedSignal;
                 gameStateHost.OnWeekEnded += HandleWeekEndedSignal;
                 gameStateHost.Runner.OnSceneEnded += HandleRunnerSceneEnded;
+                gameStateHost.OnWorldReset += HandleWorldReset;
             }
         }
 
@@ -83,6 +84,7 @@ namespace SiTu8X.UI
             {
                 gameStateHost.OnDemoEnded -= HandleDemoEndedSignal;
                 gameStateHost.OnWeekEnded -= HandleWeekEndedSignal;
+                gameStateHost.OnWorldReset -= HandleWorldReset;
                 if (gameStateHost.Runner != null)
                 {
                     gameStateHost.Runner.OnSceneEnded -= HandleRunnerSceneEnded;
@@ -162,6 +164,10 @@ namespace SiTu8X.UI
         {
             if (!_pendingShowAfterScene) return;
             _pendingShowAfterScene = false;
+
+            // Restart from Pause stops the scene that was meant to lead into this screen: show nothing
+            if (gameStateHost != null && gameStateHost.IsResetting) return;
+
             _isOpen = true;
 
             RefreshSummaryText();
@@ -250,6 +256,12 @@ namespace SiTu8X.UI
                 if (interactionRaycaster != null) interactionRaycaster.IsInteractionLocked = false;
                 if (hudController != null) hudController.SetCrosshairVisible(true);
             }
+        }
+
+        /// <summary>A new game never inherits an ending that was waiting for the last scene to finish.</summary>
+        private void HandleWorldReset()
+        {
+            if (_isOpen || _pendingShowAfterScene) CloseOverlay();
         }
 
         private void CloseOverlay()

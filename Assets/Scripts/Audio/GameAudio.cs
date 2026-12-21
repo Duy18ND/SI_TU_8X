@@ -34,7 +34,6 @@ namespace SiTu8X.Audio
 
         // Behind the wall Room 403 shares with Room 404
         private static readonly Vector3 Room403 = new Vector3(8.6f, 1.2f, 102.6f);
-        private const int CassetteOff = 22 * 60 + 30;
 
         private static readonly string[] SfxFiles =
             { "blip", "bell", "horn_scooter", "horn_bus", "thud", "page", "coin", "news" };
@@ -160,7 +159,7 @@ namespace SiTu8X.Audio
             Fade(2, mix.City * CityVolume);
             Fade(3, !inOpening && state.HasItem("item_fan") ? FanVolume : 0f);
 
-            bool neighboursAwake = !inOpening && clock < CassetteOff;
+            bool neighboursAwake = !inOpening && SoundMix.AreNeighboursAwake(clock);
             Fade(4, neighboursAwake ? CassetteVolume : 0f);
             Fade(5, neighboursAwake ? NeighboursVolume : 0f);
 

@@ -2,12 +2,12 @@
 - **Mode / Stack:** `UNITY` · `Unity 6 (6000.6.3f1), URP 3D, C#, uGUI + TextMeshPro, New Input System`
 - **Updated:** `2026-12-21 13:50` · **Branch/Commit:** `feat/tm1-tm9-nghia-tan` *(`T32`–`T34` + vá review 21/12 đã commit)* · **WBS `30/34` xong, `2` chờ kiểm (`T33`, `T34`) · Đợt bản tạm `9/9` xong, Dev đã duyệt 19/12**
 - **Last Agent:** `Claude Code (Claude Opus High)`
-- **Handoff Mode:** `sequential` · **Next Agent:** `Claude Code (Claude Opus High)` *(Gemini hết token 19/12; review TM8/TM9 ở chat mới)*
+- **Handoff Mode:** `sequential` · **Next Agent:** `Claude Code (Claude Opus High)` *(Gemini hết token 21/12: Claude nhận 100% việc)*
 
 ## Active Workers & File Locks
 | Agent / Model | Branch / Worktree | Owned Scope (Files/Dirs) | Task | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| Claude Code (Opus) | `feat/tm1-tm9-nghia-tan` | — | `T32`–`T34` + vá 3 P1/3 P2 | released |
+| Claude Code (Opus) | `feat/tm1-tm9-nghia-tan` | — | Vá 4 P3 + build lại `.exe` + chạy thử tự động | released |
 | Gemini Antigravity (Neon High) | `feat/tm1-tm9-nghia-tan` | `Quarantine_Raw/Meshy/**`, `Quarantine_Raw/Refs/T31_Props/**` | `T31` Đợt 2a–2c: xong `12/21` ảnh ref (`0` credit Meshy); chờ quota ảnh reset sinh nốt `9/21` | paused |
 
 ## Tasks & Progress
@@ -32,6 +32,13 @@
 - [ ] **M4b — `T34`** — ⏳ **CHỜ THỬ MÁY KHÁC**: `Builds/SiTu8X_Demo_v0.1.zip` (menu `SiTu8X/Build Windows Demo (.exe)`)
 
 ## Last Completed & Verification
+- **Vá 4 P3 + build lại bản demo (Claude Opus, 21/12):** ✅
+  - `DisplayTuning` → `GpuRules.cs` (mới): tên chip rỗng/null thì dùng chế độ nhẹ; nhận đúng APU Ryzen (`... Graphics`, kể cả `RX Vega 10 Graphics`), không nhầm card rời `RX 6600` / `RX Vega 56`.
+  - Phòng 403 im từ `22:30` tới `06:00` (`SoundMix.AreNeighboursAwake`), trước đây kêu cả lúc 3 giờ sáng.
+  - Phiếu tuần: `"Có hôm ngất giữa đường..."` (không đếm số lần), tiền dùng `₫` như HUD/Sổ Tay.
+  - Chơi lại: `ResetPlayerPosition` dùng `Teleport` (camera về ngang, hết ngã, hết rơi). **Lỗi phát hiện thêm:** `Runner.Stop()` lúc reset bắn `OnSceneEnded`, làm màn kết đang chờ bật đè Mở Màn và khóa người chơi → thêm `GameStateHost.IsResetting`, `DemoEndingUIController` nghe `OnWorldReset`.
+  - **Kiểm chứng:** `172/172` EditMode PASSED (batchmode, dự án thật), `0` lỗi/cảnh báo biên dịch. `.exe` dựng trên bản sao + chạy tự động: hết Hồi 1–2 → màn kết → chơi lại, rồi Chơi lại từ Pause giữa thoại (màn kết đang chờ, camera ngửa 35°, còi vừa bấm): màn kết không bật, camera `0`, đỉnh âm `0.00`, chỉ còn dế đêm tăng từ `0`, `errors=0`.
+  - **Bản giao:** `Builds/SiTu8X_Demo/SiTu8X.exe` + `Builds/SiTu8X_Demo_v0.1.zip` dựng lại 21/12 17:54 (127 MB / zip 51 MB). Build tự ghi lại 5 file cài đặt URP/`ProjectSettings` (dữ liệu lọc shader) → đã trả về bản commit, không đưa vào commit.
 - **Vá 3 P1 + 3 P2 từ review 21/12 (Claude Opus, 21/12):** ✅
   - P1 `GameAudio` nghe `OnWorldReset`: dừng còi/chuông/blip đang chờ, bỏ pause listener, 6 nền âm về `0` ngay (`AmbientFader` trong `SoundMix.cs`).
   - P1 `DynamicEncounterDirector` dùng `EncounterWindows.cs` (mới): cửa sổ hết hạn luôn tắt root (Đa Cấp khi `clean_count` = 8, cặp ngõ khi sang đêm, mọi root Ngày 1 khi sang ngày khác); cooldown chỉ chặn bật mới và tính bằng `Time.time` (pause không tiêu cooldown).
@@ -55,7 +62,7 @@
 
 ## Next Task (Start Here)
 1. **Dev:** bấm **Reload** ở hộp thoại trong Unity; chơi `Builds/SiTu8X_Demo/SiTu8X.exe` (nghe âm thanh, xem mốc 17:00 có quá gắt không); thử file zip trên máy khác.
-2. ~~Vá 3 P1 + 3 P2 review 21/12~~ — ✅ **ĐÃ XONG (21/12, `154/154`)**. Dev: build lại `.exe` (menu `SiTu8X/Build Windows Demo (.exe)`) rồi chơi thử: Chơi lại từ Pause khi xe đang bấm còi, mở Sổ Tay cạnh đường xe, nhìn trời 18:45–19:15.
+2. ~~Vá 3 P1 + 3 P2 + 4 P3 review 21/12, build lại `.exe`/zip~~ — ✅ **ĐÃ XONG (21/12, `172/172`)**. Dev chơi `Builds/SiTu8X_Demo/SiTu8X.exe`: mở Sổ Tay cạnh đường xe (không còn còi), nhìn trời 18:45–19:15, nghe Phòng 403.
 3. ~~Review độc lập 10 file `TM8`/`TM9`/`T32`/`T33`~~ — ✅ **ĐÃ XONG (21/12, Gemini Carbon High, chỉ đọc)**.
 4. **`T31` Đợt 2a–2c (còn `9/21` ảnh tham chiếu, `0` credit Meshy):** Sau khi quota `image-generator` (Nano Banana) reset (~17:50 ngày 21/12) — hoặc Dev sinh tay bằng Google Flow từ `ASSET_PROMPTS_T30_T31.md` §2.3 — sinh nốt 9 ảnh `#13..#21` (`prop_beploxo`, `prop_muoivung`, `prop_balo`, `prop_giuongban`, `prop_cassette`, `prop_beptoong`, `prop_crt`, `prop_guitar` [front view], `prop_rac404`), lưu `.png` vào `Quarantine_Raw/Refs/T31_Props/`, ghép bảng đủ 21 ảnh gửi Dev duyệt. `T30` & `T31` (Image-to-3D) chờ Meshy Pro.
 
