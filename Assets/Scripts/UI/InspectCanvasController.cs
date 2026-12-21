@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using SiTu8X.Audio;
 using SiTu8X.Core;
 using SiTu8X.Interaction;
 using SiTu8X.Player;
@@ -297,6 +298,7 @@ namespace SiTu8X.UI
                 return false;
             }
 
+            GameAudio.Play(Sfx.Page);
             _currentDocumentId = documentId;
             _returnToNotebookOnClose = returnToNotebook;
             _onClosedCallback = onClosed;

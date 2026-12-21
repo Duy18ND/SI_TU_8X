@@ -397,6 +397,7 @@ namespace SiTu8X.Narrative
                     return true;
 
                 case "NEW_DAY":
+                    state.ClearTimeRemainders();
                     state.SetInt(GameState.Hunger, 50);
                     state.AddInt(GameState.Spirit, -5);
                     return true;

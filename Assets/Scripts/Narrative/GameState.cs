@@ -131,6 +131,16 @@ namespace SiTu8X.Narrative
             if (spiritLoss > 0 && _ints.ContainsKey(Spirit)) AddInt(Spirit, -spiritLoss);
         }
 
+        /// <summary>
+        /// NEW_DAY: minutes lived yesterday that did not yet add up to -1 hunger / -1 spirit are not carried into
+        /// the morning, so the first minute of a new day never costs hunger the night already paid for.
+        /// </summary>
+        public void ClearTimeRemainders()
+        {
+            _hungerMinuteRemainder = 0;
+            _spiritMinuteRemainder = 0;
+        }
+
         // ---------- Flags ----------
 
         public bool GetFlag(string id)

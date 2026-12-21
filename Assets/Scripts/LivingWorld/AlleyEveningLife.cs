@@ -6,7 +6,6 @@ namespace SiTu8X.LivingWorld
     /// <summary>
     /// TM9 (STORY_IDEAS E4): Ngõ 199 by the hour. Kids go home at 17:30 (only while the player is not close
     /// enough to see them vanish), then dinner smoke at 18:00 and the news jingle at 19:00.
-    /// Text only for now; T33 adds the sounds.
     /// </summary>
     public sealed class AlleyEveningLife
     {
@@ -23,6 +22,9 @@ namespace SiTu8X.LivingWorld
         private readonly Transform _player;
         private readonly GameObject[] _kidSpots = new GameObject[KidSpotNames.Length];
         private int _lastClock = -1;
+
+        /// <summary>True on the tick that returned the 19:00 news line.</summary>
+        public bool IsNewsStarting { get; private set; }
 
         public AlleyEveningLife(Transform player)
         {
@@ -47,9 +49,11 @@ namespace SiTu8X.LivingWorld
         {
             UpdateKids(AlleyEveningBeats.AreKidsOut(clock));
 
+            IsNewsStarting = false;
             if (clock == _lastClock) return null;
             int beat = _lastClock < 0 ? -1 : AlleyEveningBeats.GetCrossedBeat(_lastClock, clock);
             _lastClock = clock;
+            IsNewsStarting = beat == AlleyEveningBeats.NewsHour;
 
             switch (beat)
             {

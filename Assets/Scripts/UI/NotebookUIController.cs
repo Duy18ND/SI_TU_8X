@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Text;
+using SiTu8X.Audio;
 using SiTu8X.Core;
 using SiTu8X.Interaction;
 using SiTu8X.Narrative;
@@ -170,6 +171,7 @@ namespace SiTu8X.UI
 
             if (_isOpen == open && !instant) return;
             _isOpen = open;
+            if (!instant) GameAudio.Play(Sfx.Page);
 
             if (open)
             {

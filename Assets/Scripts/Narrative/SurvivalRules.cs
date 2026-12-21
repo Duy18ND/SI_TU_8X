@@ -15,6 +15,11 @@ namespace SiTu8X.Narrative
         public const string FaintScene = "EVT_FAINT";
         public const string CollapseScene = "EVT_COLLAPSE";
 
+        /// <summary>Free play the player gets after waking up before the body may give up again.</summary>
+        public const float SecondsFreeAfterRescue = 45f;
+
+        public static bool IsRescueScene(string sceneId) => sceneId == FaintScene || sceneId == CollapseScene;
+
         public static bool IsTooHungryToRun(GameState state) => state.GetInt(GameState.Hunger) < HungrySlowBelow;
 
         /// <summary>Mom's jar opens the closing beat of the first night; nothing may interrupt it.</summary>
@@ -22,9 +27,14 @@ namespace SiTu8X.Narrative
             state.GetInt(GameState.Day) == 1 && state.GetFlag("found_mom_money");
 
         /// <summary>Scene that should start now that the player is free, or null.</summary>
-        public static string GetPendingScene(GameState state)
+        /// <param name="secondsFreeSinceRescue">
+        /// Free play since the last EVT_FAINT / EVT_COLLAPSE ended. EVT_COLLAPSE costs an hour and 10 hunger, which can
+        /// drop a hungry player under the faint line: the next blackout waits instead of following 1.5s later.
+        /// </param>
+        public static string GetPendingScene(GameState state, float secondsFreeSinceRescue = float.MaxValue)
         {
             if (IsClosingBeat(state)) return null;
+            if (secondsFreeSinceRescue < SecondsFreeAfterRescue) return null;
 
             if (state.GetInt(GameState.Spirit) <= 0) return CollapseScene;
 
@@ -61,6 +71,37 @@ namespace SiTu8X.Narrative
                 && playerSpeed >= MinPlayerSpeed
                 && Math.Abs(crossingSpeed) >= MinCrossingSpeed
                 && secondsSinceRolling <= MaxSecondsSinceRolling;
+        }
+    }
+
+    /// <summary>
+    /// TM8 (B4) + T33: when the street may clip Tùng or ring at him. Nothing happens while he cannot move
+    /// (dialogue, Sổ Tay, Soi giấy, pause), and a new game starts with every cooldown cleared.
+    /// </summary>
+    public sealed class StreetWarningCooldowns
+    {
+        public const float BumpSeconds = 8f;
+        public const float WarningSeconds = 7.5f;
+
+        private float _nextBump;
+        private float _nextWarning;
+
+        public bool CanBump(float now, bool playerBusy) => !playerBusy && now >= _nextBump;
+
+        public bool CanWarn(float now, bool playerBusy) => !playerBusy && now >= _nextWarning;
+
+        public void MarkBump(float now)
+        {
+            _nextBump = now + BumpSeconds;
+            _nextWarning = now + BumpSeconds;
+        }
+
+        public void MarkWarning(float now) => _nextWarning = now + WarningSeconds;
+
+        public void Reset()
+        {
+            _nextBump = 0f;
+            _nextWarning = 0f;
         }
     }
 }

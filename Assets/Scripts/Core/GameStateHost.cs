@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using SiTu8X.Audio;
 using SiTu8X.Narrative;
 using UnityEngine;
 
@@ -50,8 +51,10 @@ namespace SiTu8X.Core
 
         private void Awake()
         {
+            DisplayTuning.Apply();
             EnsureInitialized();
             gameObject.AddComponent<DayCycleDirector>().Initialize(this);
+            gameObject.AddComponent<GameAudio>().Initialize(this);
         }
 
         private void Start()

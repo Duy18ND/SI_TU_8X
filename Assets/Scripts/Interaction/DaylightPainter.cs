@@ -102,14 +102,14 @@ namespace SiTu8X.Interaction
             _night = new Look
             {
                 Sun = new Color(0.32f, 0.40f, 0.68f),
-                SunIntensity = 0.16f,
+                SunIntensity = 0.3f,
                 SunPitch = _day.SunPitch,
-                Sky = new Color(0.10f, 0.13f, 0.24f),
-                Equator = new Color(0.12f, 0.13f, 0.20f),
-                Ground = new Color(0.07f, 0.07f, 0.10f),
-                Flat = new Color(0.11f, 0.13f, 0.22f),
+                Sky = new Color(0.17f, 0.21f, 0.36f),
+                Equator = new Color(0.20f, 0.20f, 0.29f),
+                Ground = new Color(0.12f, 0.11f, 0.15f),
+                Flat = new Color(0.18f, 0.20f, 0.31f),
                 AmbientIntensity = 0.35f,
-                Air = new Color(0.05f, 0.06f, 0.11f)
+                Air = new Color(0.08f, 0.10f, 0.17f)
             };
 
             _dawn = Tinted(new Color(0.58f, 0.56f, 0.64f), 0.7f);
@@ -122,7 +122,12 @@ namespace SiTu8X.Interaction
         public void Paint(float minute)
         {
             DaylightBlend blend = DaylightCurve.Evaluate(minute);
-            Apply(Look.Lerp(GetLook(blend.From), GetLook(blend.To), blend.T));
+            Look from = GetLook(blend.From);
+            Look to = GetLook(blend.To);
+            Look look = Look.Lerp(from, to, blend.T);
+            look.SunPitch = DaylightCurve.SunPitch(blend, from.SunPitch, to.SunPitch);
+            look.SunIntensity = DaylightCurve.SunIntensity(blend, from.SunIntensity, to.SunIntensity);
+            Apply(look);
 
             bool anyLampOn = false;
             for (int i = 0; i < _lamps.Length; i++)

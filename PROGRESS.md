@@ -1,13 +1,14 @@
 # PROGRESS — Sĩ Tử 8x: America Đình (hè 2004)
 - **Mode / Stack:** `UNITY` · `Unity 6 (6000.6.3f1), URP 3D, C#, uGUI + TextMeshPro, New Input System`
-- **Updated:** `2026-12-19 11:50` · **Branch/Commit:** `feat/tm1-tm9-nghia-tan` *(đã commit hết, chưa push; backup scene tại `Quarantine_Raw/Backups/Ngo199_PreTM2.unity`)* · **WBS `29/34` xong · Đợt bản tạm `9/9` xong (chờ Dev chơi thử)**
+- **Updated:** `2026-12-21 13:50` · **Branch/Commit:** `feat/tm1-tm9-nghia-tan` *(`T32`–`T34` + vá review 21/12 đã commit)* · **WBS `30/34` xong, `2` chờ kiểm (`T33`, `T34`) · Đợt bản tạm `9/9` xong, Dev đã duyệt 19/12**
 - **Last Agent:** `Claude Code (Claude Opus High)`
 - **Handoff Mode:** `sequential` · **Next Agent:** `Claude Code (Claude Opus High)` *(Gemini hết token 19/12; review TM8/TM9 ở chat mới)*
 
 ## Active Workers & File Locks
 | Agent / Model | Branch / Worktree | Owned Scope (Files/Dirs) | Task | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| *(none — free to claim)* | | | | |
+| Claude Code (Opus) | `feat/tm1-tm9-nghia-tan` | — | `T32`–`T34` + vá 3 P1/3 P2 | released |
+| Gemini Antigravity (Neon High) | `feat/tm1-tm9-nghia-tan` | `Quarantine_Raw/Meshy/**`, `Quarantine_Raw/Refs/T31_Props/**` | `T31` Đợt 2a–2c: xong `12/21` ảnh ref (`0` credit Meshy); chờ quota ảnh reset sinh nốt `9/21` | paused |
 
 ## Tasks & Progress
 - [x] **M0 (`T01`–`T04`), M1 (`T05`–`T07`), M2 (`T08`–`T15`), M3 (`T16`–`T25`)** — Core CSV, Thoại, Sổ Tay, Hồi 1–2, 6 Meme 2004, Ngõ 199 `60m`, `MenuCanvas` (`25/25 xong`)
@@ -26,9 +27,26 @@
   - [x] `TM8` Đồng hồ 1:5 + trần giờ theo hồi (`StoryClock.cs`), nắng/sương/đèn đường theo giờ (`DaylightCurve.cs`, `DaylightPainter.cs`), đói `<25` đi chậm 30%, xe quẹt khi chạy cắt đầu xe (`StreetTrafficDirector.cs`), Anh 402 chỉ xuất hiện Thứ Năm từ 18:45 (Claude)
   - [x] `TM9` Luật kết mới 4 → 1 → 3 → 2, `D04_TI_CALL`, nhánh `father_loan_admitted`, `EVT_FAINT` / `EVT_COLLAPSE` / `EVT_CONGTU`, phiếu cuối tuần không điểm tổng (`WeekReport.cs`), ngõ theo giờ, giờ thời sự; cập nhật 5 tài liệu thiết kế, đồng bộ bảng thoại `DIALOGUE_DESIGN.md` với CSV (Claude)
 - [ ] **M4b — `T30` & `T31` (model chi tiết)** — ⏸ **TẠM DỪNG** tới khi Dev duyệt bản tạm và có Meshy Pro. Prompt đã sẵn ở `MODEL_PROMPTS.md`; 6 ảnh T-pose ở `Quarantine_Raw/Refs/T30_Characters/`.
-- [ ] **M4b — `T32`–`T34`** — Ánh sáng/Fog 60fps (`T32`), Âm thanh CC0 (`T33`), Xuất `.exe` (`T34`)
+- [x] **M4b — `T32`** — Ánh sáng/fog/fps: 1080p đạt TB `216–329 fps` (RTX 2050) và `72–105 fps` (Intel UHD, `DisplayTuning.cs` tự bật chế độ nhẹ); đêm sáng hơn; sửa khung HUD tràn chữ `60/100`
+- [ ] **M4b — `T33`** — ⏳ **CHỜ DEV NGHE**: `GameAudio.cs` + `SoundMix.cs` + 18 file tự tổng hợp (`Tools/gen_audio.py` → `Assets/Resources/Audio/`)
+- [ ] **M4b — `T34`** — ⏳ **CHỜ THỬ MÁY KHÁC**: `Builds/SiTu8X_Demo_v0.1.zip` (menu `SiTu8X/Build Windows Demo (.exe)`)
 
 ## Last Completed & Verification
+- **Vá 3 P1 + 3 P2 từ review 21/12 (Claude Opus, 21/12):** ✅
+  - P1 `GameAudio` nghe `OnWorldReset`: dừng còi/chuông/blip đang chờ, bỏ pause listener, 6 nền âm về `0` ngay (`AmbientFader` trong `SoundMix.cs`).
+  - P1 `DynamicEncounterDirector` dùng `EncounterWindows.cs` (mới): cửa sổ hết hạn luôn tắt root (Đa Cấp khi `clean_count` = 8, cặp ngõ khi sang đêm, mọi root Ngày 1 khi sang ngày khác); cooldown chỉ chặn bật mới và tính bằng `Time.time` (pause không tiêu cooldown).
+  - P1 `StreetTrafficDirector`: không còi/toast/quẹt khi người chơi bị khóa di chuyển (Sổ Tay, Soi giấy, thoại, pause); cooldown về `0` khi `OnWorldReset` (`StreetWarningCooldowns`).
+  - P2 `NEW_DAY` xóa phần dư đói/tinh thần (`GameState.ClearTimeRemainders`); `StoryClock` bỏ giây lẻ khi đổi ngày.
+  - P2 Sau `EVT_COLLAPSE`/`EVT_FAINT` phải chơi tự do `45s` mới ngất/gục tiếp (`SurvivalRules.SecondsFreeAfterRescue`); số liệu CSV giữ nguyên.
+  - P2 `DaylightCurve.Follow` quét nhanh tới còn 1 phút rồi mới tan (15:30→21:00: `<3s` + `12s`, trước là `24s` cho 2 phút cuối); mặt trời/trăng tắt hẳn lúc `19:00` (và `05:07`) rồi mới đổi góc, không leo ngược lên trời.
+  - **Kiểm chứng:** batchmode trên dự án thật (Editor đang tắt): `154/154` EditMode PASSED (`141` cũ + `13` mới ở `ReviewFixesTests.cs`), biên dịch `0` lỗi/`0` cảnh báo, log `0` exception. **Chưa kiểm:** Play Mode/tai nghe các ca reset, còi khi mở Sổ Tay, ánh sáng 18:45–19:15 trong Game View; `.exe` chưa build lại.
+- **Review độc lập 10 file `TM8`/`TM9`/`T32`/`T33` (chỉ đọc, Gemini Carbon High, 21/12):** Không có lỗi P0/crash/soft-lock trong vòng lặp v0.1; phát hiện **3 P1** (`GameAudio` không nghe `OnWorldReset` làm còi/âm paused + ambient cũ tràn sang Opening; `DynamicEncounterDirector` không tắt `daCapRoot`/root Ngày 1 khi đổi cửa sổ + chặn tắt cửa sổ hết hạn bằng cooldown dùng `unscaledTime`; `StreetTrafficDirector` vẫn bấm còi/toast khi mở Sổ Tay/Soi giấy và không reset cooldown khi `OnWorldReset`), **3 P2** (`StoryClock._accumulator` & `GameState` remainder rò sang `NEW_DAY`; `EVT_COLLAPSE` trừ `-16` hunger dễ kích chuỗi `EVT_FAINT` sau 1,5s; `DaylightCurve.Follow` lê 24s ở 2 phút cuối cú nhảy giờ + pitch mặt trời lật ngược `18:45→19:15`), và **4 P3/v0.2** (`DisplayTuning` null-guard & AMD APU; `GameAudio` thiếu cận dưới giờ sáng cho `neighboursAwake`; `WeekReport` copy `"một lần"` & `đ`/`₫`; `ResetPlayerPosition` không reset `_pitch` + `DemoEndingUIController._pendingShowAfterScene` khi Restart từ Pause).
+- **`T31` Đợt 2a–2b — Ảnh tham chiếu (`12/21` xong, Gemini Neon High, 21/12, `0` credit Meshy):** Đã sinh, tự kiểm đạt 100% (nền `#FFFFFF`, trọn vật, đúng góc nhìn, không người/chữ/logo, đồng bộ phong cách `char_basau_tpose.png`) và lưu `.png` vào `Quarantine_Raw/Refs/T31_Props/`: `prop_xedap_ref`, `prop_xemini_ref`, `prop_xichlo_ref`, `prop_xega_ref`, `prop_xekhach_ref`, `prop_choco_ref`, `prop_quantra_ref`, `prop_ghenhua_ref`, `prop_tukinh_ref`, `prop_bot_ref`, `prop_quat_ref`, `prop_phich_ref` + bảng xem trước `T31_Refs_12of21_Sheet.png`. **Tạm dừng ở 12/21** vì Nano Banana chạm hạn mức ảnh (`HTTP 429`, reset sau `~4h56m` từ `12:54`).
+- **`T30` Đợt 0 — Bà Ba (Bước 1/2 Image-to-3D, Gemini Neon High, 21/12):** Chạy `meshy-t2.5` (`target_polycount: 6000`, `t-pose`) + `meshy-7` (PBR 2K) từ `char_baba_tpose.png` → Task `01a2971b-5c95-7442-859a-26c0d4626e52` **SUCCEEDED** (`6.100` faces, tiêu `15` credits, còn `245` credits). Đã tải 4 ảnh xem trước về `Quarantine_Raw/Meshy/T30/baba_previews/baba_4views.png` và ghi `Quarantine_Raw/Meshy/LOG.md`. **Tạm dừng trước bước Rig (`5` credits)** vì API trả `model_urls: {}` (credential/gói hiện tại chưa có quyền `asset:file:download`).
+- **`T32`–`T34` (Claude Opus, 19/12):**
+  - **Lỗi nặng đã sửa:** mọi bản `.exe` crash lúc mở (`level0 is corrupted`), vì 4 component có tên lớp khác tên file nên bị nhúng vào scene. Đã tách ra file riêng (`StreetDogAgent`, `ParabolicVolleyLoop`, `KidHopscotchLoop`, `StudentGuitarAndClapLoop`), đổi tên `NostalgicActivities2004.cs` → `FlavorSpotInteractable.cs`, nối lại 7 tham chiếu trong `Ngo199.unity`. `WindowsDemoBuilder` chặn build nếu lỗi này quay lại. **Quy tắc: mỗi MonoBehaviour một file cùng tên.**
+  - **Kiểm chứng (bản sao dự án, cùng mã nguồn):** `141/141` EditMode PASSED; chạy tự động trong `.exe` từ menu → mở màn → Hồi 1–2 → màn kết → chơi lại, `0` lỗi. Bài chạy này gọi thẳng trigger, không qua bàn phím/chuột.
+  - **Chưa kiểm:** test trong Editor thật (bị hộp thoại "modified externally" chặn), nghe bằng tai, máy khác.
 - **`TM8` + `TM9` (Claude Opus High, 18/12):** không sửa scene nào; `DayCycleDirector` tự gắn vào `GameStateHost` lúc chạy. CSV `518` dòng, `70` biến. Bản cũ của 26 file đã sửa: `Quarantine_Raw/Backups/PreTM8/`.
 - **Kiểm chứng:** `134/134` EditMode PASSED trong Editor thật, console `0` lỗi/`0` cảnh báo. Trên bản sao dự án: `T26SceneAndMenuVerifier` PASS; chạy Play Mode tự động (đồng hồ, dừng khi thoại/tạm dừng/menu, đói, ngất, gục, 10 xe × đi bộ/chạy/đứng/chạy dọc, phiếu tuần). Ảnh: `Screenshots/tm8_nang_theo_gio.png`, `tm8_xe_quet.png`.
 - **Tự soát lại `TM8`/`TM9` (Claude, 19/12):** sửa 2 lỗi: sang ngày mới ánh sáng không còn tua ngược (`DaylightCurve.Follow`); sau khi mở lọ muối vừng đêm đầu thì xe không quẹt nữa (`SurvivalRules.IsClosingBeat`). `136/136` EditMode PASSED trên bản sao dự án (Editor thật đang ở Play Mode nên chưa chạy lại ở đó).
@@ -36,12 +54,13 @@
 - **`TM2`–`TM7` (Gemini Carbon, 18/12):** builder `TempMapNghiaTanBuilder.cs`, `TempCharacterAndPropStyler.cs`; ảnh `Screenshots/temp_01..10_*.png`.
 
 ## Next Task (Start Here)
-1. **Dev chơi thử** `Assets/Scenes/Ngo199.unity` từ đầu tới hết đêm đầu. Để ý: mốc 17:00 có quá gắt khi đồng hồ chạy 1:5 không; duyệt luôn bản tạm `TM2`–`TM7`.
-2. **Review độc lập (`Claude Code · Claude Opus High`, mở chat mới vì Gemini hết token), chỉ đọc:** `Assets/Scripts/Core/DayCycleDirector.cs`, `Assets/Scripts/Narrative/{StoryClock,SurvivalRules,DaylightCurve,WeekReport}.cs`, `Assets/Scripts/Interaction/DynamicEncounterDirector.cs`, `Assets/Scripts/LivingWorld/StreetTrafficDirector.cs`. Ca cần soi: trần giờ khi đổi quest giữa chừng; ngất ngay sát cảnh thoại khác; chơi lại từ đầu sau khi trời tối. Kiểm: `unity command test run --mode editor` phải ra `136` PASSED.
-3. Sau khi Dev duyệt: `T32`–`T34`. `T30`, `T31` vẫn chờ Meshy Pro.
+1. **Dev:** bấm **Reload** ở hộp thoại trong Unity; chơi `Builds/SiTu8X_Demo/SiTu8X.exe` (nghe âm thanh, xem mốc 17:00 có quá gắt không); thử file zip trên máy khác.
+2. ~~Vá 3 P1 + 3 P2 review 21/12~~ — ✅ **ĐÃ XONG (21/12, `154/154`)**. Dev: build lại `.exe` (menu `SiTu8X/Build Windows Demo (.exe)`) rồi chơi thử: Chơi lại từ Pause khi xe đang bấm còi, mở Sổ Tay cạnh đường xe, nhìn trời 18:45–19:15.
+3. ~~Review độc lập 10 file `TM8`/`TM9`/`T32`/`T33`~~ — ✅ **ĐÃ XONG (21/12, Gemini Carbon High, chỉ đọc)**.
+4. **`T31` Đợt 2a–2c (còn `9/21` ảnh tham chiếu, `0` credit Meshy):** Sau khi quota `image-generator` (Nano Banana) reset (~17:50 ngày 21/12) — hoặc Dev sinh tay bằng Google Flow từ `ASSET_PROMPTS_T30_T31.md` §2.3 — sinh nốt 9 ảnh `#13..#21` (`prop_beploxo`, `prop_muoivung`, `prop_balo`, `prop_giuongban`, `prop_cassette`, `prop_beptoong`, `prop_crt`, `prop_guitar` [front view], `prop_rac404`), lưu `.png` vào `Quarantine_Raw/Refs/T31_Props/`, ghép bảng đủ 21 ảnh gửi Dev duyệt. `T30` & `T31` (Image-to-3D) chờ Meshy Pro.
 
 ## Blockers / Decisions
 - **Dev đã chốt hết 18/12/2026:** A, B, D, E, F trong `STORY_IDEAS.md` (`[x]` = đã duyệt, chưa chắc đã làm). Không chết, không Game Over; không thêm thanh thể lực; 3 ngày chơi + 4 ngày xé lịch; phiếu cuối tuần không chấm điểm tổng.
 - **B4:** câu mắng khi bị xe quẹt hiện ở thanh thông báo thay vì thẻ toàn màn hình, để còn thấy cú ngã.
-- **Meshy:** chờ Dev có gói Pro. Không tiêu credit khi chưa được đồng ý số lượng.
+- **Meshy & Ảnh `T31`:** Dev đang ở **Meshy Free** (`245` credits còn lại, CC BY 4.0) — API chặn quyền `asset:file:download` (`model_urls: {}`), đã dừng mọi lệnh tốn credit sau lưới Bà Ba (`01a2971b-5c95-7442-859a-26c0d4626e52`). Đợt ảnh tham chiếu `T31` (`0` credit Meshy) đã xong **`12/21`** (`Quarantine_Raw/Refs/T31_Props/T31_Refs_12of21_Sheet.png`), tạm dừng sinh nốt `9/21` do Nano Banana chạm hạn mức `HTTP 429` (reset sau `~4h56m` từ `12:54` ngày `21/12`).
 - **Cần Dev:** mở Unity và bật MCP để Carbon dựng và chụp ảnh.

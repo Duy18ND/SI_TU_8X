@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using SiTu8X.Audio;
 using SiTu8X.Core;
 using SiTu8X.Interaction;
 using SiTu8X.Narrative;
@@ -59,6 +60,10 @@ namespace SiTu8X.UI
         private float _choiceTimerRemaining;
         private float _choiceTimerDuration;
         private int _blockInputUntilFrame;
+
+        private const int CharsPerBlip = 3;
+        private string _blipSpeakerId; // null for thoughts and cards: only people who speak make a sound
+        private int _nextBlipAt;
 
         private InputAction _advanceKeyAction;
         private InputAction _choice1Action;
@@ -280,6 +285,7 @@ namespace SiTu8X.UI
             _blockInputUntilFrame = Time.frameCount + 1;
             HideAllPanels();
             _choiceTimerDuration = 0f;
+            _blipSpeakerId = null;
 
             switch (line.Type)
             {
@@ -362,6 +368,8 @@ namespace SiTu8X.UI
             }
 
             StartTypewriter(lineBodyText, text);
+            _blipSpeakerId = line.SpeakerId;
+            _nextBlipAt = 1;
         }
 
         private void ShowThoughtPanel(string text)
@@ -420,6 +428,12 @@ namespace SiTu8X.UI
             _visibleCharFloat += charsPerSecond * dt;
             int shown = Mathf.Min(_totalChars, Mathf.FloorToInt(_visibleCharFloat));
             _activeBodyText.maxVisibleCharacters = shown;
+
+            if (_blipSpeakerId != null && shown >= _nextBlipAt)
+            {
+                _nextBlipAt = shown + CharsPerBlip;
+                GameAudio.PlayVoice(_blipSpeakerId);
+            }
 
             if (shown >= _totalChars)
             {

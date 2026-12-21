@@ -58,17 +58,30 @@ namespace SiTu8X.Narrative
 
         private readonly GameState _state;
         private float _accumulator;
+        private int _day = -1;
 
         public StoryClock(GameState state)
         {
             _state = state ?? throw new ArgumentNullException(nameof(state));
         }
 
-        public void Reset() => _accumulator = 0f;
+        public void Reset()
+        {
+            _accumulator = 0f;
+            _day = -1;
+        }
 
         public void Tick(float realSeconds)
         {
             if (realSeconds <= 0f) return;
+
+            // Seconds lived yesterday belong to yesterday: a new day starts on a whole minute
+            int day = _state.TryGetInt(GameState.Day, out int d) ? d : 0;
+            if (day != _day)
+            {
+                _day = day;
+                _accumulator = 0f;
+            }
 
             int room = StoryClockRules.GetCeiling(_state) - _state.GetInt(GameState.Clock);
             if (room <= 0)

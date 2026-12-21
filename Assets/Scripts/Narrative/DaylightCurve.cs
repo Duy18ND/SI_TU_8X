@@ -55,17 +55,47 @@ namespace SiTu8X.Narrative
         }
 
         private const float CatchUpMinutesPerSecond = 120f;
+        private const float MeltMinutes = 1f;
 
         /// <summary>
         /// Next minute to paint on the way to the game clock. Minute ticks melt into each other and story jumps
         /// (set:clock=21:00) sweep over in a few seconds. A clock that went back means a new day: no sweep.
+        /// A sweep runs at full speed until one tick behind the clock, so it never crawls through its last minutes.
         /// </summary>
         public static float Follow(float painted, float clock, float deltaSeconds)
         {
             float gap = clock - painted;
             if (gap <= 0f) return clock;
-            float rate = gap > 2f ? CatchUpMinutesPerSecond : 1f / StoryClock.RealSecondsPerGameMinute;
-            return Math.Min(clock, painted + rate * deltaSeconds);
+
+            float melted = painted + deltaSeconds / StoryClock.RealSecondsPerGameMinute;
+            if (gap <= MeltMinutes) return Math.Min(clock, melted);
+
+            float swept = Math.Min(painted + CatchUpMinutesPerSecond * deltaSeconds, clock - MeltMinutes);
+            return Math.Min(clock, Math.Max(melted, swept));
+        }
+
+        /// <summary>
+        /// Sun and moon are one light. Between dusk and night (and night and dawn) it fades out, changes angle while
+        /// dark and fades back in, instead of climbing back up the sky.
+        /// </summary>
+        public static bool IsSunMoonHandover(in DaylightBlend blend) =>
+            (blend.From == DaylightPhase.Night) != (blend.To == DaylightPhase.Night);
+
+        public static float SunPitch(in DaylightBlend blend, float fromPitch, float toPitch)
+        {
+            if (IsSunMoonHandover(blend)) return blend.T < 0.5f ? fromPitch : toPitch;
+            return fromPitch + (toPitch - fromPitch) * blend.T;
+        }
+
+        public static float SunIntensity(in DaylightBlend blend, float fromIntensity, float toIntensity)
+        {
+            if (IsSunMoonHandover(blend))
+            {
+                return blend.T < 0.5f
+                    ? fromIntensity * (1f - 2f * blend.T)
+                    : toIntensity * (2f * blend.T - 1f);
+            }
+            return fromIntensity + (toIntensity - fromIntensity) * blend.T;
         }
 
         /// <summary>Dark enough for headlights and night staging.</summary>

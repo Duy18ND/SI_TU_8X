@@ -1,3 +1,4 @@
+using SiTu8X.Audio;
 using SiTu8X.LivingWorld;
 using SiTu8X.Narrative;
 using SiTu8X.Player;
@@ -33,6 +34,7 @@ namespace SiTu8X.Core
         private StoryClock _clock;
         private AlleyEveningLife _evening;
         private float _freeSeconds;
+        private float _freeSinceRescue = float.MaxValue;
         private bool _wasHungry;
 
         public void Initialize(GameStateHost host)
@@ -45,6 +47,7 @@ namespace SiTu8X.Core
             _evening = new AlleyEveningLife(_player != null ? _player.transform : null);
 
             host.Runner.OnGoto += HandleGoto;
+            host.Runner.OnSceneEnded += HandleSceneEnded;
             host.OnWorldReset += HandleWorldReset;
         }
 
@@ -52,6 +55,7 @@ namespace SiTu8X.Core
         {
             if (_host == null) return;
             _host.Runner.OnGoto -= HandleGoto;
+            _host.Runner.OnSceneEnded -= HandleSceneEnded;
             _host.OnWorldReset -= HandleWorldReset;
         }
 
@@ -73,11 +77,13 @@ namespace SiTu8X.Core
 
             string beat = _evening.Tick(state.GetInt(GameState.Clock));
             if (beat != null) ShowToast(beat);
+            if (_evening.IsNewsStarting) GameAudio.Play(Sfx.News);
 
             _freeSeconds += Time.deltaTime;
+            if (_freeSinceRescue < float.MaxValue) _freeSinceRescue += Time.deltaTime;
             if (_freeSeconds < SecondsFreeBeforeEvent || _player.IsStumbling) return;
 
-            string sceneId = SurvivalRules.GetPendingScene(state);
+            string sceneId = SurvivalRules.GetPendingScene(state, _freeSinceRescue);
             if (sceneId != null && _host.Database.HasScene(sceneId))
             {
                 _host.Runner.StartScene(sceneId);
@@ -99,8 +105,14 @@ namespace SiTu8X.Core
             _clock.Reset();
             _evening.Reset();
             _freeSeconds = 0f;
+            _freeSinceRescue = float.MaxValue;
             _wasHungry = false;
             if (_player != null) _player.CancelStumble();
+        }
+
+        private void HandleSceneEnded(string sceneId)
+        {
+            if (SurvivalRules.IsRescueScene(sceneId)) _freeSinceRescue = 0f;
         }
 
         private void HandleGoto(string locationId)

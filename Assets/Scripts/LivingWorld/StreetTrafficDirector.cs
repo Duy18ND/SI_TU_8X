@@ -1,4 +1,5 @@
 using System;
+using SiTu8X.Audio;
 using SiTu8X.Core;
 using SiTu8X.Interaction;
 using SiTu8X.Narrative;
@@ -46,8 +47,8 @@ namespace SiTu8X.LivingWorld
         private bool[] _isRichKid;
         private FirstPersonController _player;
         private SiTu8X.UI.InGameHudController _hud;
-        private float _nextBumpTime;
-        private float _nextHornToastTime;
+        private readonly StreetWarningCooldowns _cooldowns = new StreetWarningCooldowns();
+        private GameStateHost _subscribedHost;
         private bool _lastNightState;
 
         public void ConfigureVehicles(
@@ -66,7 +67,6 @@ namespace SiTu8X.LivingWorld
         private const string BusNamePart = "Bus";
         private const string RichKidNamePart = "RichKid";
         private const string RichKidScene = "EVT_CONGTU";
-        private const float BumpCooldownSeconds = 8f;
         private const string BumpToast = "\"Đi đứng thế à? Mắt để ở quê à?\"  (-5 Tinh thần)";
 
         private void Awake()
@@ -87,7 +87,24 @@ namespace SiTu8X.LivingWorld
                 gameStateHost = FindAnyObjectByType<GameStateHost>();
             }
             InitializeRuntimeArrays();
+            SubscribeToHost();
         }
+
+        private void OnDestroy()
+        {
+            if (_subscribedHost != null) _subscribedHost.OnWorldReset -= HandleWorldReset;
+            _subscribedHost = null;
+        }
+
+        private void SubscribeToHost()
+        {
+            if (_subscribedHost == gameStateHost) return;
+            if (_subscribedHost != null) _subscribedHost.OnWorldReset -= HandleWorldReset;
+            _subscribedHost = gameStateHost;
+            if (_subscribedHost != null) _subscribedHost.OnWorldReset += HandleWorldReset;
+        }
+
+        private void HandleWorldReset() => _cooldowns.Reset();
 
         private void InitializeRuntimeArrays()
         {
@@ -148,15 +165,18 @@ namespace SiTu8X.LivingWorld
             }
 
             Vector3 playerPos = playerTransform != null ? playerTransform.position : new Vector3(0f, -999f, 0f);
-            bool dialogueRunning = gameStateHost != null && gameStateHost.Runner.IsRunning;
+
+            // Dialogue, Sổ Tay, Soi giấy and pause all lock movement: the street neither rings at nor clips him then
+            bool playerBusy = (gameStateHost != null && gameStateHost.Runner.IsRunning) ||
+                              (_player != null && _player.IsMovementLocked);
 
             for (int i = 0; i < vehicles.Length; i++)
             {
-                UpdateSingleVehicle(i, dt, playerPos, dialogueRunning);
+                UpdateSingleVehicle(i, dt, playerPos, playerBusy);
             }
         }
 
-        private void UpdateSingleVehicle(int idx, float dt, Vector3 playerPos, bool dialogueRunning)
+        private void UpdateSingleVehicle(int idx, float dt, Vector3 playerPos, bool playerBusy)
         {
             ref PooledVehicleSlot slot = ref vehicles[idx];
             if (slot.root == null || slot.routeWaypoints == null || slot.routeWaypoints.Length < 2) return;
@@ -194,7 +214,7 @@ namespace SiTu8X.LivingWorld
             Vector3 dir = delta / dist;
 
             if (_currentSpeeds[idx] > slot.cruiseSpeed * 0.4f) _lastRollingTimes[idx] = Time.time;
-            if (!dialogueRunning) TryBumpPlayer(idx, slot, dir, playerPos - pos);
+            if (!playerBusy) TryBumpPlayer(idx, slot, dir, playerPos - pos);
 
             // Check if player or another vehicle ahead requires braking
             float desiredSpeed = slot.cruiseSpeed;
@@ -212,10 +232,12 @@ namespace SiTu8X.LivingWorld
                     {
                         desiredSpeed = fwdDot <= stopR ? 0f : slot.cruiseSpeed * 0.25f;
 
-                        if (!dialogueRunning && Time.unscaledTime >= _nextHornToastTime && !string.IsNullOrEmpty(slot.hornWarningVi))
+                        if (!string.IsNullOrEmpty(slot.hornWarningVi) && _cooldowns.CanWarn(Time.time, playerBusy))
                         {
-                            _nextHornToastTime = Time.unscaledTime + 7.5f;
+                            _cooldowns.MarkWarning(Time.time);
                             ShowSubtleHudFeedback(slot.hornWarningVi);
+                            Sfx warning = _isBus[idx] ? Sfx.HornBus : _isRichKid[idx] ? Sfx.HornScooter : Sfx.Bell;
+                            GameAudio.PlayAt(warning, pos);
                         }
                     }
                 }
@@ -287,7 +309,7 @@ namespace SiTu8X.LivingWorld
         private void TryBumpPlayer(int idx, in PooledVehicleSlot slot, Vector3 dir, Vector3 toPlayer)
         {
             if (_isBus[idx] || _player == null || gameStateHost == null) return;
-            if (Time.time < _nextBumpTime || _player.IsStumbling) return;
+            if (!_cooldowns.CanBump(Time.time, playerBusy: false) || _player.IsStumbling) return;
             if (SurvivalRules.IsClosingBeat(gameStateHost.State)) return;
 
             Vector3 velocity = _player.PlanarVelocity;
@@ -301,8 +323,7 @@ namespace SiTu8X.LivingWorld
                 Time.time - _lastRollingTimes[idx]);
             if (!bumped) return;
 
-            _nextBumpTime = Time.time + BumpCooldownSeconds;
-            _nextHornToastTime = Time.unscaledTime + BumpCooldownSeconds;
+            _cooldowns.MarkBump(Time.time);
             _player.Stumble();
 
             GameState state = gameStateHost.State;

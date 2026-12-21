@@ -37,15 +37,9 @@ namespace SiTu8X.Interaction
         [SerializeField] private float minSpawnDistance = 6.2f;
         [SerializeField] private float cooldownSeconds = 35f;
 
-        private const int DayMonday = 1;
-        private const int DayThursday = 4;
         private const float SceneSavedMinute = 930f; // 15:30, the look the scene is saved with
 
-        private bool _giangHoPlayed;
-        private bool _reviewerPlayed;
-        private bool _daCapPlayed;
-        private bool _wibuPlayed;
-        private bool _haiQuayXePlayed;
+        private EncounterRoots _played;
         private DaylightPainter _daylight;
         private float _paintedMinute = SceneSavedMinute;
 
@@ -99,30 +93,21 @@ namespace SiTu8X.Interaction
             FollowClock(state.GetInt(GameState.Clock));
 
             // Hard emotional protection: once Mom's 50k jar is opened, the rest of the first night stays quiet
-            if (state.GetInt(GameState.Day) == DayMonday && state.GetFlag("found_mom_money"))
+            if (SurvivalRules.IsClosingBeat(state))
             {
                 HideAllActiveRoots();
                 return;
             }
 
-            // Never pop a new encounter while a dialogue scene is currently running
+            // Never pop or put away an encounter while a dialogue scene is running (its NPC may be talking)
             if (gameStateHost.Runner.IsRunning) return;
-
-            if (!BypassCooldownAndDistanceForTesting && Time.unscaledTime < _nextSpawnAllowedTime)
-            {
-                return;
-            }
 
             EvaluateWindows(state);
         }
 
         public void ResetAllEncounters()
         {
-            _giangHoPlayed = false;
-            _reviewerPlayed = false;
-            _daCapPlayed = false;
-            _wibuPlayed = false;
-            _haiQuayXePlayed = false;
+            _played = EncounterRoots.None;
             _nextSpawnAllowedTime = 0f;
             _reviewerFirstInAlley = Random.Range(0, 2) == 1;
 
@@ -138,61 +123,61 @@ namespace SiTu8X.Interaction
             }
         }
 
+        /// <summary>
+        /// Windows that ran out are always put away; the spawn cooldown (game time, so pausing does not spend it)
+        /// only holds back new arrivals.
+        /// </summary>
         private void EvaluateWindows(GameState state)
         {
-            int day = state.GetInt(GameState.Day);
+            EncounterRoots active = GetActiveRoots();
+            EncounterPlan plan = EncounterWindows.Evaluate(state, _played, active, _reviewerFirstInAlley);
 
-            // Thursday evening, between dusk and cooking noodles: Anh 402 ngộ truyện tranh by the drying rack
-            bool isWibuWindow = day == DayThursday &&
-                                state.GetInt(GameState.Clock) >= DaylightCurve.DuskMinute &&
-                                state.GetQuestStatus("Q03_E_BREAKER") == QuestStatus.NotStarted;
-            if (!isWibuWindow)
+            EncounterRoots close = plan.ToClose(active);
+            if (close != EncounterRoots.None)
             {
-                if (IsActive(wibuRoot)) wibuRoot.SetActive(false);
-            }
-            else if (!_wibuPlayed)
-            {
-                TryArmRoot(wibuRoot);
-            }
-
-            if (day != DayMonday) return;
-
-            // Window C2 (Night Courtyard & Streetlamp before Mom's jar):
-            // "Hải! Quay xe!" under night streetlamp outside Xóm Trọ gate
-            if (state.GetQuestStatus("Q02_C_CLEAN_404") == QuestStatus.Done)
-            {
-                if (!_haiQuayXePlayed && !state.GetFlag("watched_drama"))
+                for (int i = 0; i < RootOrder.Length; i++)
                 {
-                    TryArmRoot(haiQuayXeNightRoot);
+                    if ((close & RootOrder[i]) != 0) GetRoot(RootOrder[i]).SetActive(false);
                 }
-                return;
             }
 
-            // Window C1 (Mid-Cleanup Room 404): Chủ tịch đa cấp gõ cửa khi clean_count >= 4
-            if (state.GetInt("clean_count") >= 4 && state.GetInt("clean_count") < 8 && !_daCapPlayed)
+            bool cooldownReady = BypassCooldownAndDistanceForTesting || Time.time >= _nextSpawnAllowedTime;
+            EncounterRoots arm = plan.ToArm(active & ~close, cooldownReady);
+            if (arm == EncounterRoots.None) return;
+            for (int i = 0; i < RootOrder.Length; i++)
             {
-                TryArmRoot(daCapRoot);
-                return;
+                if ((arm & RootOrder[i]) != 0) TryArmRoot(GetRoot(RootOrder[i]));
             }
+        }
 
-            // Window A (Ngõ 199 — shuffled pair unlocked progressively after first progress beat)
-            bool alleyMilestone1 = state.GetFlag("heard_tien404") || state.GetFlag("took_flyer_room") || state.GetFlag("watched_drama");
-            bool alleyMilestone2 = state.GetFlag("heard_tien404") && state.GetFlag("took_flyer_room");
-            if (!alleyMilestone1) return;
+        private static readonly EncounterRoots[] RootOrder =
+        {
+            EncounterRoots.GiangHo, EncounterRoots.Reviewer, EncounterRoots.Livestream,
+            EncounterRoots.DaCap, EncounterRoots.Wibu, EncounterRoots.HaiQuayXe
+        };
 
-            // Keep at most ONE active encounter in Ngõ 199 at a time so two skits never cluster together
-            if (IsActive(giangHoRoot) || IsActive(reviewerRoot)) return;
-
-            if (_reviewerFirstInAlley)
+        private GameObject GetRoot(EncounterRoots root)
+        {
+            switch (root)
             {
-                if (!_reviewerPlayed) TryArmRoot(reviewerRoot);
-                else if (alleyMilestone2 && !_giangHoPlayed) TryArmRoot(giangHoRoot);
+                case EncounterRoots.GiangHo: return giangHoRoot;
+                case EncounterRoots.Reviewer: return reviewerRoot;
+                case EncounterRoots.Livestream: return livestreamRoot;
+                case EncounterRoots.DaCap: return daCapRoot;
+                case EncounterRoots.Wibu: return wibuRoot;
+                case EncounterRoots.HaiQuayXe: return haiQuayXeNightRoot;
+                default: return null;
             }
-            else
+        }
+
+        private EncounterRoots GetActiveRoots()
+        {
+            EncounterRoots active = EncounterRoots.None;
+            for (int i = 0; i < RootOrder.Length; i++)
             {
-                if (!_giangHoPlayed) TryArmRoot(giangHoRoot);
-                else if (alleyMilestone2 && !_reviewerPlayed) TryArmRoot(reviewerRoot);
+                if (IsActive(GetRoot(RootOrder[i]))) active |= RootOrder[i];
             }
+            return active;
         }
 
         private void TryArmRoot(GameObject root)
@@ -218,21 +203,11 @@ namespace SiTu8X.Interaction
         {
             switch (sceneId)
             {
-                case "D_MEME_GIANGHO":
-                    _giangHoPlayed = true;
-                    break;
-                case "D_MEME_REVIEWER":
-                    _reviewerPlayed = true;
-                    break;
-                case "D_MEME_DACAP":
-                    _daCapPlayed = true;
-                    break;
-                case "D_MEME_WIBU":
-                    _wibuPlayed = true;
-                    break;
-                case "D01_DRAMA":
-                    _haiQuayXePlayed = true;
-                    break;
+                case "D_MEME_GIANGHO": _played |= EncounterRoots.GiangHo; break;
+                case "D_MEME_REVIEWER": _played |= EncounterRoots.Reviewer; break;
+                case "D_MEME_DACAP": _played |= EncounterRoots.DaCap; break;
+                case "D_MEME_WIBU": _played |= EncounterRoots.Wibu; break;
+                case "D01_DRAMA": _played |= EncounterRoots.HaiQuayXe; break;
             }
         }
 
@@ -269,18 +244,17 @@ namespace SiTu8X.Interaction
 
             if (wasMemeSkit)
             {
-                _nextSpawnAllowedTime = Time.unscaledTime + cooldownSeconds;
+                _nextSpawnAllowedTime = Time.time + cooldownSeconds;
             }
         }
 
         private void HideAllActiveRoots()
         {
-            if (giangHoRoot != null) giangHoRoot.SetActive(false);
-            if (reviewerRoot != null) reviewerRoot.SetActive(false);
-            if (livestreamRoot != null) livestreamRoot.SetActive(false);
-            if (daCapRoot != null) daCapRoot.SetActive(false);
-            if (wibuRoot != null) wibuRoot.SetActive(false);
-            if (haiQuayXeNightRoot != null) haiQuayXeNightRoot.SetActive(false);
+            for (int i = 0; i < RootOrder.Length; i++)
+            {
+                GameObject root = GetRoot(RootOrder[i]);
+                if (IsActive(root)) root.SetActive(false);
+            }
         }
 
         /// <summary>Remembers the saved scene as the 15:30 look. Must run before anything is painted.</summary>

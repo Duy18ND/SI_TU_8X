@@ -1,3 +1,4 @@
+using SiTu8X.Audio;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -140,6 +141,7 @@ namespace SiTu8X.Player
         public void Stumble()
         {
             _stumbleRemaining = StumbleDuration;
+            GameAudio.Play(Sfx.Thud);
         }
 
         public void CancelStumble()
