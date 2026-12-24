@@ -1,14 +1,14 @@
 # PROGRESS — Sĩ Tử 8x: America Đình (hè 2004)
 - **Mode / Stack:** `UNITY` · `Unity 6 (6000.6.3f1), URP 3D, C#, uGUI + TextMeshPro, New Input System`
-- **Updated:** `2026-12-21 13:50` · **Branch/Commit:** `feat/tm1-tm9-nghia-tan` *(`T32`–`T34` + vá review 21/12 đã commit)* · **WBS `30/34` xong, `2` chờ kiểm (`T33`, `T34`) · Đợt bản tạm `9/9` xong, Dev đã duyệt 19/12**
-- **Last Agent:** `Claude Code (Claude Opus High)`
-- **Handoff Mode:** `sequential` · **Next Agent:** `Claude Code (Claude Opus High)` *(Gemini hết token 21/12: Claude nhận 100% việc)*
+- **Updated:** `2026-12-22 18:54` · **Branch/Commit:** `feat/tm1-tm9-nghia-tan` *(`T32`–`T34` + vá review 21/12 đã commit; `43/51` ảnh ref 2D: đủ `41/41` v0.1 + `2/3` biểu cảm Tí)* · **WBS `30/34` xong, `2` chờ kiểm (`T33`, `T34`) · Đợt bản tạm `9/9` xong, Dev đã duyệt 19/12**
+- **Last Agent:** `Gemini Antigravity (Gemini 4 Neon High)`
+- **Handoff Mode:** `sequential` · **Next Agent:** `Gemini Antigravity (Gemini 4 Neon High)` *(sau ~23:36 sinh nốt `8` ảnh 2D cuối: `1` biểu cảm Tí + `7` đồ Hồi 3–4; trong lúc đó Dev test .exe/zip & duyệt 2 bảng ảnh)*
 
 ## Active Workers & File Locks
 | Agent / Model | Branch / Worktree | Owned Scope (Files/Dirs) | Task | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | Claude Code (Opus) | `feat/tm1-tm9-nghia-tan` | — | Vá 4 P3 + build lại `.exe` + chạy thử tự động | released |
-| Gemini Antigravity (Neon High) | `feat/tm1-tm9-nghia-tan` | `Quarantine_Raw/Meshy/**`, `Quarantine_Raw/Refs/T31_Props/**` | `T31` Đợt 2a–2c: xong `12/21` ảnh ref (`0` credit Meshy); chờ quota ảnh reset sinh nốt `9/21` | paused |
+| Gemini Antigravity (Neon High) | `feat/tm1-tm9-nghia-tan` | `Quarantine_Raw/Refs/T30_Characters_Batch2/**`, `Quarantine_Raw/Refs/T31_Props_Act34/**` | `MODEL_PROMPTS` §3 biểu cảm Tí (`2/3` xong) + §7 đồ Hồi 3–4 (`0/7`); chờ Nano Banana reset ~23:36 sinh nốt `8` ảnh | paused |
 
 ## Tasks & Progress
 - [x] **M0 (`T01`–`T04`), M1 (`T05`–`T07`), M2 (`T08`–`T15`), M3 (`T16`–`T25`)** — Core CSV, Thoại, Sổ Tay, Hồi 1–2, 6 Meme 2004, Ngõ 199 `60m`, `MenuCanvas` (`25/25 xong`)
@@ -26,12 +26,15 @@
   - [x] `TM7` Dựng scene riêng `Assets/Scenes/LoThayChin_Temp.unity` (lò mái tôn, 12 bàn ghế băng dài, 3 quạt trần, bảng đen, loa phóng thanh sắt, Tí gục bàn đầu, ghế băng trưa — không đưa vào Build Settings) + **ruột tiệm cầm đồ Chú Tám** (song sắt, quầy kính, bàn tính gỗ, kệ đài/quạt, xe đạp Hòa Bình của Tí đeo thẻ đỏ) + chụp đủ bộ 10 ảnh **`Screenshots/temp_01..10_*.png`** → **⏸ DỪNG chờ Dev xem & duyệt**
   - [x] `TM8` Đồng hồ 1:5 + trần giờ theo hồi (`StoryClock.cs`), nắng/sương/đèn đường theo giờ (`DaylightCurve.cs`, `DaylightPainter.cs`), đói `<25` đi chậm 30%, xe quẹt khi chạy cắt đầu xe (`StreetTrafficDirector.cs`), Anh 402 chỉ xuất hiện Thứ Năm từ 18:45 (Claude)
   - [x] `TM9` Luật kết mới 4 → 1 → 3 → 2, `D04_TI_CALL`, nhánh `father_loan_admitted`, `EVT_FAINT` / `EVT_COLLAPSE` / `EVT_CONGTU`, phiếu cuối tuần không điểm tổng (`WeekReport.cs`), ngõ theo giờ, giờ thời sự; cập nhật 5 tài liệu thiết kế, đồng bộ bảng thoại `DIALOGUE_DESIGN.md` với CSV (Claude)
-- [ ] **M4b — `T30` & `T31` (model chi tiết)** — ⏸ **TẠM DỪNG** tới khi Dev duyệt bản tạm và có Meshy Pro. Prompt đã sẵn ở `MODEL_PROMPTS.md`; 6 ảnh T-pose ở `Quarantine_Raw/Refs/T30_Characters/`.
+- [ ] **M4b — `T30` & `T31` (model chi tiết)** — ⏸ **TẠM DỪNG** dựng 3D tới khi có Meshy Pro. Prompt sẵn ở `MODEL_PROMPTS.md` / `ASSET_PROMPTS_T30_T31.md`; đã hoàn tất trọn bộ **`41/41` ảnh ref 2D**: **6 nhân vật chính** (`Quarantine_Raw/Refs/T30_Characters/`), **14 nhân vật phụ** (`Quarantine_Raw/Refs/T30_Characters_Batch2/T30_Batch2_14of14_Sheet.png`), và **21/21 đồ vật/xe** (`Quarantine_Raw/Refs/T31_Props/T31_Refs_21of21_Sheet.png`).
 - [x] **M4b — `T32`** — Ánh sáng/fog/fps: 1080p đạt TB `216–329 fps` (RTX 2050) và `72–105 fps` (Intel UHD, `DisplayTuning.cs` tự bật chế độ nhẹ); đêm sáng hơn; sửa khung HUD tràn chữ `60/100`
 - [ ] **M4b — `T33`** — ⏳ **CHỜ DEV NGHE**: `GameAudio.cs` + `SoundMix.cs` + 18 file tự tổng hợp (`Tools/gen_audio.py` → `Assets/Resources/Audio/`)
 - [ ] **M4b — `T34`** — ⏳ **CHỜ THỬ MÁY KHÁC**: `Builds/SiTu8X_Demo_v0.1.zip` (menu `SiTu8X/Build Windows Demo (.exe)`)
 
 ## Last Completed & Verification
+- **`MODEL_PROMPTS` §3 biểu cảm Tí (`2/3` xong, Gemini Neon High, 22/12 18:54, `0` credit Meshy):** Đã sinh, tự kiểm đạt 100% (`1024×1024` RGB PNG, khớp mặt/tóc/áo `char_ti_tpose.png`, nền `#FFFFFF`) và lưu vào `Quarantine_Raw/Refs/T30_Characters_Batch2/`: `char_ti_expr_frightened.png`, `char_ti_expr_crying.png`. Tạm dừng trước `char_ti_expr_relieved` + `7` đồ Hồi 3–4 (§7) do Nano Banana chạm `HTTP 429` (reset sau `~4h43m`, khoảng `~23:36` ngày `22/12`).
+- **`MODEL_PROMPTS` §3 — Hoàn tất `14/14` ảnh T-pose nhân vật phụ (Gemini Neon High, 22/12 18:47, `0` credit Meshy):** Đã sinh nốt `12/14` ảnh (`char_ti_tpose`, `char_danem_tpose`, `char_reviewer_tpose`, `char_chutich_tpose`, `char_402_tpose`, `char_congtu_tpose`, `char_svnam_tpose`, `char_svnu_tpose`, `char_xichlo_tpose`, `char_dicho_tpose`, `char_betrai_tpose`, `char_begai_tpose`), tự kiểm thị giác 100% đạt chuẩn (`1024×1024` RGB PNG, nền `#FFFFFF` `min_corner_rgb >= 252`, đúng T-pose ngang đồng bộ bộ gốc, không bóng/chữ/logo), lưu vào `Quarantine_Raw/Refs/T30_Characters_Batch2/` và ghép bảng tổng duyệt `T30_Batch2_14of14_Sheet.png` (`1800×2128`). Khóa sổ đủ **`41/41` ảnh ref 2D** toàn game (`6` chính + `14` phụ + `21` đồ vật/xe).
+- **`T31` Đợt 2c — Hoàn tất `21/21` ảnh tham chiếu (Gemini Neon High, 21/12 18:02, `0` credit Meshy):** Đã sinh nốt `9/21` ảnh (`#13..#21`: `prop_beploxo`, `prop_muoivung`, `prop_balo`, `prop_giuongban`, `prop_cassette`, `prop_beptoong`, `prop_crt`, `prop_guitar` [góc chính diện], `prop_rac404`), tự kiểm thị giác 100% đạt chuẩn (`1024×1024` RGB PNG, nền `#FFFFFF` `min_corner_rgb >= 252`, đúng góc nhìn, tách rõ món cần split, đồng bộ phong cách `char_basau_tpose.png`, không chữ/logo/bóng đổ) và ghép bảng tổng duyệt `Quarantine_Raw/Refs/T31_Props/T31_Refs_21of21_Sheet.png` (`1800×3140`).
 - **Vá 4 P3 + build lại bản demo (Claude Opus, 21/12):** ✅
   - `DisplayTuning` → `GpuRules.cs` (mới): tên chip rỗng/null thì dùng chế độ nhẹ; nhận đúng APU Ryzen (`... Graphics`, kể cả `RX Vega 10 Graphics`), không nhầm card rời `RX 6600` / `RX Vega 56`.
   - Phòng 403 im từ `22:30` tới `06:00` (`SoundMix.AreNeighboursAwake`), trước đây kêu cả lúc 3 giờ sáng.
@@ -64,10 +67,12 @@
 1. **Dev:** bấm **Reload** ở hộp thoại trong Unity; chơi `Builds/SiTu8X_Demo/SiTu8X.exe` (nghe âm thanh, xem mốc 17:00 có quá gắt không); thử file zip trên máy khác.
 2. ~~Vá 3 P1 + 3 P2 + 4 P3 review 21/12, build lại `.exe`/zip~~ — ✅ **ĐÃ XONG (21/12, `172/172`)**. Dev chơi `Builds/SiTu8X_Demo/SiTu8X.exe`: mở Sổ Tay cạnh đường xe (không còn còi), nhìn trời 18:45–19:15, nghe Phòng 403.
 3. ~~Review độc lập 10 file `TM8`/`TM9`/`T32`/`T33`~~ — ✅ **ĐÃ XONG (21/12, Gemini Carbon High, chỉ đọc)**.
-4. **`T31` Đợt 2a–2c (còn `9/21` ảnh tham chiếu, `0` credit Meshy):** Sau khi quota `image-generator` (Nano Banana) reset (~17:50 ngày 21/12) — hoặc Dev sinh tay bằng Google Flow từ `ASSET_PROMPTS_T30_T31.md` §2.3 — sinh nốt 9 ảnh `#13..#21` (`prop_beploxo`, `prop_muoivung`, `prop_balo`, `prop_giuongban`, `prop_cassette`, `prop_beptoong`, `prop_crt`, `prop_guitar` [front view], `prop_rac404`), lưu `.png` vào `Quarantine_Raw/Refs/T31_Props/`, ghép bảng đủ 21 ảnh gửi Dev duyệt. `T30` & `T31` (Image-to-3D) chờ Meshy Pro.
+4. ~~`T31` Đợt 2a–2c (ảnh tham chiếu `21/21`, `0` credit Meshy)~~ — ✅ **ĐÃ XONG (21/12, Gemini Neon High, `21/21` PNG đạt chuẩn + bảng `Quarantine_Raw/Refs/T31_Props/T31_Refs_21of21_Sheet.png`)**. Chờ Dev duyệt bảng 21 ảnh, chốt giới hạn tam giác (`ASSET_PROMPTS_T30_T31.md` §0) và nâng cấp **Meshy Pro** để chạy dựng 3D `T30` & `T31`.
+5. ~~`MODEL_PROMPTS` §3 — Nhân vật phụ T-pose (`14/14`, `0` credit Meshy)~~ — ✅ **ĐÃ XONG (22/12, Gemini Neon High, `14/14` PNG đạt chuẩn + bảng `Quarantine_Raw/Refs/T30_Characters_Batch2/T30_Batch2_14of14_Sheet.png`)**. Chờ Dev duyệt cùng bảng `T31` và nâng cấp **Meshy Pro**.
+6. **`MODEL_PROMPTS` §3 biểu cảm Tí + §7 đồ Hồi 3–4 (còn `8` ảnh cuối, `0` credit Meshy):** Sau khi Nano Banana reset (~`23:36` ngày 22/12), sinh nốt `char_ti_expr_relieved.png` (vào `T30_Characters_Batch2/`) + 7 ảnh đồ Hồi 3–4 (`prop_ghebang_ref`, `prop_loa_ref`, `prop_quattran_ref`, `prop_camdo_ref`, `prop_caudao_ref`, `prop_mamcom_ref`, `prop_thapmi_ref` vào `Quarantine_Raw/Refs/T31_Props_Act34/`), rồi ghép bảng tổng duyệt khóa sổ `51/51` ảnh ref 2D toàn game.
 
 ## Blockers / Decisions
 - **Dev đã chốt hết 18/12/2026:** A, B, D, E, F trong `STORY_IDEAS.md` (`[x]` = đã duyệt, chưa chắc đã làm). Không chết, không Game Over; không thêm thanh thể lực; 3 ngày chơi + 4 ngày xé lịch; phiếu cuối tuần không chấm điểm tổng.
 - **B4:** câu mắng khi bị xe quẹt hiện ở thanh thông báo thay vì thẻ toàn màn hình, để còn thấy cú ngã.
-- **Meshy & Ảnh `T31`:** Dev đang ở **Meshy Free** (`245` credits còn lại, CC BY 4.0) — API chặn quyền `asset:file:download` (`model_urls: {}`), đã dừng mọi lệnh tốn credit sau lưới Bà Ba (`01a2971b-5c95-7442-859a-26c0d4626e52`). Đợt ảnh tham chiếu `T31` (`0` credit Meshy) đã xong **`12/21`** (`Quarantine_Raw/Refs/T31_Props/T31_Refs_12of21_Sheet.png`), tạm dừng sinh nốt `9/21` do Nano Banana chạm hạn mức `HTTP 429` (reset sau `~4h56m` từ `12:54` ngày `21/12`).
+- **Meshy & Ảnh `T31`:** Dev đang ở **Meshy Free** (`245` credits còn lại, CC BY 4.0) — API chặn quyền `asset:file:download` (`model_urls: {}`), đã dừng mọi lệnh tốn credit sau lưới Bà Ba (`01a2971b-5c95-7442-859a-26c0d4626e52`). Đợt ảnh tham chiếu `T31` (`0` credit Meshy) đã **hoàn tất `21/21`** (`Quarantine_Raw/Refs/T31_Props/T31_Refs_21of21_Sheet.png`), chờ Dev duyệt cùng giới hạn tam giác và Meshy Pro.
 - **Cần Dev:** mở Unity và bật MCP để Carbon dựng và chụp ảnh.
