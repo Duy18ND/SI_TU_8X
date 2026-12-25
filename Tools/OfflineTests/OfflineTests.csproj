@@ -1,5 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <!-- Runs the EditMode tests without Unity: cd Tools/OfflineTests && dotnet test --nologo -->
+  <!-- Runs the EditMode tests without Unity: cd Tools/OfflineTests, then: dotnet test -->
   <PropertyGroup>
     <TargetFramework>net8.0</TargetFramework>
     <LangVersion>9.0</LangVersion>
