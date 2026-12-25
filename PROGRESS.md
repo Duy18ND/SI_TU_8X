@@ -37,7 +37,7 @@
   - Sửa chỗ kẹt: nợ cô Tư đủ 3 bữa làm đứt chuỗi xé lịch. Thêm về phòng chiều Thứ Năm (`D03_HOME`), tự về lúc 20:45 (`D03_LATE`), mục tiêu Hồi 3–4, mua hoặc được cho mì.
   - Mới: `MiniGameDirector` (lò 60 giây, cầu dao 15 giây), `CallTimerView` (đồng hồ 60 giây), `WeekWorldDirector` (5 địa điểm, nạp thêm `LoThayChin_Temp`, Tí, Tuấn, Linh, xe đạp của Tí).
   - Thêm cho các kết: mâm cơm, tháp vỏ mì, bằng khen (`EndingPropsDirector`); giấy của bố, trang sổ Bà Ba hiện to (`PaperCardView`, ảnh vẽ bằng `Tools/gen_papers.py`); 6 âm thanh Hồi 3–4.
-  - Sửa lỗi lộ truyện: sổ Bà Ba, giấy cầu dao và chữ soi thư không còn nói Tiến là Tí ngay Thứ Hai; bỏ nốt tên "Huấn" trên trang sổ.
+  - Sửa lỗi lộ truyện: sổ Bà Ba, giấy cầu dao và chữ soi thư không còn nói Tiến là Tí ngay Thứ Hai; bỏ nốt tên "Huấn" trên trang sổ. Số điện thoại đổi sang số không gọi được (`0000.199.199`, `04.000.2004`, `0350.000.199`); tờ rơi lò ghi "Nghĩa Tân".
   - Sửa: mở Sổ Tay ở màn kết không còn mở khóa nhân vật; mini-game dừng khi đang soi giấy.
   - **Kiểm chứng ngoài Unity:** `217/217` test bằng NUnit; biên dịch với DLL tham chiếu Unity 2021 và stub cho TMP, InputSystem, URP; mô phỏng 5 kiểu người chơi không kẹt, tới đủ 4 kết.
   - **CHƯA KIỂM:** chưa mở Unity 6, chưa Play Mode, chưa build `.exe`. Cần nhìn: bố cục 2 mini-game, nạp lớp học, dáng Tí ngồi ghế, ngắm xe đạp qua cửa tiệm Chú Tám.

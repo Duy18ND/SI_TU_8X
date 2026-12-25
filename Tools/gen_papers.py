@@ -1,6 +1,7 @@
 """Draws the papers of the endings, in the hand of the T28 textures, with the project's own OFL fonts.
 Usage: python Tools/gen_papers.py          (needs Pillow, numpy)
        python Tools/gen_papers.py --patch  (one-off: takes the "Tiến is Tí" spoiler out of two Act 1-2 papers)
+       python Tools/gen_papers.py --patch-phones  (one-off: unreachable phone numbers, Nghĩa Tân on the Lò flyer)
 """
 import os
 import sys
@@ -120,7 +121,52 @@ def patch_spoilers():
     im.save(OLD + "tex_breaker_note.png")
 
 
+def cover_from_band(im, box, band):
+    """Covers box with the blank band y0..y1 of the same columns, mirrored back and forth, so folds stay straight."""
+    x0, y0, x1, y1 = box
+    strip = im.crop((x0, band[0], x1, band[1]))
+    y, flip = y0, False
+    while y < y1:
+        piece = strip.transpose(Image.FLIP_TOP_BOTTOM) if flip else strip
+        im.paste(piece.crop((0, 0, x1 - x0, min(strip.height, y1 - y))), (x0, y))
+        y, flip = y + strip.height, not flip
+
+
+def fit(path, s, width):
+    size = 10
+    while font(path, size + 1).getlength(s) <= width:
+        size += 1
+    return size
+
+
+def patch_phones():
+    """Phone numbers nobody can own: no Vietnamese number starts with 00, no subscriber number starts with 0."""
+    black, red = (22, 22, 26), (178, 34, 34)
+    im = Image.open(OLD + "tex_flyer_khoancat.png").convert("RGB")
+    cover_from_band(im, (32, 238, 738, 314), (206, 236))
+    text(im, (384, 302), "ĐT: 0000.199.199", fit(BOLD, "ĐT: 0000.199.199", 670), black, BOLD, "ms")
+    cover_from_band(im, (60, 338, 720, 384), (206, 236))
+    line = "04.000.2004  (GỌI LÀ CÓ MẶT)"
+    text(im, (384, 375), line, fit(BOLD, line, 610), red, BOLD, "ms")
+    im.save(OLD + "tex_flyer_khoancat.png")
+
+    im = Image.open(OLD + "tex_address_note.png").convert("RGB")
+    im.paste(im.crop((800, 484, 960, 536)), (640, 484))
+    im.paste(im.crop((800, 484, 864, 536)), (576, 484))
+    text(im, (580, 523), "0350.000.199", 40, (26, 40, 92))
+    im.save(OLD + "tex_address_note.png")
+
+    im = Image.open(OLD + "tex_flyer_lo99.png").convert("RGB")
+    cover_from_band(im, (90, 820, 680, 866), (803, 819))
+    line = "ĐỊA CHỈ: ĐẦU NGÕ 199 — NGHĨA TÂN"
+    text(im, (385, 856), line, fit(BOLD, line, 565), (248, 214, 92), BOLD, "ms")
+    im.save(OLD + "tex_flyer_lo99.png")
+
+
 def main():
+    if "--patch-phones" in sys.argv:
+        patch_phones()
+        return
     if "--patch" in sys.argv:
         patch_spoilers()
         return

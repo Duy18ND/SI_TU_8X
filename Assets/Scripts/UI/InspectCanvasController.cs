@@ -69,7 +69,7 @@ namespace SiTu8X.UI
                         "Ngõ 199 — gần Lò Thầy Chín\n" +
                         "Vào xóm hỏi thằng Tí (con bác Bảy)\n\n" +
                         "-----------------------------------\n" +
-                        "Mặt sau: ĐT nhà bác Bảy 0350.862.419\n" +
+                        "Mặt sau: ĐT nhà bác Bảy 0350.000.199\n" +
                         "Tối Chủ nhật gọi về — đừng gọi giờ Thời sự 19:00!",
                         "Bản dịch chữ in: \"Ngõ 199 (nét chữ bố dễ nhầm 189 / 799), gần Lò Thầy Chín — hỏi thằng Tí. Mặt sau: Số ĐT nhà bác Bảy, hẹn gọi tối Chủ nhật (tránh giờ Thời sự 19:00).\"",
                         isHandwritten: true,
