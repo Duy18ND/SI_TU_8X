@@ -310,7 +310,7 @@ KIỂM TRA KẾT: 4 → 3 → 1 → 2
 | 7 | Tùng không có xe đạp để cắm; xe đạp Hòa Bình trong tiệm Chú Tám là của Tí | Hồi 3 chiều |
 | 8 | Bố gửi tiền qua bưu điện ở Kết 4 | Kết 4 |
 
-### 8.1. Bốn mạch thêm ngày 25/12/2026 (Dev yêu cầu "thêm câu chuyện", chờ Dev duyệt nội dung)
+### 8.1. Bốn mạch thêm ngày 25/12/2026 (Dev yêu cầu "thêm câu chuyện", Dev đã duyệt mục 11: bố từng nợ Bà Ba 5 cốc trà năm 85)
 
 | # | Chi tiết | Cài ở | Trả ở |
 |---|---|---|---|

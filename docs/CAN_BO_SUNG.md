@@ -8,7 +8,7 @@ Cập nhật 25/12/2026, nhánh `claude/hoi3-4-data-fixes`. Đây là những th
 | 2 | Model 3D | 20 người, 28 đồ vật | Game chạy được, dùng khối tạm | Meshy Pro |
 | 3 | Giọng đọc | 50 câu | Game chạy được, có tiếng gõ chữ thay giọng | Người thu |
 | 4 | Kiểm chứng chi tiết 2004 | 5 | Có thể sai sự thật | Dev |
-| 5 | Quyết định của Dev | 4 | Chặn việc dựng 3D và phát hành | Dev |
+| 5 | Quyết định của Dev | 3 | Chặn việc dựng 3D và phát hành | Dev |
 | 6 | Sao lưu ảnh | 43 ảnh | Hỏng máy là mất hết | Dev, **làm ngay** |
 
 ## 1. Ảnh tham chiếu 2D (còn 8)
@@ -135,7 +135,7 @@ Cần **Meshy Pro**, vì bản Free không cho tải file model. Bỏ file GLB h
 
 ## 5. Dev cần quyết định
 
-- [ ] Duyệt 4 mạch truyện mới ở `STORY_BIBLE.md` mục 8.1, nhất là chi tiết **bố từng nợ Bà Ba 5 cốc trà năm 85**.
+- [x] Chi tiết bố từng nợ Bà Ba 5 cốc trà năm 85 (`STORY_BIBLE.md` mục 8.1): Dev đã duyệt 25/12/2026.
 - [ ] Có mua **Meshy Pro** không. Nên chờ chơi thử ổn rồi mới mua.
 - [ ] Giới hạn tam giác cho model. Đề xuất: nhân vật tối đa 6.000, đồ vật tối đa 1.800.
 - [ ] Mini-game lò: giữ **60 giây** như hiện tại hay về 90 giây như thiết kế cũ.

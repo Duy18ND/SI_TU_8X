@@ -7,7 +7,7 @@
 ## ĐỌC TRƯỚC (bàn giao 25/12/2026)
 - **Đang ở đâu:** Hồi 1–4 và 4 kết đã nối xong bằng code và CSV. **Chưa ai mở nhánh này trong Unity 6**, nên mọi thứ về hình, tiếng, phím bấm đều chưa kiểm.
 - **Dev làm tiếp:** `docs/CAN_KIEM_TRA_TRONG_GAME.md` (làm mục A trước), `docs/CAN_BO_SUNG.md` (tài nguyên thiếu). Sao lưu `Quarantine_Raw/`: 43 ảnh không có trên GitHub.
-- **Chờ Dev trả lời:** (1) duyệt 4 mạch truyện mới ở `STORY_BIBLE.md` mục 8.1, nhất là việc bố từng nợ Bà Ba 5 cốc trà năm 85; (2) có thêm phím tắt nhảy tới Thứ Năm, Chủ nhật và từng kết không (chỉ trong Editor và bản thử); (3) có mua Meshy Pro không; (4) mini-game lò 60 hay 90 giây.
+- **Chờ Dev trả lời:** (1) *đã duyệt 25/12:* bố từng nợ Bà Ba 5 cốc trà năm 85; (2) có thêm phím tắt nhảy tới Thứ Năm, Chủ nhật và từng kết không (chỉ trong Editor và bản thử; Claude khuyên nên làm); (3) có mua Meshy Pro không; (4) mini-game lò 60 hay 90 giây.
 - **Truyện mới 25/12:** đêm mưa dột (`D03_RAIN`), Tí sửa đài (`D04_SAT`), trang đầu sổ Bà Ba (`D_BABA_009a`–`009k`), hỏi bố chuyện lúa (`D04_CALL_034b`), và các câu trả lại ở Kết 1, Kết 3. Cờ mới: `worried_rice`, `ti_fixed_radio`, `saw_first_page`, `paid_hung_tea`, `asked_rice`.
 - **Hiệu ứng mới 25/12:** `StoryVfx.cs` (luật, có test), `VfxDirector.cs` (hạt: dột, hơi nóng, lá, bụi nắng, côn trùng, đài), `ScreenVfxView.cs` (mất điện, chớp, vụn giấy, pháo giấy). 3 âm thanh mới: `amb_rain`, `thunder`, `radio_fixed`.
 - **Quy tắc khi sửa:** CSV ở thư mục gốc phải giống hệt bản trong `Assets/StreamingAssets/Narrative/`; sửa thoại thì cập nhật cả `DIALOGUE_DESIGN.md`; mỗi câu tối đa 90 ký tự; không sửa tay file `.unity`; mỗi MonoBehaviour một file cùng tên. Không chạy lại `gen_papers.py --patch` hay `--patch-phones` (mỗi lệnh chỉ dùng một lần).
