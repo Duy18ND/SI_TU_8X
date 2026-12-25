@@ -16,7 +16,7 @@
 1. **Dev:** mở nhánh trong Unity, làm `docs/CAN_KIEM_TRA_TRONG_GAME.md` từ mục A. Có lỗi thì gửi số mục, ảnh và dòng đỏ trong Console.
 2. **Agent:** sửa lỗi Dev báo. Chưa có báo lỗi thì không còn việc code nào đang dở.
 3. **Dev:** build lại `.exe` (menu `SiTu8X/Build Windows Demo (.exe)`), thử máy khác, rồi gộp vào `feat/tm1-tm9-nghia-tan`.
-4. **Gemini:** 8 ảnh 2D cuối (1 biểu cảm Tí, 7 đồ Hồi 3–4). Prompt ở `MODEL_PROMPTS.md` §3 và §7.
+4. **Gemini:** 8 ảnh 2D cuối (1 biểu cảm Tí, 7 đồ Hồi 3–4). Prompt ở `docs/PROMPT_TAO_TAI_NGUYEN.md` phần A.
 5. **Dev:** sao lưu `Quarantine_Raw/`, 43 ảnh không có trên GitHub.
 
 Tài nguyên còn thiếu (model 3D, ảnh, giọng đọc): `docs/CAN_BO_SUNG.md`.
@@ -63,6 +63,6 @@ Bấm **F1** mở bảng rồi bấm số. Trạng thái dựng bằng cách ch�
 | Địa điểm, vị trí nhân vật cả tuần | `Assets/Scripts/Core/WeekWorldDirector.cs`, `Assets/Scripts/Narrative/WeekCast.cs` |
 | Hiệu ứng | `VfxDirector.cs` (Core), `ScreenVfxView.cs` (UI), `StoryVfx.cs` (luật) |
 | Âm thanh | `GameAudio.cs`, `StorySounds.cs`, `Tools/gen_audio.py` |
-| Ảnh, model 3D | `MODEL_PROMPTS.md`, `ASSET_PROMPTS_T30_T31.md` |
+| Prompt tạo ảnh, model 3D, giọng, âm thanh | `docs/PROMPT_TAO_TAI_NGUYEN.md` (bản gọn, dùng bản này) |
 
 **Cuối phiên:** cập nhật file này, giữ dưới 100 dòng. Xoá việc đã xong thay vì chép thêm.
