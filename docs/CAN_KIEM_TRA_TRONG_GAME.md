@@ -2,7 +2,7 @@
 
 Cập nhật 25/12/2026, nhánh `claude/hoi3-4-data-fixes`.
 
-**Vì sao cần:** nhánh này mới được test tự động ngoài Unity (`239/239`), **chưa ai mở nó trong Unity**. Mọi thứ về hình ảnh, âm thanh, phím bấm dưới đây đều chưa được nhìn hay nghe.
+**Vì sao cần:** nhánh này mới được test tự động ngoài Unity (`253/253`), **chưa ai mở nó trong Unity**. Mọi thứ về hình ảnh, âm thanh, phím bấm dưới đây đều chưa được nhìn hay nghe.
 
 **Ghi lỗi:** đánh dấu `[x]` nếu ổn. Nếu lỗi, chép dòng đỏ trong Console kèm ảnh chụp và số mục (ví dụ "C3").
 
@@ -13,7 +13,9 @@ Cập nhật 25/12/2026, nhánh `claude/hoi3-4-data-fixes`.
 - [ ] **A3.** Window > General > Test Runner > EditMode > Run All: tất cả xanh.
 - [ ] **A4.** Mở scene `Assets/Scenes/Ngo199.unity`, bấm Play. Phím **F1** hiện bảng biến số (chỉ có trong Editor và bản Development).
 
-Game chưa có lưu giữa chừng, nên mỗi kết phải chơi lại từ đầu.
+- [ ] **A5.** Đang đi lại tự do, mở **F1** rồi bấm phím số 1 đến 9: nhảy đúng chỗ ghi trong bảng, đi lại được bình thường.
+
+Game chưa có lưu giữa chừng. Dùng phím nhảy để xem lại từng đoạn và từng kết (6, 7, 8, 9 là ngay trước cuộc gọi của Kết 1, 2, 3, 4), nhưng **vẫn phải chơi trọn ít nhất một lần từ đầu**.
 
 ## B. Hồi 1–2, chỉ xem phần vừa sửa
 

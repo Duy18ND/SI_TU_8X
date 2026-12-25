@@ -75,6 +75,27 @@ namespace SiTu8X.Narrative
             OnChanged?.Invoke("*");
         }
 
+        /// <summary>Takes over everything from another state of the same database (test shortcuts).</summary>
+        public void CopyFrom(GameState other)
+        {
+            if (other == null) throw new ArgumentNullException(nameof(other));
+            if (ReferenceEquals(other, this)) return;
+
+            ResetToDefaults();
+            foreach (KeyValuePair<string, int> pair in other._ints) _ints[pair.Key] = pair.Value;
+            _flags.Clear();
+            _flags.UnionWith(other._flags);
+            _items.AddRange(other._items);
+            _album.AddRange(other._album);
+            _notebook.AddRange(other._notebook);
+            foreach (KeyValuePair<string, QuestStatus> pair in other._quests) _quests[pair.Key] = pair.Value;
+            _objectivesDone.UnionWith(other._objectivesDone);
+            _hungerMinuteRemainder = other._hungerMinuteRemainder;
+            _spiritMinuteRemainder = other._spiritMinuteRemainder;
+
+            OnChanged?.Invoke("*");
+        }
+
         // ---------- Int variables ----------
 
         public int GetInt(string id)

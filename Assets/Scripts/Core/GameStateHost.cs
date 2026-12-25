@@ -53,6 +53,10 @@ namespace SiTu8X.Core
 
         public Vector3 PlayerSpawnPosition => Vector3.zero;
 
+        // Middle of the alley, facing the V-NÉT booth
+        private static readonly Vector3 BoothSpot = new Vector3(0f, 0f, 64.5f);
+        private static readonly Vector3 BoothLook = new Vector3(1.88f, 0f, 64.5f);
+
         /// <summary>True while a reset stops the running scene: its SceneEnded is not the story moving on.</summary>
         public bool IsResetting { get; private set; }
 
@@ -161,6 +165,32 @@ namespace SiTu8X.Core
             {
                 EnsureAct1Started();
             }
+        }
+
+        /// <summary>Test shortcut (F1 panel, development builds only): restarts the game at a later point of the story.</summary>
+        public void JumpTo(int slot)
+        {
+            if (!Debug.isDebugBuild) return;
+            EnsureInitialized();
+
+            GameState target = StoryJump.Build(_database, slot, out string scene); // first: it may throw
+            ResetForNewGame(startWithOpening: false);
+            _state.CopyFrom(target);
+            _questLog.EvaluateAll(notify: true);
+
+            if (scene != null)
+            {
+                _runner.StartScene(scene);
+                return;
+            }
+
+            var player = FindAnyObjectByType<Player.FirstPersonController>();
+            if (player == null) return;
+            if (StoryJump.StartsAtBooth(slot)) player.Teleport(BoothSpot, BoothLook);
+            player.IsMovementLocked = false;
+            player.SetCursorLocked(true);
+            var raycaster = FindAnyObjectByType<Interaction.InteractionRaycaster>();
+            if (raycaster != null) raycaster.IsInteractionLocked = false;
         }
 
         private void EnsureInitialized()

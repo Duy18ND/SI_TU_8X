@@ -841,7 +841,7 @@ Tổng: 72 cảnh, 518 dòng.
 
 | line_id | Người nói | Loại | Thoại | Điều kiện | Hiệu ứng | Tiếp | Nếu sai | Ghi chú |
 |---|---|---|---|---|---|---|---|---|
-| `001` | Thẻ chữ | CARD | (Nửa đêm. Mái fibro kêu rào rào như đổ sỏi.) |  | `set:clock=23:30` | 002 |  | Hiệu ứng mưa: chớp, sấm, nước dột |
+| `001` | Thẻ chữ | CARD | (Nửa đêm. Mái fibro kêu rào rào như đổ sỏi.) |  | `set:clock=23:30; goto:LOC_ROOM404` | 002 |  | Hiệu ứng mưa: chớp, sấm, nước dột |
 | `002` | Thẻ chữ | CARD | (Dột hai chỗ: đầu giường, và đúng chồng đề cương. Cả phòng có một cái bát.) |  |  | CG:RAIN |  |  |
 | `003` | Tùng | CHOICE `RAIN` | Hứng chỗ đề cương. Mình nằm né sang bên. |  | `spirit-=10` | 006 |  |  |
 | `004` | Tùng | CHOICE `RAIN` | Hứng chỗ giường. Ngủ cái đã. |  | `spirit+=5` | 007 |  |  |

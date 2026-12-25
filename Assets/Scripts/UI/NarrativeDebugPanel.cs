@@ -20,6 +20,9 @@ namespace SiTu8X.UI
 
         private readonly StringBuilder _sb = new StringBuilder(2048);
         private InputAction _toggleAction;
+        private readonly InputAction[] _jumpActions = new InputAction[StoryJump.Count];
+        private NotebookUIController _notebook;
+        private InspectCanvasController _inspect;
         private GameState _state;
         private bool _dirty = true;
 
@@ -32,6 +35,14 @@ namespace SiTu8X.UI
             }
 
             _toggleAction = new InputAction("ToggleDebug", InputActionType.Button, "<Keyboard>/f1");
+            for (int i = 0; i < _jumpActions.Length; i++)
+            {
+                int slot = i + 1;
+                _jumpActions[i] = new InputAction("StoryJump" + slot, InputActionType.Button, "<Keyboard>/" + slot);
+                _jumpActions[i].performed += _ => Jump(slot);
+            }
+            _notebook = FindAnyObjectByType<NotebookUIController>();
+            _inspect = FindAnyObjectByType<InspectCanvasController>();
             if (panelRoot != null) panelRoot.SetActive(false);
         }
 
@@ -40,6 +51,7 @@ namespace SiTu8X.UI
             if (_toggleAction == null) return;
             _toggleAction.Enable();
             _toggleAction.performed += HandleToggle;
+            foreach (InputAction action in _jumpActions) action.Enable();
 
             if (gameStateHost != null)
             {
@@ -54,6 +66,7 @@ namespace SiTu8X.UI
             {
                 _toggleAction.performed -= HandleToggle;
                 _toggleAction.Disable();
+                foreach (InputAction action in _jumpActions) action.Disable();
             }
 
             if (_state != null)
@@ -66,6 +79,22 @@ namespace SiTu8X.UI
         private void OnDestroy()
         {
             _toggleAction?.Dispose();
+            foreach (InputAction action in _jumpActions) action?.Dispose();
+        }
+
+        /// <summary>Number keys jump through the story, but only while this panel is open.</summary>
+        private void Jump(int slot)
+        {
+            if (gameStateHost == null || panelRoot == null || !panelRoot.activeSelf) return;
+            if (MainAndPauseMenuController.IsAnyMenuOpen) return;
+            if ((_notebook != null && _notebook.IsOpen) || (_inspect != null && _inspect.IsOpen)) return;
+
+            // Same keys pick an answer: while a choice is on screen they belong to the dialogue
+            DialogueRunner runner = gameStateHost.Runner;
+            if (runner.IsRunning && runner.CurrentKind == DialogueStepKind.Choices) return;
+
+            SetVisible(false);
+            gameStateHost.JumpTo(slot);
         }
 
         private void LateUpdate()
@@ -96,7 +125,7 @@ namespace SiTu8X.UI
         {
             NarrativeDatabase db = state.Database;
             _sb.Clear();
-            _sb.Append("<b>F1 · GAME STATE</b>\n\n<b>BIẾN SỐ</b>\n");
+            _sb.Append("<b>F1 · GAME STATE</b>\n\n<b>NHẢY TỚI (phím số)</b>\n").Append(StoryJump.Help).Append("\n\n<b>BIẾN SỐ</b>\n");
 
             int column = 0;
             foreach (VariableDef def in db.Variables)

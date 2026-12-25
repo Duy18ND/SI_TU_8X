@@ -63,3 +63,8 @@ Thumbs.db
 ~$*.xlsx
 ~$*.docx
 Quarantine_Raw/
+
+# Offline test project (Tools/OfflineTests)
+!Tools/OfflineTests/OfflineTests.csproj
+Tools/OfflineTests/bin/
+Tools/OfflineTests/obj/

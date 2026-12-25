@@ -402,7 +402,7 @@ D03_ROOM403_022,D03_ROOM403,TUNG_THOUGHT,THOUGHT,Ai ở cái ngõ này cũng gi�
 D03_ROOM403_023,D03_ROOM403,NARRATOR,CARD,(Không có quạt. Nóng như nằm trong nồi.),flag:pawn_fan,,D03_RAIN_001,D03_ROOM403_024,,,,,,
 D03_ROOM403_024,D03_ROOM403,NARRATOR,CARD,(Quạt con cóc kêu lọc cọc.),,,D03_RAIN_001,,,,,,,
 D03_ROOM403_025,D03_ROOM403,TUNG_THOUGHT,THOUGHT,Bố vay tiền. Tí nói dối. Chủ nhật mình nói gì?,,quest:done:Q03_F_ROOM403; event:NIGHT,T_CAL_FRI_001,,,,,,,
-D03_RAIN_001,D03_RAIN,NARRATOR,CARD,(Nửa đêm. Mái fibro kêu rào rào như đổ sỏi.),,set:clock=23:30,D03_RAIN_002,,,,,,,"Hiệu ứng mưa: chớp, sấm, nước dột"
+D03_RAIN_001,D03_RAIN,NARRATOR,CARD,(Nửa đêm. Mái fibro kêu rào rào như đổ sỏi.),,set:clock=23:30; goto:LOC_ROOM404,D03_RAIN_002,,,,,,,"Hiệu ứng mưa: chớp, sấm, nước dột"
 D03_RAIN_002,D03_RAIN,NARRATOR,CARD,"(Dột hai chỗ: đầu giường, và đúng chồng đề cương. Cả phòng có một cái bát.)",,,CG:RAIN,,,,,,,
 D03_RAIN_003,D03_RAIN,TUNG,CHOICE,Hứng chỗ đề cương. Mình nằm né sang bên.,,spirit-=10,D03_RAIN_006,,RAIN,,,,,
 D03_RAIN_004,D03_RAIN,TUNG,CHOICE,Hứng chỗ giường. Ngủ cái đã.,,spirit+=5,D03_RAIN_007,,RAIN,,,,,
