@@ -66,6 +66,8 @@ namespace SiTu8X.Core
             gameObject.AddComponent<CallTimerView>().Initialize(this);
             gameObject.AddComponent<PaperCardView>().Initialize(this);
             gameObject.AddComponent<EndingPropsDirector>().Initialize(this);
+            gameObject.AddComponent<VfxDirector>().Initialize(this);
+            gameObject.AddComponent<ScreenVfxView>().Initialize(this);
             gameObject.AddComponent<GameAudio>().Initialize(this);
         }
 

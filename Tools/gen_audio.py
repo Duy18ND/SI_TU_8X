@@ -335,6 +335,50 @@ def loudspeaker():
     return lowpass(x, 2600) - lowpass(x, 300)
 
 
+# ---------- Rain and Saturday's cassette ----------
+
+def rain():
+    """Rain on a fibro-cement roof: a wide hiss, a low drumming, and hard single drops."""
+    sec = 14
+    n = int(SR * sec)
+    hiss = loop_noise(sec, 900, 7500, -0.35) * (0.85 + 0.15 * loop_sine(sec, 3 / sec))
+    out = 0.55 * hiss + 0.5 * loop_noise(sec, 140, 700, -0.3)
+    m = int(0.03 * SR)
+    for start in rng.integers(0, n, 900):
+        idx = (start + np.arange(m)) % n
+        hz = rng.uniform(500, 1500)
+        out[idx] += rng.uniform(0.05, 0.4) * np.sin(2 * np.pi * hz * np.arange(m) / SR) * env(m, 0.0005, 0.006)
+    return out
+
+
+def thunder():
+    """The clip waits a moment after the flash, then rolls away."""
+    sec = 5.0
+    n = int(SR * sec)
+    lead = int(0.9 * SR)
+    t = np.maximum(0, np.arange(n) - lead) / SR
+    roll = np.exp(-t / 1.3) * np.minimum(1, t / 0.08) * (0.65 + 0.35 * np.sin(2 * np.pi * 1.7 * t + 0.6 * np.sin(2 * np.pi * 0.6 * t)))
+    x = loop_noise(sec, 32, 170, -0.7) * roll + 0.25 * loop_noise(sec, 170, 900, -0.6) * np.exp(-t / 0.35) * np.minimum(1, t / 0.03)
+    x[:lead] = 0
+    return x * np.minimum(1, (n - np.arange(n)) / (0.5 * SR))
+
+
+def radio_fixed():
+    """Two scratches of static, then a few bars of a made-up tune through a small speaker."""
+    n = int(SR * 4.2)
+    t = np.arange(n) / SR
+    gate = ((t > 0.05) & (t < 0.4)) * 0.7 + ((t > 0.65) & (t < 1.25)) * 1.0
+    static = loop_noise(4.2, 700, 5000, -0.2) * lowpass(gate, 60) * (0.6 + 0.4 * np.sin(2 * np.pi * 13 * t))
+    tune = np.zeros(n)
+    for start, hz, length in [(1.35, 392, .32), (1.7, 440, .32), (2.05, 523, .6), (2.7, 440, .3), (3.0, 392, .3), (3.3, 330, .85)]:
+        a = int(start * SR)
+        m = min(int(length * SR), n - a)
+        tt = np.arange(m) / SR
+        tone = sum(np.sin(2 * np.pi * hz * k * tt + 0.03 * np.sin(2 * np.pi * 5.5 * tt)) / k ** 1.4 for k in range(1, 6))
+        tune[a:a + m] += tone * np.minimum(1, tt / 0.02) * np.minimum(1, (length - tt) / 0.06)
+    return 0.8 * static + 0.4 * tune
+
+
 def main():
     folder = sys.argv[1]
     only = set(sys.argv[2:])  # optional: generate just these names, e.g. the story sounds
@@ -347,6 +391,7 @@ def main():
         ("step_1", lambda: step(1), 0.5), ("step_2", lambda: step(2), 0.5), ("step_3", lambda: step(3), 0.5), ("step_4", lambda: step(4), 0.5),
         ("breaker_off", breaker_off, 0.6), ("breaker_on", breaker_on, 0.6), ("phone_ring", phone_ring, 0.5),
         ("phone_cut", phone_cut, 0.5), ("calendar_tear", calendar_tear, 0.5), ("loudspeaker", loudspeaker, 0.6),
+        ("amb_rain", rain, 0.5), ("thunder", thunder, 0.75), ("radio_fixed", radio_fixed, 0.5),
     ]:
         if only and name not in only:
             continue

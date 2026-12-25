@@ -310,6 +310,17 @@ KIỂM TRA KẾT: 4 → 3 → 1 → 2
 | 7 | Tùng không có xe đạp để cắm; xe đạp Hòa Bình trong tiệm Chú Tám là của Tí | Hồi 3 chiều |
 | 8 | Bố gửi tiền qua bưu điện ở Kết 4 | Kết 4 |
 
+### 8.1. Bốn mạch thêm ngày 25/12/2026 (Dev yêu cầu "thêm câu chuyện", chờ Dev duyệt nội dung)
+
+| # | Chi tiết | Cài ở | Trả ở |
+|---|---|---|---|
+| 9 | Đêm mưa dột: chọn hứng nước cho đề cương, cho giường, hay mượn chậu phòng 403 | Mở màn (áp thấp, lúa chưa gặt), Hồi 2 (mái fibro) | Hồi 4 nhịp bố, Kết 1 |
+| 10 | Thứ Bảy, Tí sửa được đài phòng 403, lần đầu có người trả tiền cho Tí | Hồi 3 (Tí thích sửa đài), Hồi 2 (quạt 405 kêu, tiền điện) | Hồi 4 nhịp ông Bảy |
+| 11 | Trang đầu sổ Bà Ba: "Hùng – 5 cốc", năm 85, chữ như gà bới. Hùng là tên bố Tùng; game không nói thẳng | Hồi 1 (Bà Ba dịch chữ bố), sổ "hai chục năm" | Kết 1, Kết 3 |
+| 12 | Tùng hỏi bố chuyện lúa; bố hỏi lại "Mày... nằm chỗ có dột không?" | Chi tiết 9 | Kết 1 |
+
+Tất cả là **hư cấu**, không thêm địa điểm hay nhân vật mới.
+
 ---
 
 ## 9. Bảng cài – trả (setup → payoff)
@@ -352,3 +363,4 @@ KIỂM TRA KẾT: 4 → 3 → 1 → 2
 |---|---|
 | 16/12/2026 | Bản 1.0, sau khi duyệt truyện hoàn chỉnh, quyết định A/B/C |
 | 18/12/2026 | Chuyển vị trí Ngõ 199 về cạnh khu tập thể Nghĩa Tân (Cầu Giấy); tách khu tập thể khỏi xóm trọ cấp 4 |
+| 25/12/2026 | Thêm mục 8.1: đêm mưa dột, Tí sửa đài, trang đầu sổ nợ, hỏi bố chuyện lúa |

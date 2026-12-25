@@ -65,6 +65,11 @@ has_phone_card,flag,bool,0,,,1,Có thẻ A-Lô
 called_lie_bo,flag,bool,0,,,1,Nhịp 3 chọn sĩ diện
 father_85_revealed,flag,bool,0,,,1,Bố kể chuyện năm 85
 father_loan_admitted,flag,bool,0,,,1,"Bố nhận đã vay tiền, kể chuyện ông nội"
+worried_rice,flag,bool,0,,,1,Đêm mưa: Tùng lo lúa ở nhà
+ti_fixed_radio,flag,bool,0,,,1,Thứ Bảy: Tí sửa được đài phòng 403
+saw_first_page,flag,bool,0,,,1,"Bà Ba cho xem trang đầu cuốn sổ (Hùng, năm 85)"
+paid_hung_tea,flag,bool,0,,,1,Trả hộ 5 cốc trà của Hùng
+asked_rice,flag,bool,0,,,1,Nhịp 3 hỏi bố chuyện lúa
 ending_1,flag,bool,0,,,1,Đã vào kết
 ending_2,flag,bool,0,,,1,Đã vào kết
 ending_3,flag,bool,0,,,1,Đã vào kết

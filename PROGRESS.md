@@ -1,8 +1,17 @@
 # PROGRESS — Sĩ Tử 8x: America Đình (hè 2004)
 - **Mode / Stack:** `UNITY` · `Unity 6 (6000.6.3f1), URP 3D, C#, uGUI + TextMeshPro, New Input System`
-- **Updated:** `2026-12-22 18:54` · **Branch/Commit:** `feat/tm1-tm9-nghia-tan` *(`T32`–`T34` + vá review 21/12 đã commit; `43/51` ảnh ref 2D: đủ `41/41` v0.1 + `2/3` biểu cảm Tí)* · **WBS `30/34` xong, `2` chờ kiểm (`T33`, `T34`) · Đợt bản tạm `9/9` xong, Dev đã duyệt 19/12**
-- **Last Agent:** `Gemini Antigravity (Gemini 4 Neon High)`
-- **Handoff Mode:** `sequential` · **Next Agent:** `Gemini Antigravity (Gemini 4 Neon High)` *(sau ~23:36 sinh nốt `8` ảnh 2D cuối: `1` biểu cảm Tí + `7` đồ Hồi 3–4; trong lúc đó Dev test .exe/zip & duyệt 2 bảng ảnh)*
+- **Updated:** `2026-12-25` · **Nhánh mới nhất:** `claude/hoi3-4-data-fixes` (tách từ `feat/tm1-tm9-nghia-tan`, chưa gộp) · **WBS `30/34` xong, `2` chờ kiểm (`T33`, `T34`), `2` tạm dừng (`T30`, `T31`)**
+- **Last Agent:** `Claude Code`
+- **Handoff Mode:** `sequential` · **Next:** Dev mở nhánh trong Unity rồi chơi thử; 8 ảnh 2D cuối do Gemini sinh
+
+## ĐỌC TRƯỚC (bàn giao 25/12/2026)
+- **Đang ở đâu:** Hồi 1–4 và 4 kết đã nối xong bằng code và CSV. **Chưa ai mở nhánh này trong Unity 6**, nên mọi thứ về hình, tiếng, phím bấm đều chưa kiểm.
+- **Dev làm tiếp:** `docs/CAN_KIEM_TRA_TRONG_GAME.md` (làm mục A trước), `docs/CAN_BO_SUNG.md` (tài nguyên thiếu). Sao lưu `Quarantine_Raw/`: 43 ảnh không có trên GitHub.
+- **Chờ Dev trả lời:** (1) duyệt 4 mạch truyện mới ở `STORY_BIBLE.md` mục 8.1, nhất là việc bố từng nợ Bà Ba 5 cốc trà năm 85; (2) có thêm phím tắt nhảy tới Thứ Năm, Chủ nhật và từng kết không (chỉ trong Editor và bản thử); (3) có mua Meshy Pro không; (4) mini-game lò 60 hay 90 giây.
+- **Truyện mới 25/12:** đêm mưa dột (`D03_RAIN`), Tí sửa đài (`D04_SAT`), trang đầu sổ Bà Ba (`D_BABA_009a`–`009k`), hỏi bố chuyện lúa (`D04_CALL_034b`), và các câu trả lại ở Kết 1, Kết 3. Cờ mới: `worried_rice`, `ti_fixed_radio`, `saw_first_page`, `paid_hung_tea`, `asked_rice`.
+- **Hiệu ứng mới 25/12:** `StoryVfx.cs` (luật, có test), `VfxDirector.cs` (hạt: dột, hơi nóng, lá, bụi nắng, côn trùng, đài), `ScreenVfxView.cs` (mất điện, chớp, vụn giấy, pháo giấy). 3 âm thanh mới: `amb_rain`, `thunder`, `radio_fixed`.
+- **Quy tắc khi sửa:** CSV ở thư mục gốc phải giống hệt bản trong `Assets/StreamingAssets/Narrative/`; sửa thoại thì cập nhật cả `DIALOGUE_DESIGN.md`; mỗi câu tối đa 90 ký tự; không sửa tay file `.unity`; mỗi MonoBehaviour một file cùng tên. Không chạy lại `gen_papers.py --patch` hay `--patch-phones` (mỗi lệnh chỉ dùng một lần).
+- **Test ngoài Unity:** dự án NUnit tạm (gộp `Assets/Scripts/Narrative/*.cs` với `Assets/Tests/EditMode/*.cs`, kèm stub nhỏ cho `UnityEngine.Application`) không nằm trong repo; cần thì dựng lại, hoặc chạy EditMode trong Unity.
 
 ## Active Workers & File Locks
 | Agent / Model | Branch / Worktree | Owned Scope (Files/Dirs) | Task | Status |
@@ -37,9 +46,9 @@
   - Sửa chỗ kẹt: nợ cô Tư đủ 3 bữa làm đứt chuỗi xé lịch. Thêm về phòng chiều Thứ Năm (`D03_HOME`), tự về lúc 20:45 (`D03_LATE`), mục tiêu Hồi 3–4, mua hoặc được cho mì.
   - Mới: `MiniGameDirector` (lò 60 giây, cầu dao 15 giây), `CallTimerView` (đồng hồ 60 giây), `WeekWorldDirector` (5 địa điểm, nạp thêm `LoThayChin_Temp`, Tí, Tuấn, Linh, xe đạp của Tí).
   - Thêm cho các kết: mâm cơm, tháp vỏ mì, bằng khen (`EndingPropsDirector`); giấy của bố, trang sổ Bà Ba hiện to (`PaperCardView`, ảnh vẽ bằng `Tools/gen_papers.py`); 6 âm thanh Hồi 3–4.
-  - Sửa lỗi lộ truyện: sổ Bà Ba, giấy cầu dao và chữ soi thư không còn nói Tiến là Tí ngay Thứ Hai; bỏ nốt tên "Huấn" trên trang sổ. Số điện thoại đổi sang số không gọi được (`0000.199.199`, `04.000.2004`, `0350.000.199`); tờ rơi lò ghi "Nghĩa Tân".
+  - Sửa lỗi lộ truyện: sổ Bà Ba, giấy cầu dao và chữ soi thư không còn nói Tiến là Tí ngay Thứ Hai; bỏ nốt tên "Huấn" trên trang sổ. Số điện thoại đổi sang số không gọi được (`0000.199.199`, `04.000.2004`, `0350.000.199`); tờ rơi lò ghi "Nghĩa Tân". Thêm 4 mạch truyện (`STORY_BIBLE.md` 8.1) và hiệu ứng dựng bằng code (`VfxDirector`, `ScreenVfxView`, luật ở `StoryVfx`): chưa ai xem trong Play Mode.
   - Sửa: mở Sổ Tay ở màn kết không còn mở khóa nhân vật; mini-game dừng khi đang soi giấy.
-  - **Kiểm chứng ngoài Unity:** `220/220` test bằng NUnit; biên dịch với DLL tham chiếu Unity 2021 và stub cho TMP, InputSystem, URP; mô phỏng 5 kiểu người chơi không kẹt, tới đủ 4 kết.
+  - **Kiểm chứng ngoài Unity:** `239/239` test bằng NUnit; biên dịch với DLL tham chiếu Unity 2021 và stub cho TMP, InputSystem, URP; mô phỏng 5 kiểu người chơi không kẹt, tới đủ 4 kết.
   - **CHƯA KIỂM:** chưa mở Unity 6, chưa Play Mode, chưa build `.exe`. Cần nhìn: bố cục 2 mini-game, nạp lớp học, dáng Tí ngồi ghế, ngắm xe đạp qua cửa tiệm Chú Tám.
 - **`MODEL_PROMPTS` §3 biểu cảm Tí (`2/3` xong, Gemini Neon High, 22/12 18:54, `0` credit Meshy):** Đã sinh, tự kiểm đạt 100% (`1024×1024` RGB PNG, khớp mặt/tóc/áo `char_ti_tpose.png`, nền `#FFFFFF`) và lưu vào `Quarantine_Raw/Refs/T30_Characters_Batch2/`: `char_ti_expr_frightened.png`, `char_ti_expr_crying.png`. Tạm dừng trước `char_ti_expr_relieved` + `7` đồ Hồi 3–4 (§7) do Nano Banana chạm `HTTP 429` (reset sau `~4h43m`, khoảng `~23:36` ngày `22/12`).
 - **`MODEL_PROMPTS` §3 — Hoàn tất `14/14` ảnh T-pose nhân vật phụ (Gemini Neon High, 22/12 18:47, `0` credit Meshy):** Đã sinh nốt `12/14` ảnh (`char_ti_tpose`, `char_danem_tpose`, `char_reviewer_tpose`, `char_chutich_tpose`, `char_402_tpose`, `char_congtu_tpose`, `char_svnam_tpose`, `char_svnu_tpose`, `char_xichlo_tpose`, `char_dicho_tpose`, `char_betrai_tpose`, `char_begai_tpose`), tự kiểm thị giác 100% đạt chuẩn (`1024×1024` RGB PNG, nền `#FFFFFF` `min_corner_rgb >= 252`, đúng T-pose ngang đồng bộ bộ gốc, không bóng/chữ/logo), lưu vào `Quarantine_Raw/Refs/T30_Characters_Batch2/` và ghép bảng tổng duyệt `T30_Batch2_14of14_Sheet.png` (`1800×2128`). Khóa sổ đủ **`41/41` ảnh ref 2D** toàn game (`6` chính + `14` phụ + `21` đồ vật/xe).

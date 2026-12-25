@@ -6,9 +6,9 @@ Cập nhật 25/12/2026, nhánh `claude/hoi3-4-data-fixes`. Đây là những th
 |---|---|---|---|---|
 | 1 | Ảnh tham chiếu 2D | 8 | Chưa dựng được 3D cho các món đó | Gemini |
 | 2 | Model 3D | 20 người, 28 đồ vật | Game chạy được, dùng khối tạm | Meshy Pro |
-| 3 | Giọng đọc | 46 câu | Game chạy được, có tiếng gõ chữ thay giọng | Người thu |
+| 3 | Giọng đọc | 50 câu | Game chạy được, có tiếng gõ chữ thay giọng | Người thu |
 | 4 | Kiểm chứng chi tiết 2004 | 5 | Có thể sai sự thật | Dev |
-| 5 | Quyết định của Dev | 3 | Chặn việc dựng 3D và phát hành | Dev |
+| 5 | Quyết định của Dev | 4 | Chặn việc dựng 3D và phát hành | Dev |
 | 6 | Sao lưu ảnh | 43 ảnh | Hỏng máy là mất hết | Dev, **làm ngay** |
 
 ## 1. Ảnh tham chiếu 2D (còn 8)
@@ -53,7 +53,7 @@ Cần **Meshy Pro**, vì bản Free không cho tải file model. Bỏ file GLB h
 **Đợt 4, 7 đồ vật Hồi 3–4** (§7): cần xong ảnh ở mục 1 trước.
 - [ ] Ghế băng và bàn, loa, quạt trần, quầy cầm đồ, cầu dao, mâm cơm, vỏ mì
 
-## 3. Giọng đọc (46 câu)
+## 3. Giọng đọc (50 câu)
 
 - Bỏ file vào `Assets/Resources/Voice/`, đặt đúng tên trong bảng. Game tự phát, không cần sửa code.
 - Thiếu câu nào thì câu đó vẫn dùng tiếng gõ chữ, nên thu dần được.
@@ -95,6 +95,8 @@ Cần **Meshy Pro**, vì bản Free không cho tải file model. Bỏ file GLB h
 | `vo_d04_call_014` | Ông Bảy | ...Thế à. Ừ. Bác biết rồi. |
 | `vo_d04_call_015` | Ông Bảy | Nó gọi à? Có chuyện gì? |
 | `vo_d04_call_016` | Ông Bảy | ...Ừ. Bác chờ. |
+| `vo_d04_call_016a` | Ông Bảy | Sửa đài? Thằng Tí nhà bác á? |
+| `vo_d04_call_016b` | Ông Bảy | ...Cái đài nhà bác câm từ Tết. Chẳng ai nói với bác nó biết sửa. |
 | `vo_d04_call_017` | Ông Bảy | Bố mày bảo cuối vụ trả bác. Bác chẳng vội đâu. |
 | `vo_d04_call_018` | Ông Bảy | Mày học cho tử tế. Đây, mẹ mày đây. |
 | `vo_d04_call_019` | Mẹ | Tùng à? Con ăn uống thế nào? Hà Nội có mát không? |
@@ -107,6 +109,8 @@ Cần **Meshy Pro**, vì bản Free không cho tải file model. Bỏ file GLB h
 | `vo_d04_call_031` | Bố | Có bằng thằng Tí chưa? |
 | `vo_d04_call_035` | Bố | Thế à? Thế thì tốt... |
 | `vo_d04_call_039` | Bố | Ừ. |
+| `vo_d04_call_039d` | Bố | ...Gặt kịp rồi. Ướt mất một sào thôi. |
+| `vo_d04_call_039e` | Bố | Mày... nằm chỗ có dột không? |
 | `vo_d04_call_040` | Bố | Năm 85 bố cũng lên thi. |
 | `vo_d04_call_041` | Bố | Bố trượt. |
 | `vo_d04_call_042` | Bố | Ở cái phòng còn bé hơn phòng mày. |
@@ -131,6 +135,7 @@ Cần **Meshy Pro**, vì bản Free không cho tải file model. Bỏ file GLB h
 
 ## 5. Dev cần quyết định
 
+- [ ] Duyệt 4 mạch truyện mới ở `STORY_BIBLE.md` mục 8.1, nhất là chi tiết **bố từng nợ Bà Ba 5 cốc trà năm 85**.
 - [ ] Có mua **Meshy Pro** không. Nên chờ chơi thử ổn rồi mới mua.
 - [ ] Giới hạn tam giác cho model. Đề xuất: nhân vật tối đa 6.000, đồ vật tối đa 1.800.
 - [ ] Mini-game lò: giữ **60 giây** như hiện tại hay về 90 giây như thiết kế cũ.

@@ -6,7 +6,8 @@ namespace SiTu8X.Narrative
     {
         Hidden,
         Booth,
-        Yard
+        Yard,
+        Room404
     }
 
     public readonly struct WeekCastPlan
@@ -53,6 +54,10 @@ namespace SiTu8X.Narrative
             if (dinner)
             {
                 if (state.GetInt("rel_ti") >= 2) ti = TiPlace.Yard;
+            }
+            else if (sceneId == StoryVfx.RadioScene && locationId == LocationRoom404)
+            {
+                ti = TiPlace.Room404;
             }
             else if (state.GetInt(GameState.Day) == DaySunday && state.GetFlag("ti_will_call") && !HasEnded(state))
             {

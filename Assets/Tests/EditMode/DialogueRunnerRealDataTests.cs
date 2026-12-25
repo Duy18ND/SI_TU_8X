@@ -27,9 +27,9 @@ namespace SiTu8X.Narrative.Tests
         }
 
         [Test]
-        public void Loads_All_537_Dialogue_Rows_Including_Multiline_Cells()
+        public void Loads_All_583_Dialogue_Rows_Including_Multiline_Cells()
         {
-            Assert.AreEqual(537, Db.Lines.Count);
+            Assert.AreEqual(583, Db.Lines.Count);
             CollectionAssert.IsEmpty(Db.LoadErrors);
 
             DialogueLine multiline = Db.GetLine("T_CAL_TUE_002");
@@ -40,7 +40,7 @@ namespace SiTu8X.Narrative.Tests
         [Test]
         public void Loads_Variables_Items_Speakers_Quests()
         {
-            Assert.AreEqual(70, Db.Variables.Count);
+            Assert.AreEqual(75, Db.Variables.Count);
             Assert.IsTrue(Db.IsIntVariable("money"));
             Assert.IsTrue(Db.IsFlag("heard_tien404"));
             Assert.IsTrue(Db.HasItem("item_fan"));

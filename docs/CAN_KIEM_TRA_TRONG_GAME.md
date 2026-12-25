@@ -2,7 +2,7 @@
 
 Cập nhật 25/12/2026, nhánh `claude/hoi3-4-data-fixes`.
 
-**Vì sao cần:** nhánh này mới được test tự động ngoài Unity (`220/220`), **chưa ai mở nó trong Unity**. Mọi thứ về hình ảnh, âm thanh, phím bấm dưới đây đều chưa được nhìn hay nghe.
+**Vì sao cần:** nhánh này mới được test tự động ngoài Unity (`239/239`), **chưa ai mở nó trong Unity**. Mọi thứ về hình ảnh, âm thanh, phím bấm dưới đây đều chưa được nhìn hay nghe.
 
 **Ghi lỗi:** đánh dấu `[x]` nếu ổn. Nếu lỗi, chép dòng đỏ trong Console kèm ảnh chụp và số mục (ví dụ "C3").
 
@@ -57,7 +57,7 @@ Game chưa có lưu giữa chừng, nên mỗi kết phải chơi lại từ đ�
 Ở mọi lượt: đêm đầu cất lá thư vào ba lô và mở lọ muối vừng.
 
 **Kết 1, Thủ Khoa Vượt Khó**
-Trưa Thứ Năm: khều vai Tí, đưa lại lá thư, chọn "Mày tự gọi về mà nói". Tối: nói "Bún đậu thì cũng có đậu mà chị". Không nợ cô Tư, không cầm chứng minh thư. Trong cuộc gọi: "Con không biết bằng ai bố ạ".
+Trưa Thứ Năm: khều vai Tí, đưa lại lá thư, chọn "Mày tự gọi về mà nói". Tối: nói "Bún đậu thì cũng có đậu mà chị"; lúc mưa dột chọn gì cũng được. Không nợ cô Tư, không cầm chứng minh thư. Trong cuộc gọi: "Con không biết bằng ai bố ạ".
 - [ ] **F1.** Ra đúng kết. Trong sân có mâm cơm, Tí, Tuấn, Linh; không ai đứng xuyên vào mâm.
 - [ ] **F2.** Nếu đã trả 12 cốc trà cho Tí: hiện to trang sổ có dòng Tiến bị gạch.
 
@@ -78,6 +78,24 @@ Thứ Năm cầm chứng minh thư ở Chú Tám, chọn "Vẫn cầm", không c
 - [ ] **F7.** Hiện phiếu cuối tuần, có con trỏ chuột, bấm nút được. Bấm Tab không mở được Sổ Tay.
 - [ ] **F8.** Chơi lại từ đầu: Tí không xuất hiện ở Thứ Hai, không còn mâm cơm hay tháp mì.
 
+## F2. Truyện mới và hiệu ứng (thêm 25/12/2026)
+
+**Truyện**
+- [ ] **N1.** Đêm Thứ Năm, sau vụ phòng 403: có cảnh **mưa dột**, 3 lựa chọn. Nếu trước đó nói "Nhà em bao việc!" rồi mượn chậu, Linh đáp "Nhà chị cũng bao việc!".
+- [ ] **N2.** Thứ Bảy (khi Tí đã kể chuyện thích sửa đài): Tí đứng cạnh giường phòng 404, **không che** cái đài trên giường, không đứng xuyên giường.
+- [ ] **N3.** Chủ nhật, uống trà Bà Ba khi `rel_baba` từ 3 (xem bằng F1): bà mở **trang đầu cuốn sổ**.
+- [ ] **N4.** Cuộc gọi có thêm câu về đài (ông Bảy) và về lúa (bố). Tối đa 4 lựa chọn một lúc, không tràn khung.
+
+**Hiệu ứng**
+- [ ] **V1.** Mưa: một chớp sáng nhẹ, khoảng 1 giây sau có sấm; hai dòng nước dột xuống giường, bắn tóe khi chạm chiếu. Tiếng mưa dừng khi sang Thứ Sáu.
+- [ ] **V2.** Nhảy cầu dao: phòng tối sầm, chữ vẫn đọc được, đài phòng 403 tắt theo.
+- [ ] **V3.** Xé lịch: vụn giấy bay ra rồi rơi. Bằng khen Kết 2: pháo giấy.
+- [ ] **V4.** Đài: im trước khi sửa. Sau khi sửa có nhạc và đốm sáng bay lên.
+- [ ] **V5.** Ngoài phố: hơi nóng trên tủ cơm cô Tư, lá rơi chỗ quán Bà Ba, côn trùng quanh đèn đường ban đêm.
+- [ ] **V6.** Bụi nắng trong phòng 404 và lớp Thầy Chín: thấy thoáng, không rối mắt.
+- [ ] **V7.** Không có ô vuông **màu hồng** nào (hồng nghĩa là lỗi shader). Kiểm cả trong bản `.exe`.
+- [ ] **V8.** Kết 1 có phòng 403: bát canh bốc hơi. Máy vẫn mượt như trước.
+
 ## G. Trường hợp dễ hỏng
 
 - [ ] **G1.** Tiêu gần hết tiền và ghi nợ cô Tư 3 bữa trong Thứ Hai: tuần vẫn chạy tiếp, cô Tư réo tên.
@@ -86,7 +104,7 @@ Thứ Năm cầm chứng minh thư ở Chú Tám, chọn "Vẫn cầm", không c
 
 ## H. Âm thanh (T33)
 
-- [ ] **H1.** Nghe 6 tiếng mới: xé lịch, loa lớp, mất điện, có điện, chuông chờ, ngắt máy. Không chói, không rè.
+- [ ] **H1.** Nghe 9 tiếng mới: xé lịch, loa lớp, mất điện, có điện, chuông chờ, ngắt máy, mưa, sấm, đài được sửa. Không chói, không rè.
 - [ ] **H2.** Nghe tiếng nền: ve, đêm, phố, quạt, đài phòng 403.
 
 ## I. Bản phát hành (T34)

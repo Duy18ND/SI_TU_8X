@@ -14,11 +14,14 @@ namespace SiTu8X.Narrative
         public const string PhoneCut = "phone_cut";
         public const string CalendarTear = "calendar_tear";
         public const string Loudspeaker = "loudspeaker";
+        public const string Thunder = "thunder";
+        public const string RadioFixed = "radio_fixed";
 
         /// <summary>Every sound name used by the map below, so the audio layer can load them up front.</summary>
         public static readonly string[] Names =
         {
-            BreakerOff, BreakerOn, PhoneRing, PhoneCut, CalendarTear, Loudspeaker
+            BreakerOff, BreakerOn, PhoneRing, PhoneCut, CalendarTear, Loudspeaker,
+            Thunder, RadioFixed
         };
 
         private static readonly Dictionary<string, string> LineSounds = new Dictionary<string, string>
@@ -26,6 +29,10 @@ namespace SiTu8X.Narrative
             // Power goes out in the room, then comes back
             { "D03_BREAKER_008", BreakerOff },
             { "D03_BREAKER_OK_001", BreakerOn },
+
+            // Thursday night rain, Saturday cassette
+            { "D03_RAIN_001", Thunder },
+            { "D04_SAT_005", RadioFixed },
 
             // Thầy Chín speaks through the tin horn
             { "D03_LO_002", Loudspeaker },

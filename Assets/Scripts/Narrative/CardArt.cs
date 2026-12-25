@@ -20,6 +20,8 @@ namespace SiTu8X.Narrative
         // The noodle tower and the spare chopsticks stand in the scene behind the card
         private static readonly HashSet<string> SceneCards = new HashSet<string>(StringComparer.Ordinal)
         {
+            // Rain, power cut and the cassette are effects in the room or on the screen
+            "D03_BREAKER_008", "D03_RAIN_001", "D03_RAIN_002", "D04_SAT_002", "D04_SAT_005", "D04_SAT_010",
             "D05_E1_009a", "D05_E1_010", "D05_E2_001", "D05_E2_002"
         };
 

@@ -30,6 +30,7 @@ namespace SiTu8X.Audio
         private const float FanVolume = 0.32f;
         private const float CassetteVolume = 0.55f;
         private const float NeighboursVolume = 0.6f;
+        private const float RainVolume = 0.5f;
         private const float StepLength = 1.9f;
         private const float WallCutoff = 900f;
 
@@ -48,8 +49,8 @@ namespace SiTu8X.Audio
 
         private readonly AudioClip[] _sfx = new AudioClip[SfxFiles.Length];
         private readonly AudioClip[] _steps = new AudioClip[4];
-        private readonly AudioSource[] _beds = new AudioSource[6];
-        private readonly AmbientFader _fader = new AmbientFader(6);
+        private readonly AudioSource[] _beds = new AudioSource[7];
+        private readonly AmbientFader _fader = new AmbientFader(7);
         private readonly Dictionary<string, AudioClip> _storyClips = new Dictionary<string, AudioClip>();
         // Recorded voice lines by file name; a null entry remembers that no recording exists (no repeated lookups)
         private readonly Dictionary<string, AudioClip> _voiceClips = new Dictionary<string, AudioClip>();
@@ -63,6 +64,7 @@ namespace SiTu8X.Audio
         private AudioSource _fan;
         private AudioSource _cassette;
         private AudioSource _neighbours;
+        private AudioSource _rain;
         private AudioSource _oneShot;
         private AudioSource _voice;
         private AudioSource _recorded;
@@ -112,6 +114,7 @@ namespace SiTu8X.Audio
             _cicada = CreateLoop("amb_cicada");
             _night = CreateLoop("amb_night");
             _city = CreateLoop("amb_city");
+            _rain = CreateLoop("amb_rain");
 
             GameObject fanProp = GameObject.Find("Use_FanCoc");
             Vector3 fanPosition = fanProp != null ? fanProp.transform.position : Room403;
@@ -126,6 +129,7 @@ namespace SiTu8X.Audio
             _beds[3] = _fan;
             _beds[4] = _cassette;
             _beds[5] = _neighbours;
+            _beds[6] = _rain;
 
             _oneShot = CreateSource("OneShot");
             _voice = CreateSource("Voice");
@@ -182,8 +186,12 @@ namespace SiTu8X.Audio
             Fade(3, !inOpening && state.HasItem("item_fan") ? FanVolume : 0f);
 
             bool neighboursAwake = !inOpening && SoundMix.AreNeighboursAwake(clock);
-            Fade(4, neighboursAwake ? CassetteVolume : 0f);
+            StoryEffects effects = StoryVfx.Evaluate(state, _runner.CurrentSceneId, _runner.CurrentLine?.LineId, WeekCast.LocationRoom404);
+            bool cassettePlays = neighboursAwake && (effects & (StoryEffects.RadioSilent | StoryEffects.PowerCut)) == 0;
+            Fade(4, cassettePlays ? CassetteVolume : 0f);
             Fade(5, neighboursAwake ? NeighboursVolume : 0f);
+
+            Fade(6, (effects & StoryEffects.RoofLeak) != 0 ? RainVolume : 0f);
 
             UpdateSteps();
         }

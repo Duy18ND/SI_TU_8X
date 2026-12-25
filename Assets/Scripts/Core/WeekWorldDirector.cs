@@ -41,6 +41,9 @@ namespace SiTu8X.Core
         private static readonly Vector3 TiBoothSpot = new Vector3(1.95f, 0f, 65.75f);
         private static readonly Vector3 TiBoothLook = new Vector3(0f, 0f, 64.5f);
         private static readonly Vector3 TiYardSpot = new Vector3(4f, 0f, 99.1f);
+        // Right of the bed, so he does not hide the cassette on it
+        private static readonly Vector3 TiRoomSpot = new Vector3(10.55f, 0f, 99.6f);
+        private static readonly Vector3 TiRoomLook = new Vector3(10.4f, 0f, 100.75f);
         private static readonly Vector3 TuanYardSpot = new Vector3(4.5f, 0f, 100.2f);
         private static readonly Vector3 LinhYardSpot = new Vector3(4.4f, 0f, 97.9f);
 
@@ -382,6 +385,7 @@ namespace SiTu8X.Core
             {
                 if (plan.Ti == TiPlace.Booth) Stand(_ti, TiBoothSpot, TiBoothLook);
                 else if (plan.Ti == TiPlace.Yard) Stand(_ti, TiYardSpot, YardSpot);
+                else if (plan.Ti == TiPlace.Room404) Stand(_ti, TiRoomSpot, TiRoomLook);
                 Show(_ti, plan.Ti != TiPlace.Hidden);
             }
 

@@ -833,6 +833,28 @@ Tổng: 72 cảnh, 518 dòng.
 | `003` | Thẻ chữ | CARD | THỨ TƯ. Ăn mì lần thứ ba. Bắt đầu thấy mì có vị.<br>(Hết tiền. Sổ cô Tư đã đủ ba bữa.) |  | `set:day=3; set:money=0; noodle_count+=1; spirit-=10` | 004 |  | Đã nợ đủ 3 bữa: réo tên thay cho ghi nợ |
 | `004` | Cô Tư | LINE | TÙNG! PHÒNG 404 NHÀ BÀ SÁU! NỢ CÔ BA BỮA RỒI ĐẤY NHÁ! |  | `spirit-=30; flag+=cotu_shouted` | D03_LO_001 |  |  |
 
+### `D03_RAIN`: Đêm mưa dột
+
+- **Kích hoạt:** Tự chạy sau khi phân xử cho phòng 403, đêm Thứ Năm
+- **Địa điểm:** LOC_XOMTRO
+- **Quest:** `Q03_F_ROOM403`
+
+| line_id | Người nói | Loại | Thoại | Điều kiện | Hiệu ứng | Tiếp | Nếu sai | Ghi chú |
+|---|---|---|---|---|---|---|---|---|
+| `001` | Thẻ chữ | CARD | (Nửa đêm. Mái fibro kêu rào rào như đổ sỏi.) |  | `set:clock=23:30` | 002 |  | Hiệu ứng mưa: chớp, sấm, nước dột |
+| `002` | Thẻ chữ | CARD | (Dột hai chỗ: đầu giường, và đúng chồng đề cương. Cả phòng có một cái bát.) |  |  | CG:RAIN |  |  |
+| `003` | Tùng | CHOICE `RAIN` | Hứng chỗ đề cương. Mình nằm né sang bên. |  | `spirit-=10` | 006 |  |  |
+| `004` | Tùng | CHOICE `RAIN` | Hứng chỗ giường. Ngủ cái đã. |  | `spirit+=5` | 007 |  |  |
+| `005` | Tùng | CHOICE `RAIN` | Gõ tường, mượn phòng 403 cái chậu. |  | `rel_403+=1; spirit-=5` | 008 |  | Cơ hội thứ hai với phòng 403 nếu đã nói "Nhà em bao việc!" |
+| `006` | Tùng (nghĩ) | THOUGHT | *Vở khô là được. Người ướt thì phơi.* |  |  | 013 |  |  |
+| `007` | Thẻ chữ | CARD | (Tờ công thức Lý nhòe dần thành một cái hồ.) |  |  | 013 |  | Nhắc lại "cửa sổ nhìn ra hồ" |
+| `008` | — | JUMP |  | `rel_403>=2` |  | 009 | 011 |  |
+| `009` | Linh | LINE | Cầm lấy! Bên này mới dột có ba chỗ. |  |  | 010 |  |  |
+| `010` | Tuấn | LINE | Nhà có bốn cái chậu, lời hơn! |  |  | 013 |  |  |
+| `011` | Linh | LINE | Nhà chị cũng bao việc! |  |  | 012 |  |  |
+| `012` | Thẻ chữ | CARD | (Cửa hé ra. Một cái chậu nhôm được đẩy sang.) |  |  | 013 |  |  |
+| `013` | Tùng (nghĩ) | THOUGHT | *Mưa thế này, lúa ở nhà gặt kịp chưa?* |  | `flag+=worried_rice` | D03_ROOM403_025 |  | Trả lại D00_OPENING_012-013: áp thấp, lúa chưa gặt |
+
 ### `T_CAL_FRI`: Xé lịch
 
 - **Kích hoạt:** Bấm để xé tờ lịch
@@ -854,10 +876,10 @@ Tổng: 72 cảnh, 518 dòng.
 
 | line_id | Người nói | Loại | Thoại | Điều kiện | Hiệu ứng | Tiếp | Nếu sai | Ghi chú |
 |---|---|---|---|---|---|---|---|---|
-| `001` | Thẻ chữ | CARD | THỨ BẢY. Giặt áo. Phơi. Mưa. Giặt lại. | `money>=30000` | `set:day=6; money-=30000; noodle_count+=1` | D04_PREP_001 | 002 |  |
-| `002` | Thẻ chữ | CARD | THỨ BẢY. Giặt áo. Phơi. Mưa. Giặt lại.<br>(Hết tiền. Ăn mì cả ngày. Ghi nợ cô Tư.) | `debt_cotu_meals<3` | `set:day=6; set:money=0; noodle_count+=1; spirit-=10; event:CAL_SHORTFALL` | D04_PREP_001 | 003 |  |
+| `001` | Thẻ chữ | CARD | THỨ BẢY. Giặt áo. Phơi. Mưa. Giặt lại. | `money>=30000` | `set:day=6; money-=30000; noodle_count+=1` | D04_SAT_001 | 002 |  |
+| `002` | Thẻ chữ | CARD | THỨ BẢY. Giặt áo. Phơi. Mưa. Giặt lại.<br>(Hết tiền. Ăn mì cả ngày. Ghi nợ cô Tư.) | `debt_cotu_meals<3` | `set:day=6; set:money=0; noodle_count+=1; spirit-=10; event:CAL_SHORTFALL` | D04_SAT_001 | 003 |  |
 | `003` | Thẻ chữ | CARD | THỨ BẢY. Giặt áo. Phơi. Mưa. Giặt lại.<br>(Hết tiền. Sổ cô Tư đã đủ ba bữa.) |  | `set:day=6; set:money=0; noodle_count+=1; spirit-=10` | 004 |  | Đã nợ đủ 3 bữa: réo tên thay cho ghi nợ |
-| `004` | Cô Tư | LINE | TÙNG! PHÒNG 404 NHÀ BÀ SÁU! NỢ CÔ BA BỮA RỒI ĐẤY NHÁ! |  | `spirit-=30; flag+=cotu_shouted` | D04_PREP_001 |  |  |
+| `004` | Cô Tư | LINE | TÙNG! PHÒNG 404 NHÀ BÀ SÁU! NỢ CÔ BA BỮA RỒI ĐẤY NHÁ! |  | `spirit-=30; flag+=cotu_shouted` | D04_SAT_001 |  |  |
 
 ### `D03_LO`: Hồi 3: Lò Thầy Chín
 
@@ -1025,7 +1047,18 @@ Tổng: 72 cảnh, 518 dòng.
 | `006` | Tùng | CHOICE `BABA` | Bán cho cháu thẻ A-Lô ạ. (5.000đ) | `day==7 && !flag:has_phone_card && money>=5000` | `money-=5000; flag+=has_phone_card` | 015 |  |  |
 | `007` | Tùng | CHOICE `BABA` | Bà ơi... cháu không đủ tiền mua thẻ. | `day==7 && !flag:has_phone_card && money<5000` |  | 016 |  |  |
 | `008` | Tùng | CHOICE `BABA` | Thôi cháu đi ạ. |  |  | 021 |  |  |
-| `009` | Bà Ba | LINE | Uống đi. Trà đá không chữa được thi trượt, nhưng chữa được nóng. |  |  | END |  |  |
+| `009` | Bà Ba | LINE | Uống đi. Trà đá không chữa được thi trượt, nhưng chữa được nóng. |  |  | 009a |  |  |
+| `009a` | — | JUMP |  | `day==7 && rel_baba>=3 && !flag:saw_first_page` | `flag+=saw_first_page` | 009b | END |  |
+| `009b` | Thẻ chữ | CARD | (Bà lật sổ về trang đầu. Giấy vàng, mực đã phai.) |  |  | 009c |  |  |
+| `009c` | Bà Ba | LINE | Đứa đầu tiên bà ghi đây. Năm 85. |  |  | 009d |  |  |
+| `009d` | Thẻ chữ | CARD | ("Hùng – 5 cốc." Chữ như gà bới.) |  |  | 009e |  | Bố Tùng tên Hùng. Game không nói thẳng, để người chơi tự nhận ra |
+| `009e` | Bà Ba | LINE | Thi trượt, nó về quê ngay trong đêm. Năm cốc trà, bà có đòi đâu. |  |  | 009f |  | Giống hệt Tí bỏ phòng 404 lúc nửa đêm |
+| `009f` | Tùng (nghĩ) | THOUGHT | *Chữ này... mình đang cầm một tờ trong túi.* |  |  | CG:HUNG |  |  |
+| `009g` | Tùng | CHOICE `HUNG` | Cháu trả hộ người này ạ. (5.000đ) | `money>=5000` | `money-=5000; rel_baba+=1; flag+=paid_hung_tea` | 009i |  |  |
+| `009h` | Tùng | CHOICE `HUNG` | Bà còn nhớ mặt người ta không ạ? |  | `spirit+=5` | 009k |  |  |
+| `009i` | Bà Ba | LINE | Ơ hay. Đợi hai chục năm mới có đứa trả. |  |  | 009j |  |  |
+| `009j` | Thẻ chữ | CARD | (Bà gạch. Nét bút run run.) |  |  | END |  |  |
+| `009k` | Bà Ba | LINE | Nhớ chứ. Hỏi đường cũng không chịu ngồi, y như cháu. |  |  | END |  |  |
 | `010` | Bà Ba | LINE | Cháu trả cho nó à? Cháu biết nó à? |  |  | 011 |  |  |
 | `011` | Tùng | LINE | Dạ. Cùng làng ạ. |  |  | 012 |  |  |
 | `012` | Bà Ba | LINE | Đứa nào nợ bà, bà ghi tên. Đứa nào đỗ về trả thì bà gạch. |  |  | 013 |  |  |
@@ -1145,9 +1178,30 @@ Tổng: 72 cảnh, 518 dòng.
 | `020` | Tuấn | LINE | Này chú em. Anh thi lại năm thứ hai. |  |  | 021 |  |  |
 | `021` | Tuấn | LINE | Ở nhà vẫn tưởng anh đang học năm nhất. Đừng nói với ai nhé. |  | `flag+=tuan_secret_revealed` | 022 |  |  |
 | `022` | Tùng (nghĩ) | THOUGHT | *Ai ở cái ngõ này cũng giấu nhà một chuyện.* |  |  | 023 |  |  |
-| `023` | Thẻ chữ | CARD | (Không có quạt. Nóng như nằm trong nồi.) | `flag:pawn_fan` |  | 025 | 024 |  |
-| `024` | Thẻ chữ | CARD | (Quạt con cóc kêu lọc cọc.) |  |  | 025 |  |  |
+| `023` | Thẻ chữ | CARD | (Không có quạt. Nóng như nằm trong nồi.) | `flag:pawn_fan` |  | D03_RAIN_001 | 024 |  |
+| `024` | Thẻ chữ | CARD | (Quạt con cóc kêu lọc cọc.) |  |  | D03_RAIN_001 |  |  |
 | `025` | Tùng (nghĩ) | THOUGHT | *Bố vay tiền. Tí nói dối. Chủ nhật mình nói gì?* |  | `quest:done:Q03_F_ROOM403; event:NIGHT` | T_CAL_FRI_001 |  |  |
+
+### `D04_SAT`: Tí sửa đài
+
+- **Kích hoạt:** Tự chạy chiều Thứ Bảy, nếu Tí đã kể chuyện thích sửa đài
+- **Địa điểm:** LOC_XOMTRO
+- **Quest:** `T_CAL_FRI_SAT`
+
+| line_id | Người nói | Loại | Thoại | Điều kiện | Hiệu ứng | Tiếp | Nếu sai | Ghi chú |
+|---|---|---|---|---|---|---|---|---|
+| `001` | — | JUMP |  | `flag:ti_dream_revealed` | `set:clock=16:00; goto:LOC_ROOM404` | 002 | D04_PREP_001 | Chỉ khi Tí đã kể chuyện thích sửa đài |
+| `002` | Thẻ chữ | CARD | (Chiều. Đài phòng 403 ngấm mưa, câm tịt. Tí sang phòng 404, tháo tung ra.) |  |  | 003 |  |  |
+| `003` | Tuấn | LINE | Nó sửa được thật không đấy? |  |  | 004 |  | Giọng vọng từ cửa |
+| `004` | Tí | LINE | Ẩm mối hàn thôi. Anh cứ đứng yên đấy. |  |  | 005 |  |  |
+| `005` | Thẻ chữ | CARD | (Rè... rè... Rồi nhạc.) |  | `flag+=ti_fixed_radio` | 006 |  |  |
+| `006` | Linh | LINE | Ơ! Nó hát lại rồi! |  |  | 007 |  |  |
+| `007` | Bà Sáu | LINE | Thằng Tiến đấy à?! Tiền điện của bà đâu?! |  |  | 008 |  | Giọng vọng từ sân |
+| `008` | Tí | LINE | Cháu sửa cái quạt phòng 405 trừ nợ, được không bà? |  |  | 009 |  | Quạt trần 405 kêu: lỗi người chơi soi ở Hồi 2 |
+| `009` | Bà Sáu | LINE | ...Quạt ấy kêu ba năm rồi. Sửa được thì bà xóa. |  |  | 010 |  |  |
+| `010` | Thẻ chữ | CARD | (Tuấn dúi cho Tí tờ hai chục. Tí cầm, nhìn mãi.) |  |  | 011 |  |  |
+| `011` | Tí | LINE | Lần đầu có người trả tiền cho tao. |  |  | 012 |  |  |
+| `012` | Tùng (nghĩ) | THOUGHT | *Chuyện này kể cho bác Bảy được đấy.* |  |  | D04_PREP_001 |  |  |
 
 ### `D04_PREP`: Hồi 4: Trước 60 giây
 
@@ -1201,6 +1255,7 @@ Tổng: 72 cảnh, 518 dòng.
 | `006` | Tùng | CHOICE `CALL1` | Phòng Tí nhìn ra tường bác ạ. Nó được 3 điểm Toán. | `flag:found_math_test && !flag:ti_will_call` | `honesty+=1; rel_ti-=3` | 012 |  |  |
 | `007` | Tùng | CHOICE `CALL1` | Phòng Tí nhìn ra tường bác ạ. | `!flag:found_math_test && !flag:ti_will_call` | `honesty+=1; rel_ti-=3` | 012 |  |  |
 | `008` | Tùng | CHOICE `CALL1` | Bác ơi, lát nữa Tí gọi cho bác. Nó có chuyện muốn nói. | `flag:ti_will_call` | `honesty+=1; rel_ti+=2` | 015 |  |  |
+| `008b` | Tùng | CHOICE `CALL1` | Tí sửa được đài bác ạ. Cả dãy trọ nghe nhờ nó. | `flag:ti_fixed_radio` | `honesty+=1; rel_ti+=1` | 016a |  |  |
 | `009` | — | JUMP |  | `flag:promised_cover_ti` | `rel_ti+=1` | 010 | 010 |  |
 | `010` | Ông Bảy | LINE | Thế chứ! Con nhà tôi mà lị! |  |  | 017 |  | 2s |
 | `011` | Ông Bảy | LINE | Gầy à? Học nhiều thì gầy. Để bác bảo bà nhà gửi ít ruốc. |  |  | 017 |  | 3s |
@@ -1209,6 +1264,8 @@ Tổng: 72 cảnh, 518 dòng.
 | `014` | Ông Bảy | LINE | ...Thế à. Ừ. Bác biết rồi. |  |  | 017 |  | 2s |
 | `015` | Ông Bảy | LINE | Nó gọi à? Có chuyện gì? |  |  | 016 |  | 2s |
 | `016` | Ông Bảy | LINE | ...Ừ. Bác chờ. |  |  | 017 |  | 2s |
+| `016a` | Ông Bảy | LINE | Sửa đài? Thằng Tí nhà bác á? |  |  | 016b |  |  |
+| `016b` | Ông Bảy | LINE | ...Cái đài nhà bác câm từ Tết. Chẳng ai nói với bác nó biết sửa. |  |  | 017 |  |  |
 | `017` | Ông Bảy | LINE | Bố mày bảo cuối vụ trả bác. Bác chẳng vội đâu. |  |  | 018 |  | 3s |
 | `018` | Ông Bảy | LINE | Mày học cho tử tế. Đây, mẹ mày đây. |  |  | 019 |  | 2s |
 | `019` | Mẹ | LINE | Tùng à? Con ăn uống thế nào? Hà Nội có mát không? |  |  | CG:CALL2 |  | 3s |
@@ -1229,6 +1286,7 @@ Tổng: 72 cảnh, 518 dòng.
 | `032` | Tùng | CHOICE `CALL3` | Con hơn hẳn nó bố ạ. |  | `flag+=called_lie_bo` | 035 |  | 8s; mặc định khi hết giờ |
 | `033` | Tùng | CHOICE `CALL3` | Con không biết bằng ai bố ạ. Con chỉ biết con đang cố. |  | `honesty+=1` | 037 |  |  |
 | `034` | Tùng | CHOICE `CALL3` | Bố vay tiền bác Bảy à bố? |  | `honesty+=1` | 038 |  |  |
+| `034b` | Tùng | CHOICE `CALL3` | Hôm nọ mưa, con nằm lo lúa nhà mình bố ạ. | `flag:worried_rice` | `honesty+=1; flag+=asked_rice` | 039c |  |  |
 | `035` | Bố | LINE | Thế à? Thế thì tốt... |  |  | 036 |  | 2s |
 | `036` | Thẻ chữ | CARD | (Tút, tút. Máy cắt.) |  |  | 044 |  | 2s |
 | `037` | Thẻ chữ | CARD | (Im lặng ba giây.) |  |  | 040 |  | 3s |
@@ -1236,6 +1294,9 @@ Tổng: 72 cảnh, 518 dòng.
 | `039` | Bố | LINE | Ừ. |  | `flag+=father_loan_admitted` | 039a |  | 2s |
 | `039a` | Bố | LINE | Năm 85 ông mày cũng vay cho bố đi thi. Bố trượt. |  |  | 039b |  | 3s |
 | `039b` | Bố | LINE | Nợ của bố. Mày cứ học. |  |  | 043 |  | 3s |
+| `039c` | Thẻ chữ | CARD | (Im lặng ba giây.) |  |  | 039d |  |  |
+| `039d` | Bố | LINE | ...Gặt kịp rồi. Ướt mất một sào thôi. |  |  | 039e |  |  |
+| `039e` | Bố | LINE | Mày... nằm chỗ có dột không? |  |  | 043 |  |  |
 | `040` | Bố | LINE | Năm 85 bố cũng lên thi. |  |  | 041 |  | 2s |
 | `041` | Bố | LINE | Bố trượt. |  |  | 042 |  | 2s |
 | `042` | Bố | LINE | Ở cái phòng còn bé hơn phòng mày. |  | `flag+=father_85_revealed` | 043 |  | 3s |
@@ -1298,8 +1359,9 @@ Tổng: 72 cảnh, 518 dòng.
 | `004` | Bà Ba | LINE | Cả cái thẻ lúc nãy nữa đấy. Bà ghi rồi. | `flag:baba_loan` |  | 005 |  |  |
 | `005` | Thẻ chữ | CARD | Thứ Hai. |  | `set:clock=09:00` | 006 |  |  |
 | `006` | Thẻ chữ | CARD | (Bà Ba mở sổ, viết dòng mới: "Tùng – đỗ thì về trả.") |  |  | 007 |  |  |
-| `007` | Thẻ chữ | CARD | (Bà gạch dòng "Tiến 404 – 12 cốc".) | `flag:paid_ti_tea` |  | 008 | 009 |  |
-| `008` | Bà Ba | LINE | Thằng Tiến coi như trả rồi. |  |  | 009 |  |  |
+| `007` | Thẻ chữ | CARD | (Bà gạch dòng "Tiến 404 – 12 cốc".) | `flag:paid_ti_tea` |  | 008 | 008a |  |
+| `008` | Bà Ba | LINE | Thằng Tiến coi như trả rồi. |  |  | 008a |  |  |
+| `008a` | Thẻ chữ | CARD | (Ở trang đầu, dòng "Hùng – 5 cốc" cũng đã gạch.) | `flag:paid_hung_tea` |  | 009 |  |  |
 | `009` | Tùng (nghĩ) | THOUGHT | *Sổ này bà ghi hai chục năm. Mình là dòng mới nhất.* |  |  | 010 |  |  |
 | `010` | Thẻ chữ | CARD | KẾT 3: CON NUÔI BÀ TRÀ ĐÁ<br>Danh hiệu: Con Nuôi Ngõ 199 |  | `flag+=ending_3; event:END_SCREEN` | END |  |  |
 
@@ -1322,7 +1384,9 @@ Tổng: 72 cảnh, 518 dòng.
 | `011` | Thẻ chữ | CARD | Thứ Hai. Còn ba tuần nữa thi. |  |  | 012 |  |  |
 | `012` | Tùng (nghĩ) | THOUGHT | *Năm 85 bố ở phòng còn bé hơn. Mình còn hơn bố một cái quạt.* | `flag:father_85_revealed && !flag:pawn_fan` |  | 012b |  |  |
 | `012b` | Tùng (nghĩ) | THOUGHT | *Năm 85 bố ở phòng còn bé hơn. Chắc cũng nóng thế này.* | `flag:father_85_revealed && flag:pawn_fan` |  | 012a |  | Quạt còn ở tiệm Chú Tám |
-| `012a` | Tùng (nghĩ) | THOUGHT | *Hai đời đi thi, hai lần đi vay.* | `flag:father_loan_admitted` |  | 013 |  |  |
+| `012a` | Tùng (nghĩ) | THOUGHT | *Hai đời đi thi, hai lần đi vay.* | `flag:father_loan_admitted` |  | 012c |  |  |
+| `012c` | Tùng (nghĩ) | THOUGHT | *Bố gặt kịp rồi. Giờ đến lượt mình.* | `flag:asked_rice` |  | 012d |  |  |
+| `012d` | Tùng (nghĩ) | THOUGHT | *Hùng, năm cốc. Bố đi vội quá, chưa kịp trả.* | `flag:saw_first_page && flag:father_85_revealed || flag:saw_first_page && flag:father_loan_admitted` |  | 013 |  |  |
 | `013` | Thẻ chữ | CARD | KẾT 1: THỦ KHOA VƯỢT KHÓ<br>Danh hiệu: Tấm Chiếu Đã Từng Trải |  | `flag+=ending_1; event:END_SCREEN` | END |  |  |
 
 ### `D05_E2`: Kết 2: Chiến Thần Mì 2 Tôm
