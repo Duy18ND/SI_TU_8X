@@ -70,6 +70,8 @@ namespace SiTu8X.UI
         private float _animProgress;
         private bool _dirty = true;
 
+        private DemoEndingUIController _ending;
+
         public bool IsOpen => _isOpen;
 
         private void Awake()
@@ -229,7 +231,15 @@ namespace SiTu8X.UI
         {
             if (MainAndPauseMenuController.IsAnyMenuOpen) return;
             if (inspectController != null && inspectController.IsOpen) return;
+            if (!_isOpen && IsEndingOpen()) return;
             SetOpen(!_isOpen);
+        }
+
+        // Closing the notebook hands control back to the player, which must not happen over the ending screen
+        private bool IsEndingOpen()
+        {
+            if (_ending == null) _ending = FindAnyObjectByType<DemoEndingUIController>();
+            return _ending != null && _ending.IsOpen;
         }
 
         private void HandleEscPressed(InputAction.CallbackContext _)

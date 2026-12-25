@@ -36,7 +36,10 @@
   - Hết đêm đầu, truyện tự sang Thứ Ba (`stopAfterFirstNight` ở `GameStateHost`: bật lên thì về bản demo cũ).
   - Sửa chỗ kẹt: nợ cô Tư đủ 3 bữa làm đứt chuỗi xé lịch. Thêm về phòng chiều Thứ Năm (`D03_HOME`), tự về lúc 20:45 (`D03_LATE`), mục tiêu Hồi 3–4, mua hoặc được cho mì.
   - Mới: `MiniGameDirector` (lò 60 giây, cầu dao 15 giây), `CallTimerView` (đồng hồ 60 giây), `WeekWorldDirector` (5 địa điểm, nạp thêm `LoThayChin_Temp`, Tí, Tuấn, Linh, xe đạp của Tí).
-  - **Kiểm chứng ngoài Unity:** `200/200` test bằng NUnit; biên dịch với DLL tham chiếu Unity 2021 và stub cho TMP, InputSystem, URP; mô phỏng 5 kiểu người chơi không kẹt, tới đủ 4 kết.
+  - Thêm cho các kết: mâm cơm, tháp vỏ mì, bằng khen (`EndingPropsDirector`); giấy của bố, trang sổ Bà Ba hiện to (`PaperCardView`, ảnh vẽ bằng `Tools/gen_papers.py`); 6 âm thanh Hồi 3–4.
+  - Sửa lỗi lộ truyện: sổ Bà Ba, giấy cầu dao và chữ soi thư không còn nói Tiến là Tí ngay Thứ Hai; bỏ nốt tên "Huấn" trên trang sổ.
+  - Sửa: mở Sổ Tay ở màn kết không còn mở khóa nhân vật; mini-game dừng khi đang soi giấy.
+  - **Kiểm chứng ngoài Unity:** `217/217` test bằng NUnit; biên dịch với DLL tham chiếu Unity 2021 và stub cho TMP, InputSystem, URP; mô phỏng 5 kiểu người chơi không kẹt, tới đủ 4 kết.
   - **CHƯA KIỂM:** chưa mở Unity 6, chưa Play Mode, chưa build `.exe`. Cần nhìn: bố cục 2 mini-game, nạp lớp học, dáng Tí ngồi ghế, ngắm xe đạp qua cửa tiệm Chú Tám.
 - **`MODEL_PROMPTS` §3 biểu cảm Tí (`2/3` xong, Gemini Neon High, 22/12 18:54, `0` credit Meshy):** Đã sinh, tự kiểm đạt 100% (`1024×1024` RGB PNG, khớp mặt/tóc/áo `char_ti_tpose.png`, nền `#FFFFFF`) và lưu vào `Quarantine_Raw/Refs/T30_Characters_Batch2/`: `char_ti_expr_frightened.png`, `char_ti_expr_crying.png`. Tạm dừng trước `char_ti_expr_relieved` + `7` đồ Hồi 3–4 (§7) do Nano Banana chạm `HTTP 429` (reset sau `~4h43m`, khoảng `~23:36` ngày `22/12`).
 - **`MODEL_PROMPTS` §3 — Hoàn tất `14/14` ảnh T-pose nhân vật phụ (Gemini Neon High, 22/12 18:47, `0` credit Meshy):** Đã sinh nốt `12/14` ảnh (`char_ti_tpose`, `char_danem_tpose`, `char_reviewer_tpose`, `char_chutich_tpose`, `char_402_tpose`, `char_congtu_tpose`, `char_svnam_tpose`, `char_svnu_tpose`, `char_xichlo_tpose`, `char_dicho_tpose`, `char_betrai_tpose`, `char_begai_tpose`), tự kiểm thị giác 100% đạt chuẩn (`1024×1024` RGB PNG, nền `#FFFFFF` `min_corner_rgb >= 252`, đúng T-pose ngang đồng bộ bộ gốc, không bóng/chữ/logo), lưu vào `Quarantine_Raw/Refs/T30_Characters_Batch2/` và ghép bảng tổng duyệt `T30_Batch2_14of14_Sheet.png` (`1800×2128`). Khóa sổ đủ **`41/41` ảnh ref 2D** toàn game (`6` chính + `14` phụ + `21` đồ vật/xe).
@@ -68,6 +71,15 @@
 - **Tự soát lại `TM8`/`TM9` (Claude, 19/12):** sửa 2 lỗi: sang ngày mới ánh sáng không còn tua ngược (`DaylightCurve.Follow`); sau khi mở lọ muối vừng đêm đầu thì xe không quẹt nữa (`SurvivalRules.IsClosingBeat`). `136/136` EditMode PASSED trên bản sao dự án (Editor thật đang ở Play Mode nên chưa chạy lại ở đó).
 - **Chưa kiểm:** chưa có người chơi thử. Bản sao điều khiển nhân vật bằng script, không qua bàn phím. Hồi 3, Hồi 4 và 4 kết **chưa chơi tới được trong game** (hết Thứ Hai là màn kết demo, `LoThayChin_Temp` chưa nối), nên phần đó chỉ kiểm bằng test chạy thoại trên CSV thật.
 - **`TM2`–`TM7` (Gemini Carbon, 18/12):** builder `TempMapNghiaTanBuilder.cs`, `TempCharacterAndPropStyler.cs`; ảnh `Screenshots/temp_01..10_*.png`.
+
+## Tài nguyên còn thiếu (rà 25/12)
+| Thiếu | Số lượng | Hiện game dùng gì | Cần gì |
+|---|---|---|---|
+| Model 3D nhân vật, đồ vật (`T30`, `T31`) | `20` nhân vật, `21` đồ vật, thêm `7` đồ Hồi 3–4 | Khối tạm | Meshy Pro (Free chặn tải file) |
+| Ảnh tham chiếu 2D | `8` (1 biểu cảm Tí, 7 đồ Hồi 3–4) | Chưa có | Gemini / Nano Banana |
+| Giọng đọc | `46` dòng (mở màn `19`, cuộc gọi `22`, Kết 4 `5`) | Tiếng gõ chữ | Người đọc. Bỏ file vào `Assets/Resources/Voice/<voice_file>.wav`, code tự phát |
+| Sao lưu ảnh tham chiếu | `Quarantine_Raw/` không nằm trong git | Chỉ có trên máy Dev | Chép sang ổ khác hoặc Drive |
+| Kiểm chứng lịch sử | chuyển tiền bưu điện, cần CMT khi thi (2004) | Ghi chú trong `D05_E4` | Dev tra cứu |
 
 ## Next Task (Start Here)
 0. **Dev, nhánh `claude/hoi3-4-data-fixes`:** mở Unity, chạy EditMode test, chơi từ đêm đầu tới một kết (menu build `.exe` đã gồm cảnh lò). Ổn thì gộp vào `feat/tm1-tm9-nghia-tan`.

@@ -100,6 +100,8 @@ namespace SiTu8X.UI
 
         private void Update()
         {
+            if (_isOpen) HoldPlayer();
+
             float target = _isOpen ? 1f : 0f;
             if (!Mathf.Approximately(_animProgress, target))
             {
@@ -111,6 +113,18 @@ namespace SiTu8X.UI
                     endingRoot.SetActive(false);
                 }
             }
+        }
+
+        // The dialogue UI also reacts to the end of the last scene, in no fixed order, and unlocks the player
+        private void HoldPlayer()
+        {
+            if (MainAndPauseMenuController.IsAnyMenuOpen || playerController == null) return;
+            if (playerController.IsMovementLocked && Cursor.lockState == CursorLockMode.None) return;
+
+            playerController.IsMovementLocked = true;
+            playerController.SetCursorLocked(false);
+            if (interactionRaycaster != null) interactionRaycaster.IsInteractionLocked = true;
+            if (hudController != null) hudController.SetCrosshairVisible(false);
         }
 
         public void ShowImmediate()

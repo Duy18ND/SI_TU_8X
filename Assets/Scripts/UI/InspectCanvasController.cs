@@ -138,7 +138,7 @@ namespace SiTu8X.UI
                         "\"Bố mẹ ơi, trên Hà Nội phòng con mát lắm,\n" +
                         "cửa sổ nhìn thẳng ra hồ, tối nào con cũng học đến 12 giờ đêm...\n" +
                         "(Dòng dưới gạch xóa nhòe mực) Con xin lỗi bố...\"",
-                        "Bản dịch chữ in: Thư viết dở của Tí gửi bố mẹ — nửa trên chép y nguyên lời khoe 'cửa sổ nhìn ra hồ, học đến 12h đêm', nửa dưới gạch xóa dở câu 'Con xin lỗi bố...'.",
+                        "Bản dịch chữ in: Thư viết dở của người ở trước gửi bố mẹ — nửa trên chép y nguyên lời khoe 'cửa sổ nhìn ra hồ, học đến 12h đêm', nửa dưới gạch xóa dở câu 'Con xin lỗi bố...'.",
                         isHandwritten: true,
                         new Color32(0xF4, 0xEB, 0xD9, 0xFF))
                 },
@@ -148,7 +148,7 @@ namespace SiTu8X.UI
                         "doc_baba_ledger",
                         "SỔ GHI NỢ TRÀ ĐÁ · BÀ BA",
                         "Trang sổ nợ ghi tên Tiến (phòng 404)",
-                        "Tiến (Phòng 404 — con bác Bảy): 12 cốc trà đá (12.000đ)\n" +
+                        "Tiến (Phòng 404): 12 cốc trà đá (12.000đ)\n" +
                         "Ghi chú: Hay ngồi thẫn thờ một mình, bỏ phòng đi đâu không nói một câu!",
                         "Bản dịch chữ in: Sổ nợ 20 năm của Bà Ba — Tiến (phòng 404) nợ 12 cốc trà đá (12.000đ), hay ngồi thẫn thờ rồi bỏ phòng không báo.",
                         isHandwritten: true,
@@ -159,10 +159,10 @@ namespace SiTu8X.UI
                     new DocumentContent(
                         "doc_breaker_note",
                         "GIẤY DÁN CẠNH BẾP LÒ XO · PHÒNG 404",
-                        "Giấy nhắc cầu dao của Tí",
+                        "Giấy nhắc cầu dao của người ở trước",
                         "CHÚ Ý CẦU DAO PHÒNG 404!\n" +
                         "Phải rút quạt con cóc ra trước khi cắm bếp lò xo, kẻo nhảy cầu dao Bà Sáu cắt điện!",
-                        "Bản dịch chữ in: Tí viết giấy nhắc phải rút quạt con cóc ra trước khi cắm bếp lò xo, nếu cắm cùng lúc sẽ nhảy cầu dao cả dãy.",
+                        "Bản dịch chữ in: Tiến viết giấy nhắc phải rút quạt con cóc ra trước khi cắm bếp lò xo, nếu cắm cùng lúc sẽ nhảy cầu dao cả dãy.",
                         isHandwritten: true,
                         new Color32(0xF4, 0xEC, 0xD6, 0xFF))
                 },

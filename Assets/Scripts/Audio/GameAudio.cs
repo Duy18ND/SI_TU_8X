@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using SiTu8X.Core;
 using SiTu8X.Narrative;
 using SiTu8X.Player;
@@ -32,12 +33,16 @@ namespace SiTu8X.Audio
         private const float StepLength = 1.9f;
         private const float WallCutoff = 900f;
 
+        // WeekWorldDirector parks Lò Thầy Chín at x = 500: no street outside its walls
+        private const float ClassroomMinX = 400f;
+
         // Behind the wall Room 403 shares with Room 404
         private static readonly Vector3 Room403 = new Vector3(8.6f, 1.2f, 102.6f);
 
         private static readonly string[] SfxFiles =
             { "blip", "bell", "horn_scooter", "horn_bus", "thud", "page", "coin", "news" };
         private static readonly float[] SfxVolumes = { 0.22f, 0.5f, 0.45f, 0.5f, 0.7f, 0.5f, 0.45f, 0.4f };
+        private const float StorySoundVolume = 0.8f;
 
         private static GameAudio _instance;
 
@@ -45,8 +50,12 @@ namespace SiTu8X.Audio
         private readonly AudioClip[] _steps = new AudioClip[4];
         private readonly AudioSource[] _beds = new AudioSource[6];
         private readonly AmbientFader _fader = new AmbientFader(6);
+        private readonly Dictionary<string, AudioClip> _storyClips = new Dictionary<string, AudioClip>();
+        // Recorded voice lines by file name; a null entry remembers that no recording exists (no repeated lookups)
+        private readonly Dictionary<string, AudioClip> _voiceClips = new Dictionary<string, AudioClip>();
 
         private GameStateHost _host;
+        private DialogueRunner _runner;
         private FirstPersonController _player;
         private AudioSource _cicada;
         private AudioSource _night;
@@ -56,6 +65,7 @@ namespace SiTu8X.Audio
         private AudioSource _neighbours;
         private AudioSource _oneShot;
         private AudioSource _voice;
+        private AudioSource _recorded;
         private AudioSource _street;
         private Bounds _room404;
         private bool _hasRoom404;
@@ -70,10 +80,11 @@ namespace SiTu8X.Audio
             _instance._oneShot.PlayOneShot(_instance._sfx[(int)sfx], SfxVolumes[(int)sfx]);
         }
 
-        /// <summary>Typing blip of a speaker.</summary>
+        /// <summary>Typing blip of a speaker. Silent while a recorded line of the same slot is speaking.</summary>
         public static void PlayVoice(string speakerId)
         {
             if (_instance == null) return;
+            if (_instance._recorded.isPlaying) return;
             _instance._voice.pitch = VoicePitch.For(speakerId) * Random.Range(0.97f, 1.03f);
             _instance._voice.PlayOneShot(_instance._sfx[(int)Sfx.Blip], SfxVolumes[(int)Sfx.Blip]);
         }
@@ -89,12 +100,14 @@ namespace SiTu8X.Audio
         public void Initialize(GameStateHost host)
         {
             _host = host;
+            _runner = host.Runner;
             _player = FindAnyObjectByType<FirstPersonController>();
             _instance = this;
             AudioListener.pause = false;
 
             for (int i = 0; i < SfxFiles.Length; i++) _sfx[i] = LoadClip(SfxFiles[i]);
             for (int i = 0; i < _steps.Length; i++) _steps[i] = LoadClip("step_" + (i + 1));
+            foreach (string sound in StorySounds.Names) _storyClips[sound] = LoadClip(sound);
 
             _cicada = CreateLoop("amb_cicada");
             _night = CreateLoop("amb_night");
@@ -116,6 +129,7 @@ namespace SiTu8X.Audio
 
             _oneShot = CreateSource("OneShot");
             _voice = CreateSource("Voice");
+            _recorded = CreateSource("RecordedVoice");
             _street = CreateSource("Street");
             MakeSpatial(_street, 4f, 40f);
 
@@ -129,6 +143,8 @@ namespace SiTu8X.Audio
             _lastMoney = host.State.GetInt(GameState.Money);
             host.State.OnChanged += HandleStateChanged;
             host.OnWorldReset += HandleWorldReset;
+            _runner.OnLineShown += HandleLineShown;
+            _runner.OnSceneEnded += HandleSceneEnded;
         }
 
         private void OnDestroy()
@@ -137,6 +153,11 @@ namespace SiTu8X.Audio
             {
                 _host.State.OnChanged -= HandleStateChanged;
                 _host.OnWorldReset -= HandleWorldReset;
+            }
+            if (_runner != null)
+            {
+                _runner.OnLineShown -= HandleLineShown;
+                _runner.OnSceneEnded -= HandleSceneEnded;
             }
             if (_instance == this) _instance = null;
             AudioListener.pause = false;
@@ -152,11 +173,12 @@ namespace SiTu8X.Audio
             Vector3 position = _player.transform.position;
             int clock = state.GetInt(GameState.Clock);
             bool inOpening = _host.Runner.IsRunning && _host.Runner.CurrentSceneId == GameStateHost.OpeningSceneId;
-            SoundMix mix = inOpening ? SoundMix.Opening : SoundMix.At(clock, position.z, IsInRoom404(position));
+            bool inClass = position.x > ClassroomMinX;
+            SoundMix mix = inOpening ? SoundMix.Opening : SoundMix.At(clock, position.z, inClass || IsInRoom404(position));
 
             Fade(0, mix.Cicada * CicadaVolume);
             Fade(1, mix.Night * NightVolume);
-            Fade(2, mix.City * CityVolume);
+            Fade(2, inClass ? 0f : mix.City * CityVolume);
             Fade(3, !inOpening && state.HasItem("item_fan") ? FanVolume : 0f);
 
             bool neighboursAwake = !inOpening && SoundMix.AreNeighboursAwake(clock);
@@ -183,6 +205,41 @@ namespace SiTu8X.Audio
             _oneShot.PlayOneShot(_steps[_lastStep], Random.Range(0.28f, 0.36f));
         }
 
+        private void HandleLineShown(DialogueLine line, string text)
+        {
+            // The next line replaces whatever recorded voice was still speaking
+            _recorded.Stop();
+
+            if (StorySounds.TryGetSound(line.LineId, out string sound) &&
+                _storyClips.TryGetValue(sound, out AudioClip clip) && clip != null)
+            {
+                _oneShot.PlayOneShot(clip, StorySoundVolume);
+            }
+
+            if (!string.IsNullOrEmpty(line.VoiceFile))
+            {
+                AudioClip voice = LoadVoiceClip(line.VoiceFile);
+                if (voice != null)
+                {
+                    _recorded.clip = voice;
+                    _recorded.Play();
+                }
+            }
+        }
+
+        private void HandleSceneEnded(string sceneId) => _recorded.Stop();
+
+        private AudioClip LoadVoiceClip(string file)
+        {
+            if (!_voiceClips.TryGetValue(file, out AudioClip clip))
+            {
+                // Recordings are optional and not all written yet: a missing one is not an error
+                clip = Resources.Load<AudioClip>("Voice/" + file);
+                _voiceClips[file] = clip;
+            }
+            return clip;
+        }
+
         private void HandleStateChanged(string id)
         {
             // "*" is a whole-state reset: the wallet is being set up for a new game, nobody is paying
@@ -204,6 +261,7 @@ namespace SiTu8X.Audio
             AudioListener.pause = false;
             _oneShot.Stop();
             _voice.Stop();
+            _recorded.Stop();
             _street.Stop();
 
             _fader.Silence();

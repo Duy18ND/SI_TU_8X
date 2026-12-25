@@ -36,6 +36,7 @@ namespace SiTu8X.UI
         private InteractionRaycaster _raycaster;
         private InGameHudController _hud;
         private NotebookUIController _notebook;
+        private InspectCanvasController _inspect;
 
         private Kind _kind;
         private LoMiniGame _lo;
@@ -144,6 +145,9 @@ namespace SiTu8X.UI
 
             if (_canvas == null) Open();
             _canvas.SetActive(true);
+
+            // A paper opened from the notebook needs the cursor: wait until it is closed
+            if (_inspect != null && _inspect.IsOpen) return;
             Hold();
 
             // The notebook draws over the game, so the clock waits for it.
@@ -236,6 +240,7 @@ namespace SiTu8X.UI
             if (_raycaster == null) _raycaster = FindAnyObjectByType<InteractionRaycaster>();
             if (_hud == null) _hud = FindAnyObjectByType<InGameHudController>();
             if (_notebook == null) _notebook = FindAnyObjectByType<NotebookUIController>();
+            if (_inspect == null) _inspect = FindAnyObjectByType<InspectCanvasController>();
             if (_font == null) _font = RuntimeUi.FindSceneFont();
 
             _canvas = RuntimeUi.CreateCanvas("MiniGameCanvas", transform, 35);

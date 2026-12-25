@@ -383,8 +383,9 @@ namespace SiTu8X.UI
             if (cardPanelRoot != null) cardPanelRoot.SetActive(true);
             if (cardBackgroundImage != null)
             {
-                bool isOpening = line != null && line.SceneId == GameStateHost.OpeningSceneId;
-                cardBackgroundImage.color = isOpening
+                bool isSeeThrough = line != null &&
+                    (line.SceneId == GameStateHost.OpeningSceneId || CardArt.ShowsScene(line.LineId));
+                cardBackgroundImage.color = isSeeThrough
                     ? new Color32(0x0E, 0x0C, 0x0A, 0x8C) // 55% over opening storyboard (UNITY_UI_DESIGN §5.3)
                     : new Color32(0x0E, 0x0C, 0x0A, 0xF0);
             }

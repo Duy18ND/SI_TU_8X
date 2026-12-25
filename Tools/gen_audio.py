@@ -1,5 +1,6 @@
 """Synthesises every sound of the demo from scratch (numpy only): no samples, no third-party recordings.
-Usage: python Tools/gen_audio.py Assets/Resources/Audio
+Usage: python Tools/gen_audio.py Assets/Resources/Audio [name ...]
+Give names to generate only those files; the full run regenerates everything.
 """
 import os
 import sys
@@ -248,8 +249,95 @@ def coin():
     return paper / np.max(np.abs(paper)) * 0.6 + 0.35 * ping
 
 
+# ---------- Story sounds (each with its own seeded rng, so the files above never change) ----------
+
+def edges(t, sec, attack=0.002, release=0.03):
+    """Click-free start and end: every story sound begins and finishes at silence."""
+    return np.minimum(1, t / attack) * np.clip((sec - t) / release, 0, 1)
+
+
+def phone_band(x):
+    """Telephone line: roughly 200 Hz to 3.4 kHz."""
+    return lowpass(x, 3400) - lowpass(x, 200)
+
+
+def breaker_off():
+    """Breaker lever clunk, then the mains hum of the room dying away."""
+    sec = 1.8
+    n = int(SR * sec)
+    t = np.arange(n) / SR
+    r = np.random.default_rng(401)
+    click = lowpass(r.normal(0, 1, n), 2500) * np.exp(-t / 0.006)
+    click /= np.max(np.abs(click))
+    thunk = np.sin(2 * np.pi * (110 - 50 * np.minimum(t, 0.1) / 0.1) * t) * np.exp(-t / 0.04)
+    hum_env = np.exp(-np.maximum(0, t - 0.03) / 0.4)
+    hum = sum(a * np.sin(2 * np.pi * 50 * k * t) for k, a in [(1, 1.0), (2, 0.4), (3, 0.15)]) * hum_env * 0.5
+    return (0.9 * click + 0.8 * thunk + hum) * edges(t, sec, release=0.05)
+
+
+def breaker_on():
+    """Sharp clack of the breaker going home, then the hum swelling back in."""
+    sec = 1.6
+    n = int(SR * sec)
+    t = np.arange(n) / SR
+    r = np.random.default_rng(402)
+    x = r.normal(0, 1, n)
+    clack = (x - lowpass(x, 2500)) * np.minimum(1, t / 0.004) * np.exp(-t / 0.012)
+    clack /= np.max(np.abs(clack))
+    ping = (np.sin(2 * np.pi * 2200 * t) + 0.5 * np.sin(2 * np.pi * 3300 * t)) * np.exp(-t / 0.02)
+    hum_env = np.clip((t - 0.1) / 0.35, 0, 1)
+    hum = sum(a * np.sin(2 * np.pi * 50 * k * t) for k, a in [(1, 1.0), (2, 0.4), (3, 0.15)]) * hum_env * 0.5
+    return (0.9 * clack + 0.5 * ping + hum) * edges(t, sec, release=0.06)
+
+
+def phone_ring():
+    """Vietnamese ringback: one second of 425 Hz through the telephone band."""
+    sec = 1.0
+    t = t_axis(sec)
+    tone = np.sin(2 * np.pi * 425 * t) + 0.12 * np.sin(2 * np.pi * 850 * t)
+    return phone_band(tone * edges(t, sec, attack=0.02, release=0.05))
+
+
+def phone_cut():
+    """Two busy beeps (tút, tút) at 425 Hz after the line is cut."""
+    sec = 1.0
+    t = t_axis(sec)
+    gate = np.zeros(t.size)
+    for start in (0.0, 0.5):
+        gate += np.clip((t - start) / 0.008, 0, 1) * np.clip((start + 0.3 - t) / 0.01, 0, 1) * (t >= start) * (t < start + 0.3)
+    return phone_band(np.sin(2 * np.pi * 425 * t) * gate)
+
+
+def calendar_tear():
+    """Paper tear: broadband ragged crackle that rises fast and rips out over half a second."""
+    sec = 0.7
+    n = int(SR * sec)
+    t = np.arange(n) / SR
+    r = np.random.default_rng(404)
+    white = r.normal(0, 1, n)
+    grit = np.abs(lowpass(r.normal(0, 1, n), 90))
+    grit /= np.max(grit)
+    hiss = white - lowpass(white, 1500)
+    rip = np.minimum(1, t / 0.04) * np.exp(-np.maximum(0, t - 0.45) / 0.12)
+    return hiss * (0.25 + 0.75 * grit) * rip * edges(t, sec, release=0.05)
+
+
+def loudspeaker():
+    """Tin school loudspeaker: clipped, narrow horn tone with short crackles."""
+    sec = 1.3
+    n = int(SR * sec)
+    t = np.arange(n) / SR
+    r = np.random.default_rng(405)
+    tone = np.tanh(2.2 * (np.sin(2 * np.pi * 780 * t) + 0.35 * np.sin(2 * np.pi * 1560 * t)))
+    tone *= 0.6 + 0.4 * np.abs(np.sin(2 * np.pi * 6 * t))
+    crackle = lowpass((r.random(n) < 0.003).astype(float) * r.normal(0, 1, n), 4000)
+    x = (tone + 1.2 * crackle) * edges(t, sec, attack=0.01, release=0.08)
+    return lowpass(x, 2600) - lowpass(x, 300)
+
+
 def main():
     folder = sys.argv[1]
+    only = set(sys.argv[2:])  # optional: generate just these names, e.g. the story sounds
     os.makedirs(folder, exist_ok=True)
     for name, make, peak in [
         ("amb_cicada", cicada, 0.5), ("amb_night", night, 0.5), ("amb_city", city, 0.6), ("fan", fan, 0.6),
@@ -257,7 +345,11 @@ def main():
         ("bell", bell, 0.6), ("horn_scooter", lambda: horn((523, 659), [(0, .14), (.2, .5)], .6), 0.6),
         ("horn_bus", lambda: horn((233, 294), [(0, .75)], .85), 0.7), ("thud", thud, 0.8), ("page", page, 0.5), ("coin", coin, 0.5),
         ("step_1", lambda: step(1), 0.5), ("step_2", lambda: step(2), 0.5), ("step_3", lambda: step(3), 0.5), ("step_4", lambda: step(4), 0.5),
+        ("breaker_off", breaker_off, 0.6), ("breaker_on", breaker_on, 0.6), ("phone_ring", phone_ring, 0.5),
+        ("phone_cut", phone_cut, 0.5), ("calendar_tear", calendar_tear, 0.5), ("loudspeaker", loudspeaker, 0.6),
     ]:
+        if only and name not in only:
+            continue
         save(folder, name, make(), peak)
 
 
