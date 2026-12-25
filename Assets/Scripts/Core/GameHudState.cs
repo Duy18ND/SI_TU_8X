@@ -16,6 +16,9 @@ namespace SiTu8X.Core
         public readonly bool ShowDeadline;
         public readonly string ObjectiveText;
 
+        /// <summary>False while the Ca-Si-Ô watch sits in Chú Tám's drawer.</summary>
+        public readonly bool ShowClock;
+
         public HudStateSnapshot(
             int money,
             int hunger,
@@ -23,8 +26,10 @@ namespace SiTu8X.Core
             int clockMinutes,
             int deadlineMinutes,
             bool showDeadline,
-            string objectiveText)
+            string objectiveText,
+            bool showClock = true)
         {
+            ShowClock = showClock;
             Money = money;
             Hunger = hunger;
             Spirit = spirit;
@@ -42,6 +47,7 @@ namespace SiTu8X.Core
     public sealed class GameHudState : IDisposable
     {
         private const string ReachedXomTroFlag = "reached_xomtro";
+        private const string PawnWatchFlag = "pawn_watch";
 
         public event Action<HudStateSnapshot> OnChanged;
 
@@ -73,7 +79,12 @@ namespace SiTu8X.Core
             _state.GetInt(GameState.Clock),
             _deadlineMinutes,
             !_hasDeadlineFlag || !_state.GetFlag(ReachedXomTroFlag),
-            ResolveObjectiveText());
+            ResolveObjectiveText(),
+            !IsWatchPawned(_state));
+
+        /// <summary>No watch, no time: used by the HUD and the notebook header.</summary>
+        public static bool IsWatchPawned(GameState state) =>
+            state.Database.IsFlag(PawnWatchFlag) && state.GetFlag(PawnWatchFlag);
 
         public void AddMoney(int delta) => _state.AddInt(GameState.Money, delta);
         public void AddHunger(int delta) => _state.AddInt(GameState.Hunger, delta);
@@ -126,6 +137,7 @@ namespace SiTu8X.Core
                 case GameState.Spirit:
                 case GameState.Clock:
                 case "flag:" + ReachedXomTroFlag:
+                case "flag:" + PawnWatchFlag:
                     OnChanged?.Invoke(Snapshot);
                     break;
             }

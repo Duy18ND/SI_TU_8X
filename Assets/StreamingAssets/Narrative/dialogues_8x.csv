@@ -205,17 +205,29 @@ D02_NIGHT_BED_009,D02_NIGHT_BED,TUNG_THOUGHT,THOUGHT,Bụng còn rỗng. Kiếm 
 D02_NIGHT_BED_010,D02_NIGHT_BED,TUNG_THOUGHT,THOUGHT,Còn lọ muối vừng mẹ gói chưa mở. Mở ra xem đã.,,,END,,,,,,,
 T_CAL_TUE_001,T_CAL_TUE,NARRATOR,CARD,THỨ BA. Ngày đầu đi lò. Đến lúc 5h15. Thầy đến lúc 7h.,money>=30000,set:day=2; money-=30000; noodle_count+=1,T_CAL_WED_001,T_CAL_TUE_002,,,,,,
 T_CAL_TUE_002,T_CAL_TUE,NARRATOR,CARD,"THỨ BA. Ngày đầu đi lò. Đến lúc 5h15. Thầy đến lúc 7h.
-(Hết tiền. Ăn mì cả ngày. Ghi nợ cô Tư.)",,set:day=2; set:money=0; noodle_count+=1; spirit-=10; event:CAL_SHORTFALL,T_CAL_WED_001,,,,,,,
+(Hết tiền. Ăn mì cả ngày. Ghi nợ cô Tư.)",debt_cotu_meals<3,set:day=2; set:money=0; noodle_count+=1; spirit-=10; event:CAL_SHORTFALL,T_CAL_WED_001,T_CAL_TUE_003,,,,,,
+T_CAL_TUE_003,T_CAL_TUE,NARRATOR,CARD,"THỨ BA. Ngày đầu đi lò. Đến lúc 5h15. Thầy đến lúc 7h.
+(Hết tiền. Sổ cô Tư đã đủ ba bữa.)",,set:day=2; set:money=0; noodle_count+=1; spirit-=10,T_CAL_TUE_004,,,,,,,Đã nợ đủ 3 bữa: réo tên thay cho ghi nợ
+T_CAL_TUE_004,T_CAL_TUE,CO_TU,LINE,TÙNG! PHÒNG 404 NHÀ BÀ SÁU! NỢ CÔ BA BỮA RỒI ĐẤY NHÁ!,,spirit-=30; flag+=cotu_shouted,T_CAL_WED_001,,,,,,,
 T_CAL_WED_001,T_CAL_WED,NARRATOR,CARD,THỨ TƯ. Ăn mì lần thứ ba. Bắt đầu thấy mì có vị.,money>=30000,set:day=3; money-=30000; noodle_count+=1,D03_LO_001,T_CAL_WED_002,,,,,,
 T_CAL_WED_002,T_CAL_WED,NARRATOR,CARD,"THỨ TƯ. Ăn mì lần thứ ba. Bắt đầu thấy mì có vị.
-(Hết tiền. Ăn mì cả ngày. Ghi nợ cô Tư.)",,set:day=3; set:money=0; noodle_count+=1; spirit-=10; event:CAL_SHORTFALL,D03_LO_001,,,,,,,
+(Hết tiền. Ăn mì cả ngày. Ghi nợ cô Tư.)",debt_cotu_meals<3,set:day=3; set:money=0; noodle_count+=1; spirit-=10; event:CAL_SHORTFALL,D03_LO_001,T_CAL_WED_003,,,,,,
+T_CAL_WED_003,T_CAL_WED,NARRATOR,CARD,"THỨ TƯ. Ăn mì lần thứ ba. Bắt đầu thấy mì có vị.
+(Hết tiền. Sổ cô Tư đã đủ ba bữa.)",,set:day=3; set:money=0; noodle_count+=1; spirit-=10,T_CAL_WED_004,,,,,,,Đã nợ đủ 3 bữa: réo tên thay cho ghi nợ
+T_CAL_WED_004,T_CAL_WED,CO_TU,LINE,TÙNG! PHÒNG 404 NHÀ BÀ SÁU! NỢ CÔ BA BỮA RỒI ĐẤY NHÁ!,,spirit-=30; flag+=cotu_shouted,D03_LO_001,,,,,,,
 T_CAL_FRI_001,T_CAL_FRI,NARRATOR,CARD,THỨ SÁU. Phòng 403 làm lành. Lần thứ năm.,money>=30000,set:day=5; money-=30000; noodle_count+=1,T_CAL_SAT_001,T_CAL_FRI_002,,,,,,
 T_CAL_FRI_002,T_CAL_FRI,NARRATOR,CARD,"THỨ SÁU. Phòng 403 làm lành. Lần thứ năm.
-(Hết tiền. Ăn mì cả ngày. Ghi nợ cô Tư.)",,set:day=5; set:money=0; noodle_count+=1; spirit-=10; event:CAL_SHORTFALL,T_CAL_SAT_001,,,,,,,
+(Hết tiền. Ăn mì cả ngày. Ghi nợ cô Tư.)",debt_cotu_meals<3,set:day=5; set:money=0; noodle_count+=1; spirit-=10; event:CAL_SHORTFALL,T_CAL_SAT_001,T_CAL_FRI_003,,,,,,
+T_CAL_FRI_003,T_CAL_FRI,NARRATOR,CARD,"THỨ SÁU. Phòng 403 làm lành. Lần thứ năm.
+(Hết tiền. Sổ cô Tư đã đủ ba bữa.)",,set:day=5; set:money=0; noodle_count+=1; spirit-=10,T_CAL_FRI_004,,,,,,,Đã nợ đủ 3 bữa: réo tên thay cho ghi nợ
+T_CAL_FRI_004,T_CAL_FRI,CO_TU,LINE,TÙNG! PHÒNG 404 NHÀ BÀ SÁU! NỢ CÔ BA BỮA RỒI ĐẤY NHÁ!,,spirit-=30; flag+=cotu_shouted,T_CAL_SAT_001,,,,,,,
 T_CAL_SAT_001,T_CAL_SAT,NARRATOR,CARD,THỨ BẢY. Giặt áo. Phơi. Mưa. Giặt lại.,money>=30000,set:day=6; money-=30000; noodle_count+=1,D04_PREP_001,T_CAL_SAT_002,,,,,,
 T_CAL_SAT_002,T_CAL_SAT,NARRATOR,CARD,"THỨ BẢY. Giặt áo. Phơi. Mưa. Giặt lại.
-(Hết tiền. Ăn mì cả ngày. Ghi nợ cô Tư.)",,set:day=6; set:money=0; noodle_count+=1; spirit-=10; event:CAL_SHORTFALL,D04_PREP_001,,,,,,,
-D03_LO_001,D03_LO,NARRATOR,CARD,THỨ NĂM. 5:30. Lò Thầy Chín.,,set:day=4; set:clock=05:30; event:NEW_DAY; quest:start:Q03_A_LO_MORNING,D03_LO_002,,,,,,,
+(Hết tiền. Ăn mì cả ngày. Ghi nợ cô Tư.)",debt_cotu_meals<3,set:day=6; set:money=0; noodle_count+=1; spirit-=10; event:CAL_SHORTFALL,D04_PREP_001,T_CAL_SAT_003,,,,,,
+T_CAL_SAT_003,T_CAL_SAT,NARRATOR,CARD,"THỨ BẢY. Giặt áo. Phơi. Mưa. Giặt lại.
+(Hết tiền. Sổ cô Tư đã đủ ba bữa.)",,set:day=6; set:money=0; noodle_count+=1; spirit-=10,T_CAL_SAT_004,,,,,,,Đã nợ đủ 3 bữa: réo tên thay cho ghi nợ
+T_CAL_SAT_004,T_CAL_SAT,CO_TU,LINE,TÙNG! PHÒNG 404 NHÀ BÀ SÁU! NỢ CÔ BA BỮA RỒI ĐẤY NHÁ!,,spirit-=30; flag+=cotu_shouted,D04_PREP_001,,,,,,,
+D03_LO_001,D03_LO,NARRATOR,CARD,THỨ NĂM. 5:30. Lò Thầy Chín.,,set:day=4; set:clock=05:30; event:NEW_DAY; quest:start:Q03_A_LO_MORNING; quest:done:T_CAL_TUE_WED; goto:LOC_LO,D03_LO_002,,,,,,,
 D03_LO_002,D03_LO,THAY_CHIN,LINE,Trật tự! Hôm nay nộp năm mươi nghìn tiền đề cương. Không nộp thì chép tay.,,,D03_LO_003,,,,,,,
 D03_LO_003,D03_LO,HOC_SINH,LINE,"Thầy ơi, có hóa đơn không ạ?",,,D03_LO_004,,,,,,,
 D03_LO_004,D03_LO,THAY_CHIN,LINE,Ở đây chúng tôi không làm thế!,,album+=MEME_KHONG_LAM_THE,CG:OUTLINE,,,,,MEME_KHONG_LAM_THE,,
@@ -239,7 +251,7 @@ D03_MEETTI_009,D03_MEETTI,TUNG_THOUGHT,THOUGHT,Tiến 404. Là nó thật.,,ques
 D03_MEETTI_010,D03_MEETTI,THAY_CHIN,LINE,Bùi Văn Tiến! Bàn đầu! Lên bảng!,,,D03_MEETTI_011,,,,,,,
 D03_MEETTI_011,D03_MEETTI,NARRATOR,CARD,"(Cả lớp cười. Tí đứng dậy, mặt đỏ lựng, liếc thấy Tùng.)",,spirit+=20; rel_ti-=1,D03_MEETTI_012,,,,,,,
 D03_MEETTI_012,D03_MEETTI,TUNG_THOUGHT,THOUGHT,Bùi Văn Tiến. Tiến 404. Tí.,,quest:done:Q03_B_MEET_TI; quest:start:Q03_C_BENCH_TALK,D03_BENCH_001,,,,,,,
-D03_BENCH_001,D03_BENCH,NARRATOR,CARD,Trưa. Lớp về hết. Tí vẫn ngồi.,,set:clock=11:30,D03_BENCH_002,,,,,,,
+D03_BENCH_001,D03_BENCH,NARRATOR,CARD,Trưa. Lớp về hết. Tí vẫn ngồi.,,set:clock=11:30; goto:LOC_LO_BENCH,D03_BENCH_002,,,,,,,
 D03_BENCH_002,D03_BENCH,TI,LINE,Mày ở đâu?,,,D03_BENCH_003,,,,,,,
 D03_BENCH_003,D03_BENCH,TUNG,LINE,Ngõ 199. Nhà bà Sáu. Phòng 404.,,,D03_BENCH_004,,,,,,,
 D03_BENCH_004,D03_BENCH,TI,LINE,...,,,D03_BENCH_005,,,,,,,
@@ -323,7 +335,16 @@ D_BABA_018,D_BABA,,JUMP,,flag:pawn_watch,,D_BABA_020,D_BABA_019,,,,,,
 D_BABA_019,D_BABA,BA_BA,LINE,Ra chú Tám mà xoay. Cái đồng hồ kia cũng đáng mấy đồng.,,,END,,,,,,,
 D_BABA_020,D_BABA,BA_BA,LINE,Lần này thôi đấy. Bà ghi sổ.,,flag+=has_phone_card; flag+=baba_loan,END,,,,,,,
 D_BABA_021,D_BABA,BA_BA,LINE,Ừ. Học đi.,,,END,,,,,,,
-D03_BREAKER_001,D03_BREAKER,TUNG_THOUGHT,THOUGHT,Đói. Còn gói mì.,,quest:start:Q03_E_BREAKER; set:clock=21:00,D03_BREAKER_002,,,,,,,
+D03_HOME_001,D03_HOME,TUNG_THOUGHT,THOUGHT,Về phòng rồi. Nóng hầm hập.,,,CG:HOME,,,,,,,Bấm giường chiều Thứ Năm
+D03_HOME_002,D03_HOME,TUNG,CHOICE,Nằm nghỉ tới tối,clock<18:45,set:clock=18:45; hunger-=10; spirit+=5,D03_HOME_005,,HOME,,,,,
+D03_HOME_003,D03_HOME,TUNG,CHOICE,Nấu mì ăn tối luôn,,,D03_BREAKER_001,,HOME,,,,,
+D03_HOME_004,D03_HOME,TUNG,CHOICE,Ra ngoài thêm lúc nữa,,,END,,HOME,,,,,
+D03_HOME_005,D03_HOME,TUNG_THOUGHT,THOUGHT,Tối rồi. Ngoài sân có ai đang hô gì to lắm.,,,END,,,,,,,
+D03_LATE_001,D03_LATE,TUNG_THOUGHT,THOUGHT,"Gần chín giờ rồi. Về thôi, bà Sáu khóa cổng mất.",,spirit-=5,D03_BREAKER_001,,,,,,,Tự chạy khi đồng hồ chạm 20:45 chiều Thứ Năm
+D03_BREAKER_001,D03_BREAKER,,JUMP,,,quest:done:Q03_D_AFTERNOON; quest:start:Q03_E_BREAKER; set:clock=21:00; goto:LOC_ROOM404,D03_BREAKER_001a,,,,,,,
+D03_BREAKER_001a,D03_BREAKER,TUNG_THOUGHT,THOUGHT,Đói. Còn gói mì.,item:item_noodle_pack,,D03_BREAKER_002,D03_BREAKER_001b,,,,,,
+D03_BREAKER_001b,D03_BREAKER,TUNG_THOUGHT,THOUGHT,Đói. Hết mì. Chạy ra cô Tư mua một gói vậy.,money>=1500,money-=1500; item+=item_noodle_pack,D03_BREAKER_002,D03_BREAKER_001c,,,,,,
+D03_BREAKER_001c,D03_BREAKER,LINH,LINE,Hết mì à? Cầm gói này của chị. Khỏi trả.,,item+=item_noodle_pack,D03_BREAKER_002,,,,,,,"Lưới an toàn: không mì, không đủ 1.500đ"
 D03_BREAKER_002,D03_BREAKER,,JUMP,,flag:pawn_fan,,D03_BREAKER_003,D03_BREAKER_004,,,,,,
 D03_BREAKER_003,D03_BREAKER,TUNG_THOUGHT,THOUGHT,Không có quạt. Ít ra không sợ nhảy cầu dao.,,,D03_BREAKER_012,,,,,,,
 D03_BREAKER_004,D03_BREAKER,NARRATOR,CARD,(Bếp lò xo đã cắm sẵn. Quạt con cóc vẫn đang chạy.),,,CG:BREAKER,,,,,,,
@@ -370,11 +391,12 @@ D03_ROOM403_022,D03_ROOM403,TUNG_THOUGHT,THOUGHT,Ai ở cái ngõ này cũng gi�
 D03_ROOM403_023,D03_ROOM403,NARRATOR,CARD,(Không có quạt. Nóng như nằm trong nồi.),flag:pawn_fan,,D03_ROOM403_025,D03_ROOM403_024,,,,,,
 D03_ROOM403_024,D03_ROOM403,NARRATOR,CARD,(Quạt con cóc kêu lọc cọc.),,,D03_ROOM403_025,,,,,,,
 D03_ROOM403_025,D03_ROOM403,TUNG_THOUGHT,THOUGHT,Bố vay tiền. Tí nói dối. Chủ nhật mình nói gì?,,quest:done:Q03_F_ROOM403; event:NIGHT,T_CAL_FRI_001,,,,,,,
-D04_PREP_001,D04_PREP,NARRATOR,CARD,CHỦ NHẬT. 17:00.,,set:day=7; set:clock=17:00; event:NEW_DAY; quest:start:Q04_A_PREP,D04_PREP_002,,,,,,,
+D04_PREP_001,D04_PREP,NARRATOR,CARD,CHỦ NHẬT. 17:00.,,set:day=7; set:clock=17:00; event:NEW_DAY; quest:start:Q04_A_PREP; quest:done:T_CAL_FRI_SAT; goto:LOC_NGO199,D04_PREP_002,,,,,,,
 D04_PREP_002,D04_PREP,TUNG_THOUGHT,THOUGHT,"Trước khi gọi: trả nợ, chuộc đồ, mua thẻ.",,notebook+=CHECKLIST_SUNDAY,END,,,,,,,
 D04_TI_BOOTH_001,D04_TI_BOOTH,TI,LINE,Tao đến rồi.,,,D04_TI_BOOTH_002,,,,,,,
 D04_TI_BOOTH_002,D04_TI_BOOTH,TI,LINE,Mày gọi trước đi. Tao đứng đây.,,,D04_TI_BOOTH_003,,,,,,,
 D04_TI_BOOTH_003,D04_TI_BOOTH,TUNG_THOUGHT,THOUGHT,Nó run. Mình cũng run.,,,END,,,,,,,
+D04_NO_CARD_001,D04_NO_CARD,TUNG_THOUGHT,THOUGHT,Chưa có thẻ A-Lô. Quán bà Ba có bán.,,,END,,,,,,,Bấm bốt Chủ nhật khi chưa có thẻ
 D04_CALL_001,D04_CALL,NARRATOR,CARD,(Tút... tút... cạch.),,quest:done:Q04_A_PREP; quest:start:Q04_B_CALL; event:CALL_TIMER_START,D04_CALL_002,,,2,,,,
 D04_CALL_002,D04_CALL,ONG_BAY,LINE,A lô! Tùng đấy à?,,,D04_CALL_002a,,,2,,,vo_d04_call_002,
 D04_CALL_002a,D04_CALL,,JUMP,,clock>=19:00 && clock<=19:45,,D04_CALL_002b,D04_CALL_003,,,,,,E5: gọi đúng giờ thời sự
@@ -443,7 +465,7 @@ D05_E4_003,D05_E4,NARRATOR,CARD,(Im lặng ba giây.),,,D05_E4_004,,,,,,,
 D05_E4_004,D05_E4,BO,LINE,Ừ. Để bố gửi.,,,D05_E4_005,,,,,,vo_d05_e4_004,
 D05_E4_005,D05_E4,NARRATOR,CARD,"(Tút, tút.)",,,D05_E4_005a,,,,,,,
 D05_E4_005a,D05_E4,NARRATOR,CARD,"(Tí đứng ngoài bốt, tay cầm cái thẻ vừa bóc. Đến lượt nó.)",flag:ti_will_call,,D05_E4_006,,,,,,,
-D05_E4_006,D05_E4,NARRATOR,CARD,Hai ngày sau.,,goto:LOC_NGO199,D05_E4_007,,,,,,,
+D05_E4_006,D05_E4,NARRATOR,CARD,Hai ngày sau.,,set:clock=09:00; goto:LOC_BABA,D05_E4_007,,,,,,,
 D05_E4_007,D05_E4,BA_BA,LINE,Giấy báo chuyển tiền của cháu đây. Bưu điện gửi.,,,D05_E4_008,,,,,,vo_d05_e4_007,Chuyển tiền bưu điện 2004: cần kiểm chứng. Phương án dự phòng: gửi theo xe khách
 D05_E4_008,D05_E4,BA_BA,LINE,Kèm cái giấy này. Chữ này bà khỏi dịch nhé.,,,D05_E4_009,,,,,,vo_d05_e4_008,
 D05_E4_009,D05_E4,NARRATOR,CARD,"""Cắm gì thì cắm. Đừng cắm cái tên mình.""",,,D05_E4_010,,,,,,,"Chữ bố, texture viết tay"
@@ -452,10 +474,10 @@ D05_E4_011,D05_E4,NARRATOR,CARD,"KẾT 4: CẦU CỨU BỐ CHUỘC CMT
 Danh hiệu: Đã Biết Đọc Chữ Bố",,flag+=ending_4; event:END_SCREEN,END,,,,,,,
 D05_E3_001,D05_E3,NARRATOR,CARD,"(Tùng bước ra khỏi bốt, lộn hai túi quần. Trống trơn.)",,,D05_E3_001a,,,,,,,
 D05_E3_001a,D05_E3,BA_BA,LINE,Gọi xong rồi à? Mặt thế kia là chưa nói hết.,flag:called_lie_bo,,D05_E3_002,,,,,,,
-D05_E3_002,D05_E3,BA_BA,LINE,"Ra đây rót trà cho bà, bà bao cơm trưa.",,,D05_E3_003,,,,,,,
+D05_E3_002,D05_E3,BA_BA,LINE,"Ra đây rót trà cho bà, bà bao cơm trưa.",,goto:LOC_BABA,D05_E3_003,,,,,,,
 D05_E3_003,D05_E3,BA_BA,LINE,Rảnh thì học.,,,D05_E3_004,,,,,,,
 D05_E3_004,D05_E3,BA_BA,LINE,Cả cái thẻ lúc nãy nữa đấy. Bà ghi rồi.,flag:baba_loan,,D05_E3_005,,,,,,,
-D05_E3_005,D05_E3,NARRATOR,CARD,Thứ Hai.,,,D05_E3_006,,,,,,,
+D05_E3_005,D05_E3,NARRATOR,CARD,Thứ Hai.,,set:clock=09:00,D05_E3_006,,,,,,,
 D05_E3_006,D05_E3,NARRATOR,CARD,"(Bà Ba mở sổ, viết dòng mới: ""Tùng – đỗ thì về trả."")",,,D05_E3_007,,,,,,,
 D05_E3_007,D05_E3,NARRATOR,CARD,"(Bà gạch dòng ""Tiến 404 – 12 cốc"".)",flag:paid_ti_tea,,D05_E3_008,D05_E3_009,,,,,,
 D05_E3_008,D05_E3,BA_BA,LINE,Thằng Tiến coi như trả rồi.,,,D05_E3_009,,,,,,,
@@ -463,7 +485,7 @@ D05_E3_009,D05_E3,TUNG_THOUGHT,THOUGHT,Sổ này bà ghi hai chục năm. Mình 
 D05_E3_010,D05_E3,NARRATOR,CARD,"KẾT 3: CON NUÔI BÀ TRÀ ĐÁ
 Danh hiệu: Con Nuôi Ngõ 199",,flag+=ending_3; event:END_SCREEN,END,,,,,,,
 D05_E1_001,D05_E1,NARRATOR,CARD,(Tùng gác máy.),!flag:ti_will_call,,D05_E1_006,,,,,,,
-D05_E1_006,D05_E1,NARRATOR,CARD,Tối. Sân xóm trọ.,,goto:LOC_XOMTRO,D05_E1_007,,,,,,,
+D05_E1_006,D05_E1,NARRATOR,CARD,Tối. Sân xóm trọ.,,goto:LOC_XOMTRO; set:clock=20:00,D05_E1_007,,,,,,,
 D05_E1_007,D05_E1,LINH,LINE,"Ăn đi em. Tuần này nhà chị làm lành bảy lần, tiết kiệm được ối.",rel_403>=2,,D05_E1_008,,,,,,,"Đĩa đậu lướt ván, bát canh rau muống vắt sấu"
 D05_E1_008,D05_E1,TUNG_THOUGHT,THOUGHT,Bà Ba gửi ấm trà. Không ghi sổ.,rel_baba>=2,,D05_E1_008a,,,,,,,
 D05_E1_008a,D05_E1,NARRATOR,CARD,"(Dưới ấm trà là một trang sổ. Dòng ""Tiến 404 – 12 cốc"" đã gạch.)",flag:paid_ti_tea && rel_baba>=2,,D05_E1_009,,,,,,,
@@ -471,11 +493,12 @@ D05_E1_009,D05_E1,TI,LINE,Phòng này vẫn nóng như cũ nhỉ.,rel_ti>=2,,D05
 D05_E1_009a,D05_E1,NARRATOR,CARD,(Mâm còn thừa một đôi đũa.),rel_ti<2,,D05_E1_010,,,,,,,
 D05_E1_010,D05_E1,NARRATOR,CARD,(Tùng xé tờ lịch Chủ nhật.),,,D05_E1_011,,,,,,,
 D05_E1_011,D05_E1,NARRATOR,CARD,Thứ Hai. Còn ba tuần nữa thi.,,,D05_E1_012,,,,,,,
-D05_E1_012,D05_E1,TUNG_THOUGHT,THOUGHT,Năm 85 bố ở phòng còn bé hơn. Mình còn hơn bố một cái quạt.,flag:father_85_revealed,,D05_E1_012a,,,,,,,
+D05_E1_012,D05_E1,TUNG_THOUGHT,THOUGHT,Năm 85 bố ở phòng còn bé hơn. Mình còn hơn bố một cái quạt.,flag:father_85_revealed && !flag:pawn_fan,,D05_E1_012b,,,,,,,
+D05_E1_012b,D05_E1,TUNG_THOUGHT,THOUGHT,Năm 85 bố ở phòng còn bé hơn. Chắc cũng nóng thế này.,flag:father_85_revealed && flag:pawn_fan,,D05_E1_012a,,,,,,,Quạt còn ở tiệm Chú Tám
 D05_E1_012a,D05_E1,TUNG_THOUGHT,THOUGHT,"Hai đời đi thi, hai lần đi vay.",flag:father_loan_admitted,,D05_E1_013,,,,,,,
 D05_E1_013,D05_E1,NARRATOR,CARD,"KẾT 1: THỦ KHOA VƯỢT KHÓ
 Danh hiệu: Tấm Chiếu Đã Từng Trải",,flag+=ending_1; event:END_SCREEN,END,,,,,,,
-D05_E2_001,D05_E2,NARRATOR,CARD,(Phòng 404. Tùng úp thêm một gói mì.),,noodle_count+=1; goto:LOC_XOMTRO,D05_E2_002,,,,,,,
+D05_E2_001,D05_E2,NARRATOR,CARD,(Phòng 404. Tùng úp thêm một gói mì.),,noodle_count+=1; set:clock=20:30; goto:LOC_ROOM404,D05_E2_002,,,,,,,
 D05_E2_002,D05_E2,NARRATOR,CARD,"(Vỏ mì xếp thành tháp, như một cái cúp.)",,,D05_E2_003,,,,,,,"Số tầng = min(noodle_count, 10)"
 D05_E2_003,D05_E2,NARRATOR,CARD,"BẰNG KHEN: ""Đã được America Đình dạy dỗ thành công!""",,,D05_E2_004,,,,,,,
 D05_E2_004,D05_E2,TUNG_THOUGHT,THOUGHT,"Tuần sau gọi, mình sẽ nói thật. Chắc thế.",honesty==0,,D05_E2_007,D05_E2_005,,,,,,

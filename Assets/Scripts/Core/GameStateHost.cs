@@ -2,6 +2,7 @@ using System;
 using System.IO;
 using SiTu8X.Audio;
 using SiTu8X.Narrative;
+using SiTu8X.UI;
 using UnityEngine;
 
 namespace SiTu8X.Core
@@ -26,6 +27,9 @@ namespace SiTu8X.Core
         [Header("Startup Flow")]
         [Tooltip("Plays D00_OPENING (7 greybox frames) on scene start. Uncheck to spawn straight into Act 1.")]
         [SerializeField] private bool playOpeningOnStart = true;
+
+        [Tooltip("Demo build: show the demo card after the first night. Off: the week goes on to the phone call and the four endings.")]
+        [SerializeField] private bool stopAfterFirstNight = false;
 
         [Header("HUD")]
         [SerializeField] private int deadlineMinutes = 1020; // 17:00
@@ -57,6 +61,9 @@ namespace SiTu8X.Core
             DisplayTuning.Apply();
             EnsureInitialized();
             gameObject.AddComponent<DayCycleDirector>().Initialize(this);
+            gameObject.AddComponent<WeekWorldDirector>().Initialize(this);
+            gameObject.AddComponent<MiniGameDirector>().Initialize(this);
+            gameObject.AddComponent<CallTimerView>().Initialize(this);
             gameObject.AddComponent<GameAudio>().Initialize(this);
         }
 
@@ -180,7 +187,7 @@ namespace SiTu8X.Core
             _questLog = new QuestLog(_database, _state);
             _triggers = new TriggerTable(_database, _state);
             _runner = new DialogueRunner(_database, _state);
-            _eventRouter = new NarrativeEventRouter(_runner, _state);
+            _eventRouter = new NarrativeEventRouter(_runner, _state) { StopAfterFirstNight = stopAfterFirstNight };
             _eventRouter.OnDemoEnded += HandleRouterDemoEnded;
             _eventRouter.OnWeekEnded += HandleRouterWeekEnded;
             _hudState = new GameHudState(_state, _questLog, deadlineMinutes, initialObjective);
@@ -191,6 +198,7 @@ namespace SiTu8X.Core
 
         private void StopRunnerForReset()
         {
+            _eventRouter.CancelPending();
             if (!_runner.IsRunning) return;
             IsResetting = true;
             try

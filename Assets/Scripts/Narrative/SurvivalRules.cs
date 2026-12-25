@@ -14,6 +14,7 @@ namespace SiTu8X.Narrative
 
         public const string FaintScene = "EVT_FAINT";
         public const string CollapseScene = "EVT_COLLAPSE";
+        public const string LateScene = "D03_LATE";
 
         /// <summary>Free play the player gets after waking up before the body may give up again.</summary>
         public const float SecondsFreeAfterRescue = 45f;
@@ -44,7 +45,21 @@ namespace SiTu8X.Narrative
                 return FaintScene;
             }
 
-            return null;
+            return IsThursdayTooLate(state) ? LateScene : null;
+        }
+
+        /// <summary>
+        /// QUEST_DESIGN.md Q03_D: Thursday afternoon ends by itself when the clock reaches its ceiling, so a player
+        /// who never finds the way back to Room 404 still gets to the evening.
+        /// </summary>
+        private static bool IsThursdayTooLate(GameState state)
+        {
+            NarrativeDatabase db = state.Database;
+            return state.GetInt(GameState.Day) == 4
+                && state.GetInt(GameState.Clock) >= StoryClockRules.BeforeNightCeiling
+                && db.HasScene(LateScene) && db.HasQuest("Q03_C_BENCH_TALK") && db.HasQuest("Q03_E_BREAKER")
+                && state.GetQuestStatus("Q03_C_BENCH_TALK") == QuestStatus.Done
+                && state.GetQuestStatus("Q03_E_BREAKER") == QuestStatus.NotStarted;
         }
     }
 

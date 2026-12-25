@@ -9,10 +9,14 @@ TRG_POLE_LO99,LOC_NGO199,F,!flag:took_flyer_lo99,D01_FLYER_LO99,20,1
 TRG_POLE_LO99,LOC_NGO199,E,!flag:took_flyer_lo99,D01_FLYER_LO99,10,1
 TRG_DRAMA,LOC_XOMTRO,E,day==1 && quest:done:Q02_C_CLEAN_404 && !flag:found_mom_money,D01_DRAMA,10,1
 TRG_COTU,LOC_NGO199,E,true,D_COTU,10,0
+TRG_BOOTH,LOC_NGO199,E,day==7 && flag:has_phone_card && flag:ti_will_call,D04_TI_BOOTH,30,1
 TRG_BOOTH,LOC_NGO199,E,day==7 && flag:has_phone_card,D04_CALL,20,1
+TRG_BOOTH,LOC_NGO199,E,day==7 && !flag:has_phone_card,D04_NO_CARD,10,0
 TRG_BOOTH,LOC_NGO199,E,day==1,D01_VNET,10,1
 TRG_CHUTAM,LOC_NGO199,E,day>=4,D_CHUTAM,20,0
 TRG_CHUTAM,LOC_NGO199,E,day==1,D01_CHUTAM_CLOSED,10,0
+TRG_TI_BIKE,LOC_NGO199,E,day>=4 && !flag:seen_ti_bike,D03_TI_BIKE,10,1
+TRG_TI_BIKE,LOC_NGO199,F,day>=4 && !flag:seen_ti_bike,D03_TI_BIKE,10,1
 TRG_GATE,LOC_XOMTRO,ENTER,!flag:reached_xomtro,D01_REACH,10,0
 TRG_GATE,LOC_XOMTRO,E,!flag:reached_xomtro,D01_REACH,10,0
 TRG_405_WINDOW,LOC_XOMTRO,F,flag:reached_xomtro && !flag:insp_window,D02_INSPECT_WINDOW,10,1
@@ -42,6 +46,7 @@ TRG_USE_STOVE,LOC_XOMTRO,E,flag:rented_404,D02_USE_STOVE,10,1
 TRG_THERMOS,LOC_XOMTRO,E,quest:done:Q02_C_CLEAN_404 && !flag:got_hot_water,D02_NIGHT_THERMOS,10,1
 TRG_NIGHT_NOODLE,LOC_XOMTRO,E,flag:got_hot_water && noodle_count==0,D02_NIGHT_NOODLE,10,1
 TRG_NIGHT_JAR,LOC_XOMTRO,E,quest:done:Q02_C_CLEAN_404 && !flag:found_mom_money,D02_NIGHT_JAR,10,1
+TRG_NIGHT_BED,LOC_XOMTRO,E,day==4 && quest:done:Q03_C_BENCH_TALK && !quest:done:Q03_E_BREAKER,D03_HOME,20,0
 TRG_NIGHT_BED,LOC_XOMTRO,E,flag:rented_404 && !quest:done:Q02_D_FIRST_NIGHT,D02_NIGHT_BED,10,0
 TRG_BASAU,LOC_XOMTRO,E,flag:reached_xomtro,D02_BASAU_IDLE,10,0
 TRG_MEME_GIANGHO,LOC_NGO199,ENTER,day==1 && !flag:found_mom_money,D_MEME_GIANGHO,10,1

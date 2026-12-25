@@ -146,7 +146,7 @@ Mỗi tờ lịch là một thẻ chữ, người chơi bấm để xé.
 | Trường hợp | Hiệu ứng |
 |---|---|
 | `money>=30000` | `money-=30000; noodle_count+=1` |
-| `money<30000` | `money=0` (tiêu hết phần còn lại), `noodle_count+=1`, `debt_cotu_meals+=1; debt_cotu_amount+=5000`, `spirit-=10`. Nếu nợ đã 3 bữa → `EVT_COTU_SHOUT` thay cho ghi nợ |
+| `money<30000` | `money=0` (tiêu hết phần còn lại), `noodle_count+=1`, `debt_cotu_meals+=1; debt_cotu_amount+=5000`, `spirit-=10`. Nếu nợ đã 3 bữa → Cô Tư réo tên (`spirit-=30`) thay cho ghi nợ, rồi xé lịch tiếp |
 
 **Câu ghi chú trên tờ lịch** (cố định): xem `DIALOGUE_DESIGN.md`, các cảnh `T_CAL_TUE`, `T_CAL_WED`, `T_CAL_FRI`, `T_CAL_SAT`.
 
@@ -496,7 +496,7 @@ Q00_OPENING
 | Mục đích truyện | Trả di vật cầu dao; Bà Sáu "theo dõi" cả dãy |
 | Bắt đầu | Về phòng buổi tối |
 | NPC | `BA_SAU` |
-| Mục tiêu | Nấu mì: `money-=1500; hunger+=35; noodle_count+=1` |
+| Mục tiêu | Nấu mì: `hunger+=35; noodle_count+=1`. Chưa có gói mì thì mua ngay 1.500đ; không đủ tiền thì Linh cho |
 | Lựa chọn | Có `read_breaker_note`: "Rút quạt trước" → không sự cố. Hoặc cắm cả hai → `flag+=breaker_tripped`, mini-game 15 giây: đèn pin (F) ra hành lang gạt cầu dao. Kịp: không mất tiền. Không kịp: `flag+=breaker_caught; money-=20000` (`30000` nếu `used_baba_tip`), Album `MEME_CAMERA_COM` |
 | Hệ quả | Không đổi quan hệ; chỉ tiền |
 

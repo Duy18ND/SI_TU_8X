@@ -27,9 +27,9 @@ namespace SiTu8X.Narrative.Tests
         }
 
         [Test]
-        public void Loads_All_518_Dialogue_Rows_Including_Multiline_Cells()
+        public void Loads_All_537_Dialogue_Rows_Including_Multiline_Cells()
         {
-            Assert.AreEqual(518, Db.Lines.Count);
+            Assert.AreEqual(537, Db.Lines.Count);
             CollectionAssert.IsEmpty(Db.LoadErrors);
 
             DialogueLine multiline = Db.GetLine("T_CAL_TUE_002");

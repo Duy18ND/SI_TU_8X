@@ -199,7 +199,7 @@ namespace SiTu8X.UI
             {
                 int hours = (state.ClockMinutes / 60) % 24;
                 int mins = state.ClockMinutes % 60;
-                clockText.text = $"<mspace=0.58em>{hours:00}:{mins:00}</mspace>";
+                clockText.text = state.ShowClock ? $"<mspace=0.58em>{hours:00}:{mins:00}</mspace>" : "--:--";
             }
 
             if (deadlineText != null)

@@ -34,6 +34,18 @@ namespace SiTu8X.Interaction
             }
         }
 
+        /// <summary>For props wired from code (AddComponent) instead of in the scene.</summary>
+        public void Configure(GameStateHost host, string id, string propName, string promptE, string promptF)
+        {
+            if (gameStateHost != null) gameStateHost.OnWorldReset -= HandleWorldReset;
+            gameStateHost = host;
+            triggerId = id;
+            displayName = propName;
+            interactPromptE = promptE;
+            inspectPromptF = promptF;
+            if (gameStateHost != null) gameStateHost.OnWorldReset += HandleWorldReset;
+        }
+
         private void OnDestroy()
         {
             if (gameStateHost != null)

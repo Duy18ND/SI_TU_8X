@@ -104,12 +104,16 @@ namespace SiTu8X.Narrative.Tests
             Assert.AreEqual(10000, state.GetInt("debt_cotu_amount"));
             Assert.IsFalse(state.GetFlag("cotu_shouted"));
 
-            // Already at 3 meals -> CAL_SHORTFALL chains into EVT_COTU_SHOUT
+            // Already at 3 meals -> Cô Tư shouts inside the calendar, and the week still reaches Sunday
             state.SetInt("debt_cotu_meals", 3);
             state.SetInt("money", 0);
             runner.StartScene("T_CAL_FRI");
+            runner.Advance();
+            Assert.AreEqual("T_CAL_FRI_004", runner.CurrentLine.LineId);
             Assert.IsTrue(state.GetFlag("cotu_shouted"));
-            Assert.AreEqual("EVT_COTU_SHOUT_001", runner.CurrentLine.LineId);
+            Assert.AreEqual(3, state.GetInt("debt_cotu_meals"));
+            while (runner.IsRunning) runner.Advance();
+            Assert.AreEqual(7, state.GetInt("day"));
         }
 
         private static int FindChoiceIndex(DialogueRunner runner, string lineId)

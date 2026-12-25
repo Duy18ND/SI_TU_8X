@@ -273,7 +273,9 @@ namespace SiTu8X.UI
                 int day = state.GetInt(GameState.Day);
                 int clock = state.GetInt(GameState.Clock);
                 string dayName = day >= 1 && day < DayNamesVi.Length ? DayNamesVi[day] : $"NGÀY {day}";
-                leftHeaderText.text = $"{dayName} — {(clock / 60) % 24:00}:{clock % 60:00}";
+                leftHeaderText.text = GameHudState.IsWatchPawned(state)
+                    ? dayName
+                    : $"{dayName} — {(clock / 60) % 24:00}:{clock % 60:00}";
             }
 
             // Left Body: VIỆC CẦN LÀM

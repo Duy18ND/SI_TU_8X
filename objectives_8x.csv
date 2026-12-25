@@ -20,6 +20,14 @@ OBJ_THERMOS,Q02_D_FIRST_NIGHT,1,Lấy nước sôi từ phích Bình Minh,flag:g
 OBJ_NOODLE,Q02_D_FIRST_NIGHT,2,Úp gói mì Mì-Lí-Kẹt,noodle_count>=1,0,0
 OBJ_MUOI_VUNG,Q02_D_FIRST_NIGHT,3,Mở lọ muối vừng mẹ gói,flag:found_mom_money,0,0
 OBJ_BED,Q02_D_FIRST_NIGHT,4,Nằm xuống giường ngủ,quest:done:Q02_D_FIRST_NIGHT,0,0
+OBJ_THU_EAT,Q03_D_AFTERNOON,1,Ăn trưa cho đỡ đói,hunger>=60,1,0
+OBJ_THU_HOME,Q03_D_AFTERNOON,2,Xoay tiền rồi về phòng 404 trước 21:00,quest:done:Q03_E_BREAKER,0,0
+OBJ_TI_TEA,S04_PAY_TI_TEA,1,Trả hộ thằng Tí 12 cốc trà cho Bà Ba (12.000đ),flag:paid_ti_tea,1,0
+OBJ_TI_BIKE,S05_TI_BIKE,1,Xem chiếc xe đạp trong tiệm Chú Tám,flag:seen_ti_bike,1,0
+OBJ_BABA_THU,S06_BABA_TEA_THU,1,Ghé Bà Ba uống cốc trà chiều,flag:baba_tea_thu,1,0
+OBJ_THU_NOODLE,Q03_E_BREAKER,1,Nấu mì ăn tối,quest:done:Q03_E_BREAKER,0,0
 OBJ_PAY_COTU,Q04_A_PREP,1,Trả nợ Cô Tư,debt_cotu_meals==0,1,0
 OBJ_REDEEM_CMT,Q04_A_PREP,2,Chuộc chứng minh thư,!flag:pawn_cmt,1,1
 OBJ_BUY_CARD,Q04_A_PREP,3,Mua thẻ A-Lô,flag:has_phone_card,0,0
+OBJ_BABA_SUN,S07_BABA_TEA_SUN,1,Ghé Bà Ba uống cốc trà cuối tuần,flag:baba_tea_sun,1,0
+OBJ_CALL_HOME,Q04_B_CALL,1,Ra bốt V-NÉT gọi điện về nhà,quest:done:Q04_B_CALL,0,0

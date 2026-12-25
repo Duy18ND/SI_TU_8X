@@ -260,7 +260,7 @@ Nhiều hiệu ứng cách nhau bằng dấu chấm phẩy `;`, áp theo thứ t
 | `quest:done:Q..` | `quest:done:Q02_B_NEGOTIATE` | Xong quest |
 | `obj:done:OBJ..` | `obj:done:OBJ_BUY_CARD` | Đánh dấu xong một Task Con không dựa vào cờ |
 | `time+=N` | `time+=15` | Cộng N phút vào `clock`, chạy suy giảm đói và tinh thần tương ứng |
-| `goto:LOC_X` | `goto:LOC_NGO199` | Mờ màn hình, chuyển địa điểm. `LOC_BABA`, `LOC_COTU` đặt Tùng đứng cạnh quán Bà Ba, quán Cô Tư |
+| `goto:LOC_X` | `goto:LOC_NGO199` | Mờ màn hình, chuyển địa điểm. `LOC_BABA`, `LOC_COTU` đặt Tùng đứng cạnh quán Bà Ba, quán Cô Tư. `LOC_LO`, `LOC_LO_BENCH` là lớp học và ghế băng, `LOC_ROOM404` là trong phòng |
 | `event:TÊN` | `event:MINIGAME_LO` | Gọi sự kiện (mục 8) |
 
 **Luật:**
@@ -276,14 +276,14 @@ Sự kiện là việc mà dữ liệu không tự làm được: mini-game, hi�
 
 | Sự kiện | Gọi từ | Làm gì |
 |---|---|---|
-| `EVT_COTU_SHOUT` | `D_COTU`, `CAL_SHORTFALL` | Chạy cảnh thoại `EVT_COTU_SHOUT` |
-| `CAL_SHORTFALL` | Xé lịch thiếu tiền | Nếu `debt_cotu_meals<3`: `debt_cotu_meals+=1; debt_cotu_amount+=5000`. Nếu đã 3: gọi `EVT_COTU_SHOUT` |
+| `EVT_COTU_SHOUT` | `D_COTU` | Chạy cảnh thoại `EVT_COTU_SHOUT` |
+| `CAL_SHORTFALL` | Xé lịch thiếu tiền | Nếu `debt_cotu_meals<3`: `debt_cotu_meals+=1; debt_cotu_amount+=5000`. Không mở cảnh nào: đã nợ 3 bữa thì hàng `T_CAL_*_003/004` tự réo tên, để không cắt ngang chuỗi xé lịch |
 | `NEW_DAY` | Đầu Thứ Năm, Chủ nhật | `set:hunger=50; spirit-=5` |
 | `NIGHT` | Cuối mỗi đêm chơi | `hunger-=10`. Tinh thần +15 nếu có quạt, −20 nếu quạt đã cắm |
-| `END_DEMO_OR_CONTINUE` | Cuối đêm đầu | Bản v0.1: màn hình "Hết bản thử". Bản v0.2: chạy `T_CAL_TUE` |
+| `END_DEMO_OR_CONTINUE` | Cuối đêm đầu | Chạy `T_CAL_TUE`. Bật `stopAfterFirstNight` ở `GameStateHost` thì hiện màn hình "Hết bản thử" như v0.1 |
 | `MINIGAME_LO` | `D03_LO` | Mini-game chép bài 90 giây. Xong chạy `D03_LO_WIN` hoặc `D03_LO_LOSE` |
 | `MINIGAME_BREAKER` | `D03_BREAKER` | Chạy tới cầu dao trong 15 giây. Xong chạy `D03_BREAKER_OK` hoặc `D03_BREAKER_FAIL` |
-| `HIDE_CLOCK`, `SHOW_CLOCK` | Cầm, chuộc đồng hồ | Ẩn, hiện giờ trên HUD |
+| `HIDE_CLOCK`, `SHOW_CLOCK` | Cầm, chuộc đồng hồ | HUD và Sổ Tay ẩn giờ theo cờ `pawn_watch`, nên không cần xử lý riêng |
 | `CALL_TIMER_START`, `CALL_TIMER_PAUSE` | `D04_CALL`, `D05_E4` | Đồng hồ diễn 60 giây (`DIALOGUE_DESIGN.md` mục 6) |
 | `CALC_GOOD_RELATIONS` | Trước kiểm tra kết | `good_relations` = số vế đúng trong `rel_baba>=2`, `rel_403>=2`, `rel_ti>=2` |
 | `END_SCREEN` | Cuối mỗi kết | Màn hình "Phiếu cuối tuần" (`ENDING_DESIGN.md` mục 3) |
@@ -315,7 +315,7 @@ Nối vật trong cảnh 3D với cảnh thoại, để không phải gõ mã th
 | Cột | Ý nghĩa |
 |---|---|
 | `trigger_id` | Mã vật trong cảnh, ví dụ `TRG_BABA` |
-| `location_id` | `LOC_NGO199`, `LOC_XOMTRO`, `LOC_LO` |
+| `location_id` | `LOC_NGO199`, `LOC_XOMTRO`, `LOC_LO`, `LOC_LO_BENCH`, `LOC_ROOM404` |
 | `input` | `E` (tương tác), `F` (soi), `ENTER` (đi vào vùng) |
 | `condition` | Điều kiện để vật này phản hồi |
 | `scene_id` | Cảnh thoại được chạy |

@@ -816,7 +816,9 @@ Tổng: 72 cảnh, 518 dòng.
 | line_id | Người nói | Loại | Thoại | Điều kiện | Hiệu ứng | Tiếp | Nếu sai | Ghi chú |
 |---|---|---|---|---|---|---|---|---|
 | `001` | Thẻ chữ | CARD | THỨ BA. Ngày đầu đi lò. Đến lúc 5h15. Thầy đến lúc 7h. | `money>=30000` | `set:day=2; money-=30000; noodle_count+=1` | T_CAL_WED_001 | 002 |  |
-| `002` | Thẻ chữ | CARD | THỨ BA. Ngày đầu đi lò. Đến lúc 5h15. Thầy đến lúc 7h.<br>(Hết tiền. Ăn mì cả ngày. Ghi nợ cô Tư.) |  | `set:day=2; set:money=0; noodle_count+=1; spirit-=10; event:CAL_SHORTFALL` | T_CAL_WED_001 |  |  |
+| `002` | Thẻ chữ | CARD | THỨ BA. Ngày đầu đi lò. Đến lúc 5h15. Thầy đến lúc 7h.<br>(Hết tiền. Ăn mì cả ngày. Ghi nợ cô Tư.) | `debt_cotu_meals<3` | `set:day=2; set:money=0; noodle_count+=1; spirit-=10; event:CAL_SHORTFALL` | T_CAL_WED_001 | 003 |  |
+| `003` | Thẻ chữ | CARD | THỨ BA. Ngày đầu đi lò. Đến lúc 5h15. Thầy đến lúc 7h.<br>(Hết tiền. Sổ cô Tư đã đủ ba bữa.) |  | `set:day=2; set:money=0; noodle_count+=1; spirit-=10` | 004 |  | Đã nợ đủ 3 bữa: réo tên thay cho ghi nợ |
+| `004` | Cô Tư | LINE | TÙNG! PHÒNG 404 NHÀ BÀ SÁU! NỢ CÔ BA BỮA RỒI ĐẤY NHÁ! |  | `spirit-=30; flag+=cotu_shouted` | T_CAL_WED_001 |  |  |
 
 ### `T_CAL_WED`: Xé lịch
 
@@ -827,7 +829,9 @@ Tổng: 72 cảnh, 518 dòng.
 | line_id | Người nói | Loại | Thoại | Điều kiện | Hiệu ứng | Tiếp | Nếu sai | Ghi chú |
 |---|---|---|---|---|---|---|---|---|
 | `001` | Thẻ chữ | CARD | THỨ TƯ. Ăn mì lần thứ ba. Bắt đầu thấy mì có vị. | `money>=30000` | `set:day=3; money-=30000; noodle_count+=1` | D03_LO_001 | 002 |  |
-| `002` | Thẻ chữ | CARD | THỨ TƯ. Ăn mì lần thứ ba. Bắt đầu thấy mì có vị.<br>(Hết tiền. Ăn mì cả ngày. Ghi nợ cô Tư.) |  | `set:day=3; set:money=0; noodle_count+=1; spirit-=10; event:CAL_SHORTFALL` | D03_LO_001 |  |  |
+| `002` | Thẻ chữ | CARD | THỨ TƯ. Ăn mì lần thứ ba. Bắt đầu thấy mì có vị.<br>(Hết tiền. Ăn mì cả ngày. Ghi nợ cô Tư.) | `debt_cotu_meals<3` | `set:day=3; set:money=0; noodle_count+=1; spirit-=10; event:CAL_SHORTFALL` | D03_LO_001 | 003 |  |
+| `003` | Thẻ chữ | CARD | THỨ TƯ. Ăn mì lần thứ ba. Bắt đầu thấy mì có vị.<br>(Hết tiền. Sổ cô Tư đã đủ ba bữa.) |  | `set:day=3; set:money=0; noodle_count+=1; spirit-=10` | 004 |  | Đã nợ đủ 3 bữa: réo tên thay cho ghi nợ |
+| `004` | Cô Tư | LINE | TÙNG! PHÒNG 404 NHÀ BÀ SÁU! NỢ CÔ BA BỮA RỒI ĐẤY NHÁ! |  | `spirit-=30; flag+=cotu_shouted` | D03_LO_001 |  |  |
 
 ### `T_CAL_FRI`: Xé lịch
 
@@ -838,7 +842,9 @@ Tổng: 72 cảnh, 518 dòng.
 | line_id | Người nói | Loại | Thoại | Điều kiện | Hiệu ứng | Tiếp | Nếu sai | Ghi chú |
 |---|---|---|---|---|---|---|---|---|
 | `001` | Thẻ chữ | CARD | THỨ SÁU. Phòng 403 làm lành. Lần thứ năm. | `money>=30000` | `set:day=5; money-=30000; noodle_count+=1` | T_CAL_SAT_001 | 002 |  |
-| `002` | Thẻ chữ | CARD | THỨ SÁU. Phòng 403 làm lành. Lần thứ năm.<br>(Hết tiền. Ăn mì cả ngày. Ghi nợ cô Tư.) |  | `set:day=5; set:money=0; noodle_count+=1; spirit-=10; event:CAL_SHORTFALL` | T_CAL_SAT_001 |  |  |
+| `002` | Thẻ chữ | CARD | THỨ SÁU. Phòng 403 làm lành. Lần thứ năm.<br>(Hết tiền. Ăn mì cả ngày. Ghi nợ cô Tư.) | `debt_cotu_meals<3` | `set:day=5; set:money=0; noodle_count+=1; spirit-=10; event:CAL_SHORTFALL` | T_CAL_SAT_001 | 003 |  |
+| `003` | Thẻ chữ | CARD | THỨ SÁU. Phòng 403 làm lành. Lần thứ năm.<br>(Hết tiền. Sổ cô Tư đã đủ ba bữa.) |  | `set:day=5; set:money=0; noodle_count+=1; spirit-=10` | 004 |  | Đã nợ đủ 3 bữa: réo tên thay cho ghi nợ |
+| `004` | Cô Tư | LINE | TÙNG! PHÒNG 404 NHÀ BÀ SÁU! NỢ CÔ BA BỮA RỒI ĐẤY NHÁ! |  | `spirit-=30; flag+=cotu_shouted` | T_CAL_SAT_001 |  |  |
 
 ### `T_CAL_SAT`: Xé lịch
 
@@ -849,7 +855,9 @@ Tổng: 72 cảnh, 518 dòng.
 | line_id | Người nói | Loại | Thoại | Điều kiện | Hiệu ứng | Tiếp | Nếu sai | Ghi chú |
 |---|---|---|---|---|---|---|---|---|
 | `001` | Thẻ chữ | CARD | THỨ BẢY. Giặt áo. Phơi. Mưa. Giặt lại. | `money>=30000` | `set:day=6; money-=30000; noodle_count+=1` | D04_PREP_001 | 002 |  |
-| `002` | Thẻ chữ | CARD | THỨ BẢY. Giặt áo. Phơi. Mưa. Giặt lại.<br>(Hết tiền. Ăn mì cả ngày. Ghi nợ cô Tư.) |  | `set:day=6; set:money=0; noodle_count+=1; spirit-=10; event:CAL_SHORTFALL` | D04_PREP_001 |  |  |
+| `002` | Thẻ chữ | CARD | THỨ BẢY. Giặt áo. Phơi. Mưa. Giặt lại.<br>(Hết tiền. Ăn mì cả ngày. Ghi nợ cô Tư.) | `debt_cotu_meals<3` | `set:day=6; set:money=0; noodle_count+=1; spirit-=10; event:CAL_SHORTFALL` | D04_PREP_001 | 003 |  |
+| `003` | Thẻ chữ | CARD | THỨ BẢY. Giặt áo. Phơi. Mưa. Giặt lại.<br>(Hết tiền. Sổ cô Tư đã đủ ba bữa.) |  | `set:day=6; set:money=0; noodle_count+=1; spirit-=10` | 004 |  | Đã nợ đủ 3 bữa: réo tên thay cho ghi nợ |
+| `004` | Cô Tư | LINE | TÙNG! PHÒNG 404 NHÀ BÀ SÁU! NỢ CÔ BA BỮA RỒI ĐẤY NHÁ! |  | `spirit-=30; flag+=cotu_shouted` | D04_PREP_001 |  |  |
 
 ### `D03_LO`: Hồi 3: Lò Thầy Chín
 
@@ -859,7 +867,7 @@ Tổng: 72 cảnh, 518 dòng.
 
 | line_id | Người nói | Loại | Thoại | Điều kiện | Hiệu ứng | Tiếp | Nếu sai | Ghi chú |
 |---|---|---|---|---|---|---|---|---|
-| `001` | Thẻ chữ | CARD | THỨ NĂM. 5:30. Lò Thầy Chín. |  | `set:day=4; set:clock=05:30; event:NEW_DAY; quest:start:Q03_A_LO_MORNING` | 002 |  |  |
+| `001` | Thẻ chữ | CARD | THỨ NĂM. 5:30. Lò Thầy Chín. |  | `set:day=4; set:clock=05:30; event:NEW_DAY; quest:start:Q03_A_LO_MORNING; quest:done:T_CAL_TUE_WED; goto:LOC_LO` | 002 |  |  |
 | `002` | Thầy Chín | LINE | Trật tự! Hôm nay nộp năm mươi nghìn tiền đề cương. Không nộp thì chép tay. |  |  | 003 |  |  |
 | `003` | Học sinh | LINE | Thầy ơi, có hóa đơn không ạ? |  |  | 004 |  |  |
 | `004` | Thầy Chín | LINE | Ở đây chúng tôi không làm thế! |  | `album+=MEME_KHONG_LAM_THE` | CG:OUTLINE |  | meme `MEME_KHONG_LAM_THE` |
@@ -919,7 +927,7 @@ Tổng: 72 cảnh, 518 dòng.
 
 | line_id | Người nói | Loại | Thoại | Điều kiện | Hiệu ứng | Tiếp | Nếu sai | Ghi chú |
 |---|---|---|---|---|---|---|---|---|
-| `001` | Thẻ chữ | CARD | Trưa. Lớp về hết. Tí vẫn ngồi. |  | `set:clock=11:30` | 002 |  |  |
+| `001` | Thẻ chữ | CARD | Trưa. Lớp về hết. Tí vẫn ngồi. |  | `set:clock=11:30; goto:LOC_LO_BENCH` | 002 |  |  |
 | `002` | Tí | LINE | Mày ở đâu? |  |  | 003 |  |  |
 | `003` | Tùng | LINE | Ngõ 199. Nhà bà Sáu. Phòng 404. |  |  | 004 |  |  |
 | `004` | Tí | LINE | ... |  |  | 005 |  |  |
@@ -1031,6 +1039,30 @@ Tổng: 72 cảnh, 518 dòng.
 | `020` | Bà Ba | LINE | Lần này thôi đấy. Bà ghi sổ. |  | `flag+=has_phone_card; flag+=baba_loan` | END |  |  |
 | `021` | Bà Ba | LINE | Ừ. Học đi. |  |  | END |  |  |
 
+### `D03_HOME`: Về phòng chiều Thứ Năm
+
+- **Kích hoạt:** Bấm giường phòng 404 chiều Thứ Năm
+- **Địa điểm:** LOC_XOMTRO
+- **Quest:** `Q03_D_AFTERNOON`
+
+| line_id | Người nói | Loại | Thoại | Điều kiện | Hiệu ứng | Tiếp | Nếu sai | Ghi chú |
+|---|---|---|---|---|---|---|---|---|
+| `001` | Tùng (nghĩ) | THOUGHT | *Về phòng rồi. Nóng hầm hập.* |  |  | CG:HOME |  | Bấm giường chiều Thứ Năm |
+| `002` | Tùng | CHOICE `HOME` | Nằm nghỉ tới tối | `clock<18:45` | `set:clock=18:45; hunger-=10; spirit+=5` | 005 |  |  |
+| `003` | Tùng | CHOICE `HOME` | Nấu mì ăn tối luôn |  |  | D03_BREAKER_001 |  |  |
+| `004` | Tùng | CHOICE `HOME` | Ra ngoài thêm lúc nữa |  |  | END |  |  |
+| `005` | Tùng (nghĩ) | THOUGHT | *Tối rồi. Ngoài sân có ai đang hô gì to lắm.* |  |  | END |  |  |
+
+### `D03_LATE`: Muộn giờ
+
+- **Kích hoạt:** Tự chạy khi đồng hồ chạm 20:45 chiều Thứ Năm
+- **Địa điểm:** LOC_NGO199
+- **Quest:** `Q03_D_AFTERNOON`
+
+| line_id | Người nói | Loại | Thoại | Điều kiện | Hiệu ứng | Tiếp | Nếu sai | Ghi chú |
+|---|---|---|---|---|---|---|---|---|
+| `001` | Tùng (nghĩ) | THOUGHT | *Gần chín giờ rồi. Về thôi, bà Sáu khóa cổng mất.* |  | `spirit-=5` | D03_BREAKER_001 |  | Tự chạy khi đồng hồ chạm 20:45 chiều Thứ Năm |
+
 ### `D03_BREAKER`: Hồi 3 đêm: Cầu dao
 
 - **Kích hoạt:** Về phòng buổi tối Thứ Năm
@@ -1039,7 +1071,10 @@ Tổng: 72 cảnh, 518 dòng.
 
 | line_id | Người nói | Loại | Thoại | Điều kiện | Hiệu ứng | Tiếp | Nếu sai | Ghi chú |
 |---|---|---|---|---|---|---|---|---|
-| `001` | Tùng (nghĩ) | THOUGHT | *Đói. Còn gói mì.* |  | `quest:start:Q03_E_BREAKER; set:clock=21:00` | 002 |  |  |
+| `001` | — | JUMP |  |  | `quest:done:Q03_D_AFTERNOON; quest:start:Q03_E_BREAKER; set:clock=21:00; goto:LOC_ROOM404` | 001a |  |  |
+| `001a` | Tùng (nghĩ) | THOUGHT | *Đói. Còn gói mì.* | `item:item_noodle_pack` |  | 002 | 001b |  |
+| `001b` | Tùng (nghĩ) | THOUGHT | *Đói. Hết mì. Chạy ra cô Tư mua một gói vậy.* | `money>=1500` | `money-=1500; item+=item_noodle_pack` | 002 | 001c |  |
+| `001c` | Linh | LINE | Hết mì à? Cầm gói này của chị. Khỏi trả. |  | `item+=item_noodle_pack` | 002 |  | Lưới an toàn: không mì, không đủ 1.500đ |
 | `002` | — | JUMP |  | `flag:pawn_fan` |  | 003 | 004 |  |
 | `003` | Tùng (nghĩ) | THOUGHT | *Không có quạt. Ít ra không sợ nhảy cầu dao.* |  |  | 012 |  |  |
 | `004` | Thẻ chữ | CARD | (Bếp lò xo đã cắm sẵn. Quạt con cóc vẫn đang chạy.) |  |  | CG:BREAKER |  |  |
@@ -1122,7 +1157,7 @@ Tổng: 72 cảnh, 518 dòng.
 
 | line_id | Người nói | Loại | Thoại | Điều kiện | Hiệu ứng | Tiếp | Nếu sai | Ghi chú |
 |---|---|---|---|---|---|---|---|---|
-| `001` | Thẻ chữ | CARD | CHỦ NHẬT. 17:00. |  | `set:day=7; set:clock=17:00; event:NEW_DAY; quest:start:Q04_A_PREP` | 002 |  |  |
+| `001` | Thẻ chữ | CARD | CHỦ NHẬT. 17:00. |  | `set:day=7; set:clock=17:00; event:NEW_DAY; quest:start:Q04_A_PREP; quest:done:T_CAL_FRI_SAT; goto:LOC_NGO199` | 002 |  |  |
 | `002` | Tùng (nghĩ) | THOUGHT | *Trước khi gọi: trả nợ, chuộc đồ, mua thẻ.* |  | `notebook+=CHECKLIST_SUNDAY` | END |  |  |
 
 ### `D04_TI_BOOTH`: Hồi 4: Tí ở bốt
@@ -1136,6 +1171,16 @@ Tổng: 72 cảnh, 518 dòng.
 | `001` | Tí | LINE | Tao đến rồi. |  |  | 002 |  |  |
 | `002` | Tí | LINE | Mày gọi trước đi. Tao đứng đây. |  |  | 003 |  |  |
 | `003` | Tùng (nghĩ) | THOUGHT | *Nó run. Mình cũng run.* |  |  | END |  |  |
+
+### `D04_NO_CARD`: Chưa có thẻ
+
+- **Kích hoạt:** Bấm bốt V-NÉT Chủ nhật khi chưa có thẻ
+- **Địa điểm:** LOC_NGO199
+- **Quest:** `Q04_A_PREP`
+
+| line_id | Người nói | Loại | Thoại | Điều kiện | Hiệu ứng | Tiếp | Nếu sai | Ghi chú |
+|---|---|---|---|---|---|---|---|---|
+| `001` | Tùng (nghĩ) | THOUGHT | *Chưa có thẻ A-Lô. Quán bà Ba có bán.* |  |  | END |  | Bấm bốt Chủ nhật khi chưa có thẻ |
 
 ### `D04_CALL`: Hồi 4: 60 giây
 
@@ -1231,7 +1276,7 @@ Tổng: 72 cảnh, 518 dòng.
 | `004` | Bố | LINE | Ừ. Để bố gửi. |  |  | 005 |  |  |
 | `005` | Thẻ chữ | CARD | (Tút, tút.) |  |  | 005a |  |  |
 | `005a` | Thẻ chữ | CARD | (Tí đứng ngoài bốt, tay cầm cái thẻ vừa bóc. Đến lượt nó.) | `flag:ti_will_call` |  | 006 |  |  |
-| `006` | Thẻ chữ | CARD | Hai ngày sau. |  | `goto:LOC_NGO199` | 007 |  |  |
+| `006` | Thẻ chữ | CARD | Hai ngày sau. |  | `set:clock=09:00; goto:LOC_BABA` | 007 |  |  |
 | `007` | Bà Ba | LINE | Giấy báo chuyển tiền của cháu đây. Bưu điện gửi. |  |  | 008 |  | Chuyển tiền bưu điện 2004: cần kiểm chứng. Phương án dự phòng: gửi theo xe khách |
 | `008` | Bà Ba | LINE | Kèm cái giấy này. Chữ này bà khỏi dịch nhé. |  |  | 009 |  |  |
 | `009` | Thẻ chữ | CARD | "Cắm gì thì cắm. Đừng cắm cái tên mình." |  |  | 010 |  | Chữ bố, texture viết tay |
@@ -1248,10 +1293,10 @@ Tổng: 72 cảnh, 518 dòng.
 |---|---|---|---|---|---|---|---|---|
 | `001` | Thẻ chữ | CARD | (Tùng bước ra khỏi bốt, lộn hai túi quần. Trống trơn.) |  |  | 001a |  |  |
 | `001a` | Bà Ba | LINE | Gọi xong rồi à? Mặt thế kia là chưa nói hết. | `flag:called_lie_bo` |  | 002 |  |  |
-| `002` | Bà Ba | LINE | Ra đây rót trà cho bà, bà bao cơm trưa. |  |  | 003 |  |  |
+| `002` | Bà Ba | LINE | Ra đây rót trà cho bà, bà bao cơm trưa. |  | `goto:LOC_BABA` | 003 |  |  |
 | `003` | Bà Ba | LINE | Rảnh thì học. |  |  | 004 |  |  |
 | `004` | Bà Ba | LINE | Cả cái thẻ lúc nãy nữa đấy. Bà ghi rồi. | `flag:baba_loan` |  | 005 |  |  |
-| `005` | Thẻ chữ | CARD | Thứ Hai. |  |  | 006 |  |  |
+| `005` | Thẻ chữ | CARD | Thứ Hai. |  | `set:clock=09:00` | 006 |  |  |
 | `006` | Thẻ chữ | CARD | (Bà Ba mở sổ, viết dòng mới: "Tùng – đỗ thì về trả.") |  |  | 007 |  |  |
 | `007` | Thẻ chữ | CARD | (Bà gạch dòng "Tiến 404 – 12 cốc".) | `flag:paid_ti_tea` |  | 008 | 009 |  |
 | `008` | Bà Ba | LINE | Thằng Tiến coi như trả rồi. |  |  | 009 |  |  |
@@ -1267,7 +1312,7 @@ Tổng: 72 cảnh, 518 dòng.
 | line_id | Người nói | Loại | Thoại | Điều kiện | Hiệu ứng | Tiếp | Nếu sai | Ghi chú |
 |---|---|---|---|---|---|---|---|---|
 | `001` | Thẻ chữ | CARD | (Tùng gác máy.) | `!flag:ti_will_call` |  | 006 |  |  |
-| `006` | Thẻ chữ | CARD | Tối. Sân xóm trọ. |  | `goto:LOC_XOMTRO` | 007 |  |  |
+| `006` | Thẻ chữ | CARD | Tối. Sân xóm trọ. |  | `goto:LOC_XOMTRO; set:clock=20:00` | 007 |  |  |
 | `007` | Linh | LINE | Ăn đi em. Tuần này nhà chị làm lành bảy lần, tiết kiệm được ối. | `rel_403>=2` |  | 008 |  | Đĩa đậu lướt ván, bát canh rau muống vắt sấu |
 | `008` | Tùng (nghĩ) | THOUGHT | *Bà Ba gửi ấm trà. Không ghi sổ.* | `rel_baba>=2` |  | 008a |  |  |
 | `008a` | Thẻ chữ | CARD | (Dưới ấm trà là một trang sổ. Dòng "Tiến 404 – 12 cốc" đã gạch.) | `flag:paid_ti_tea && rel_baba>=2` |  | 009 |  |  |
@@ -1275,7 +1320,8 @@ Tổng: 72 cảnh, 518 dòng.
 | `009a` | Thẻ chữ | CARD | (Mâm còn thừa một đôi đũa.) | `rel_ti<2` |  | 010 |  |  |
 | `010` | Thẻ chữ | CARD | (Tùng xé tờ lịch Chủ nhật.) |  |  | 011 |  |  |
 | `011` | Thẻ chữ | CARD | Thứ Hai. Còn ba tuần nữa thi. |  |  | 012 |  |  |
-| `012` | Tùng (nghĩ) | THOUGHT | *Năm 85 bố ở phòng còn bé hơn. Mình còn hơn bố một cái quạt.* | `flag:father_85_revealed` |  | 012a |  |  |
+| `012` | Tùng (nghĩ) | THOUGHT | *Năm 85 bố ở phòng còn bé hơn. Mình còn hơn bố một cái quạt.* | `flag:father_85_revealed && !flag:pawn_fan` |  | 012b |  |  |
+| `012b` | Tùng (nghĩ) | THOUGHT | *Năm 85 bố ở phòng còn bé hơn. Chắc cũng nóng thế này.* | `flag:father_85_revealed && flag:pawn_fan` |  | 012a |  | Quạt còn ở tiệm Chú Tám |
 | `012a` | Tùng (nghĩ) | THOUGHT | *Hai đời đi thi, hai lần đi vay.* | `flag:father_loan_admitted` |  | 013 |  |  |
 | `013` | Thẻ chữ | CARD | KẾT 1: THỦ KHOA VƯỢT KHÓ<br>Danh hiệu: Tấm Chiếu Đã Từng Trải |  | `flag+=ending_1; event:END_SCREEN` | END |  |  |
 
@@ -1287,7 +1333,7 @@ Tổng: 72 cảnh, 518 dòng.
 
 | line_id | Người nói | Loại | Thoại | Điều kiện | Hiệu ứng | Tiếp | Nếu sai | Ghi chú |
 |---|---|---|---|---|---|---|---|---|
-| `001` | Thẻ chữ | CARD | (Phòng 404. Tùng úp thêm một gói mì.) |  | `noodle_count+=1; goto:LOC_XOMTRO` | 002 |  |  |
+| `001` | Thẻ chữ | CARD | (Phòng 404. Tùng úp thêm một gói mì.) |  | `noodle_count+=1; set:clock=20:30; goto:LOC_ROOM404` | 002 |  |  |
 | `002` | Thẻ chữ | CARD | (Vỏ mì xếp thành tháp, như một cái cúp.) |  |  | 003 |  | Số tầng = min(noodle_count, 10) |
 | `003` | Thẻ chữ | CARD | BẰNG KHEN: "Đã được America Đình dạy dỗ thành công!" |  |  | 004 |  |  |
 | `004` | Tùng (nghĩ) | THOUGHT | *Tuần sau gọi, mình sẽ nói thật. Chắc thế.* | `honesty==0` |  | 007 | 005 |  |

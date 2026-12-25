@@ -29,6 +29,10 @@ namespace SiTu8X.Narrative
     public sealed class DialogueRunner : IEffectHost
     {
         public const int MaxAutoSteps = 1000;
+
+        /// <summary>QUEST_DESIGN.md Q04_B_CALL: a tired Tùng has 6 seconds to answer instead of 8.</summary>
+        public const int TiredSpiritBelow = 30;
+        public const float TiredChoiceSeconds = 6f;
         public const string EndToken = "END";
         public const string ChoicePrefix = "CG:";
 
@@ -219,6 +223,11 @@ namespace SiTu8X.Narrative
             }
 
             CurrentChoiceTimeLimit = rows[0].TimeLimit;
+            if (CurrentChoiceTimeLimit > TiredChoiceSeconds &&
+                _state.TryGetInt(GameState.Spirit, out int spirit) && spirit < TiredSpiritBelow)
+            {
+                CurrentChoiceTimeLimit = TiredChoiceSeconds;
+            }
 
             for (int i = 0; i < rows.Count; i++)
             {
