@@ -125,6 +125,51 @@ namespace SiTu8X.Narrative.Tests
             CollectionAssert.Contains(_shown, "D04_TI_CALL_005", "Tí's bike pays off");
         }
 
+        // The three recipes below are the ones written in docs/CAN_KIEM_TRA_TRONG_GAME.md
+        [Test]
+        public void Recipe_Ending_2_Lie_To_Father_With_Money_Left()
+        {
+            PlayToThursdayAfternoon();
+            Press("TRG_NIGHT_BED", "D03_HOME", "D03_HOME_003", "D03_BREAKER_005", "D03_ROOM403_007");
+            Press("TRG_BABA", "D_BABA", "D_BABA_006");
+            Press("TRG_BOOTH", "D04_TI_BOOTH");
+            Press("TRG_BOOTH", "D04_CALL", "D04_CALL_008", "D04_CALL_021", "D04_CALL_032");
+            Assert.Greater(_state.GetInt(GameState.Money), 10000);
+            Assert.IsTrue(_state.GetFlag("ending_2"));
+        }
+
+        [Test]
+        public void Recipe_Ending_3_Broke_And_Loved_By_Ba_Ba()
+        {
+            Press("TRG_NIGHT_BED", "D02_NIGHT_BED", "D03_LO_005");
+            _runner.StartScene("D03_LO_WIN");
+            Play("D03_MEETTI_003", "D03_BENCH_006", "D03_BENCH_029");
+            Press("TRG_BABA", "D_BABA", "D_BABA_003");
+            Press("TRG_BABA", "D_BABA", "D_BABA_005");
+            Press("TRG_COTU", "D_COTU", "D_COTU_003");
+            Press("TRG_COTU", "D_COTU", "D_COTU_004");
+            Press("TRG_NIGHT_BED", "D03_HOME", "D03_HOME_003", "D03_BREAKER_005", "D03_ROOM403_007");
+            Press("TRG_BABA", "D_BABA", "D_BABA_006");
+            Press("TRG_BABA", "D_BABA", "D_BABA_004");
+            Assert.LessOrEqual(_state.GetInt(GameState.Money), 10000);
+            Assert.GreaterOrEqual(_state.GetInt("rel_baba"), 5);
+            Press("TRG_BOOTH", "D04_TI_BOOTH");
+            Press("TRG_BOOTH", "D04_CALL", "D04_CALL_008", "D04_CALL_021", "D04_CALL_032");
+            Assert.IsTrue(_state.GetFlag("ending_3"));
+        }
+
+        [Test]
+        public void Recipe_Ending_4_Id_Card_Still_At_The_Pawnshop()
+        {
+            PlayToThursdayAfternoon();
+            Press("TRG_CHUTAM", "D_CHUTAM", "D_CHUTAM_005", "D_CHUTAM_015", "D_CHUTAM_009");
+            Press("TRG_NIGHT_BED", "D03_HOME", "D03_HOME_003", "D03_BREAKER_005", "D03_ROOM403_007");
+            Press("TRG_BABA", "D_BABA", "D_BABA_006");
+            Press("TRG_BOOTH", "D04_TI_BOOTH");
+            Press("TRG_BOOTH", "D04_CALL", "D04_CALL_008", "D04_CALL_021");
+            Assert.IsTrue(_state.GetFlag("ending_4"));
+        }
+
         [Test]
         public void Reset_During_The_Night_Does_Not_Start_Tuesday()
         {

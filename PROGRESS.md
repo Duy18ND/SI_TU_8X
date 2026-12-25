@@ -39,7 +39,7 @@
   - Thêm cho các kết: mâm cơm, tháp vỏ mì, bằng khen (`EndingPropsDirector`); giấy của bố, trang sổ Bà Ba hiện to (`PaperCardView`, ảnh vẽ bằng `Tools/gen_papers.py`); 6 âm thanh Hồi 3–4.
   - Sửa lỗi lộ truyện: sổ Bà Ba, giấy cầu dao và chữ soi thư không còn nói Tiến là Tí ngay Thứ Hai; bỏ nốt tên "Huấn" trên trang sổ. Số điện thoại đổi sang số không gọi được (`0000.199.199`, `04.000.2004`, `0350.000.199`); tờ rơi lò ghi "Nghĩa Tân".
   - Sửa: mở Sổ Tay ở màn kết không còn mở khóa nhân vật; mini-game dừng khi đang soi giấy.
-  - **Kiểm chứng ngoài Unity:** `217/217` test bằng NUnit; biên dịch với DLL tham chiếu Unity 2021 và stub cho TMP, InputSystem, URP; mô phỏng 5 kiểu người chơi không kẹt, tới đủ 4 kết.
+  - **Kiểm chứng ngoài Unity:** `220/220` test bằng NUnit; biên dịch với DLL tham chiếu Unity 2021 và stub cho TMP, InputSystem, URP; mô phỏng 5 kiểu người chơi không kẹt, tới đủ 4 kết.
   - **CHƯA KIỂM:** chưa mở Unity 6, chưa Play Mode, chưa build `.exe`. Cần nhìn: bố cục 2 mini-game, nạp lớp học, dáng Tí ngồi ghế, ngắm xe đạp qua cửa tiệm Chú Tám.
 - **`MODEL_PROMPTS` §3 biểu cảm Tí (`2/3` xong, Gemini Neon High, 22/12 18:54, `0` credit Meshy):** Đã sinh, tự kiểm đạt 100% (`1024×1024` RGB PNG, khớp mặt/tóc/áo `char_ti_tpose.png`, nền `#FFFFFF`) và lưu vào `Quarantine_Raw/Refs/T30_Characters_Batch2/`: `char_ti_expr_frightened.png`, `char_ti_expr_crying.png`. Tạm dừng trước `char_ti_expr_relieved` + `7` đồ Hồi 3–4 (§7) do Nano Banana chạm `HTTP 429` (reset sau `~4h43m`, khoảng `~23:36` ngày `22/12`).
 - **`MODEL_PROMPTS` §3 — Hoàn tất `14/14` ảnh T-pose nhân vật phụ (Gemini Neon High, 22/12 18:47, `0` credit Meshy):** Đã sinh nốt `12/14` ảnh (`char_ti_tpose`, `char_danem_tpose`, `char_reviewer_tpose`, `char_chutich_tpose`, `char_402_tpose`, `char_congtu_tpose`, `char_svnam_tpose`, `char_svnu_tpose`, `char_xichlo_tpose`, `char_dicho_tpose`, `char_betrai_tpose`, `char_begai_tpose`), tự kiểm thị giác 100% đạt chuẩn (`1024×1024` RGB PNG, nền `#FFFFFF` `min_corner_rgb >= 252`, đúng T-pose ngang đồng bộ bộ gốc, không bóng/chữ/logo), lưu vào `Quarantine_Raw/Refs/T30_Characters_Batch2/` và ghép bảng tổng duyệt `T30_Batch2_14of14_Sheet.png` (`1800×2128`). Khóa sổ đủ **`41/41` ảnh ref 2D** toàn game (`6` chính + `14` phụ + `21` đồ vật/xe).
@@ -82,7 +82,7 @@
 | Kiểm chứng lịch sử | chuyển tiền bưu điện, cần CMT khi thi (2004) | Ghi chú trong `D05_E4` | Dev tra cứu |
 
 ## Next Task (Start Here)
-0. **Dev, nhánh `claude/hoi3-4-data-fixes`:** mở Unity, chạy EditMode test, chơi từ đêm đầu tới một kết (menu build `.exe` đã gồm cảnh lò). Ổn thì gộp vào `feat/tm1-tm9-nghia-tan`.
+0. **Danh sách chi tiết:** `docs/CAN_BO_SUNG.md` (tài nguyên thiếu), `docs/CAN_KIEM_TRA_TRONG_GAME.md` (việc phải chơi thử). **Dev, nhánh `claude/hoi3-4-data-fixes`:** mở Unity, chạy EditMode test, chơi từ đêm đầu tới một kết (menu build `.exe` đã gồm cảnh lò). Ổn thì gộp vào `feat/tm1-tm9-nghia-tan`.
 1. **Dev:** bấm **Reload** ở hộp thoại trong Unity; chơi `Builds/SiTu8X_Demo/SiTu8X.exe` (nghe âm thanh, xem mốc 17:00 có quá gắt không); thử file zip trên máy khác.
 2. ~~Vá 3 P1 + 3 P2 + 4 P3 review 21/12, build lại `.exe`/zip~~ — ✅ **ĐÃ XONG (21/12, `172/172`)**. Dev chơi `Builds/SiTu8X_Demo/SiTu8X.exe`: mở Sổ Tay cạnh đường xe (không còn còi), nhìn trời 18:45–19:15, nghe Phòng 403.
 3. ~~Review độc lập 10 file `TM8`/`TM9`/`T32`/`T33`~~ — ✅ **ĐÃ XONG (21/12, Gemini Carbon High, chỉ đọc)**.
